@@ -111,13 +111,11 @@ const PRACTITIONER_ITEMS = [
 export function AppSidebar() {
   const [location] = useLocation();
   const { isPractitionerMode } = usePractitionerMode();
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { setOpenMobile } = useSidebar();
 
-  // Close mobile drawer when navigating
+  // Close drawer when navigating (unified layout - always close)
   const handleNavClick = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-    }
+    setOpenMobile(false);
   };
 
   return (

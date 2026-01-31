@@ -88,9 +88,10 @@ function SidebarProvider({
   )
 
   // Helper to toggle the sidebar.
+  // Always toggle openMobile since we use a unified drawer for all viewports
   const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
-  }, [isMobile, setOpen, setOpenMobile])
+    setOpenMobile((open) => !open)
+  }, [setOpenMobile])
 
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
@@ -179,71 +180,25 @@ function Sidebar({
     )
   }
 
-  if (isMobile) {
-    return (
-      <MobileDrawer
-        open={openMobile}
-        onOpenChange={setOpenMobile}
-        side={side}
-        data-sidebar="sidebar"
-        data-slot="sidebar"
-        data-mobile="true"
-        className="p-0"
-      >
-        <MobileDrawerHeader>
-          <MobileDrawerTitle>Sidebar</MobileDrawerTitle>
-          <MobileDrawerDescription>Displays the mobile sidebar.</MobileDrawerDescription>
-        </MobileDrawerHeader>
-        {children}
-      </MobileDrawer>
-    )
-  }
-
+  // Unified layout: Always render the drawer for both mobile and desktop
+  // The drawer is always in the DOM (uses CSS transform to show/hide)
+  // This ensures reliable mounting on all devices including iPhone Safari
   return (
-    <div
-      className="group peer text-sidebar-foreground hidden md:block"
-      data-state={state}
-      data-collapsible={state === "collapsed" ? collapsible : ""}
-      data-variant={variant}
-      data-side={side}
+    <MobileDrawer
+      open={openMobile}
+      onOpenChange={setOpenMobile}
+      side={side}
+      data-sidebar="sidebar"
       data-slot="sidebar"
+      data-mobile="true"
+      className="p-0"
     >
-      {/* This is what handles the sidebar gap on desktop */}
-      <div
-        data-slot="sidebar-gap"
-        className={cn(
-          "relative w-[var(--sidebar-width)] bg-transparent transition-[width] duration-200 ease-linear",
-          "group-data-[collapsible=offcanvas]:w-0",
-          "group-data-[side=right]:rotate-180",
-          variant === "floating" || variant === "inset"
-            ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--spacing-4))]"
-            : "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)]"
-        )}
-      />
-      <div
-        data-slot="sidebar-container"
-        className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear md:flex",
-          side === "left"
-            ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
-            : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
-          // Adjust the padding for floating and inset variants.
-          variant === "floating" || variant === "inset"
-            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--spacing-4)+2px)]"
-            : "group-data-[collapsible=icon]:w-[var(--sidebar-width-icon)] group-data-[side=left]:border-r group-data-[side=right]:border-l",
-          className
-        )}
-        {...props}
-      >
-        <div
-          data-sidebar="sidebar"
-          data-slot="sidebar-inner"
-          className="bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
-        >
-          {children}
-        </div>
-      </div>
-    </div>
+      <MobileDrawerHeader>
+        <MobileDrawerTitle>Sidebar</MobileDrawerTitle>
+        <MobileDrawerDescription>Navigation menu</MobileDrawerDescription>
+      </MobileDrawerHeader>
+      {children}
+    </MobileDrawer>
   )
 }
 
@@ -305,7 +260,6 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       data-slot="sidebar-inset"
       className={cn(
         "bg-background relative flex w-full flex-1 flex-col",
-        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}

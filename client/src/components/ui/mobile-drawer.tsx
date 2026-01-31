@@ -62,9 +62,9 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
             height: "100vh",
             zIndex: 60,
             transform: open 
-              ? "translateX(0)" 
+              ? "translateX(0px)" 
               : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
-            transition: "transform 300ms ease-in-out",
+            transition: "transform 300ms ease-in-out, visibility 0ms linear " + (open ? "0ms" : "300ms"),
             display: "flex",
             flexDirection: "column",
             visibility: open ? "visible" : "hidden",
