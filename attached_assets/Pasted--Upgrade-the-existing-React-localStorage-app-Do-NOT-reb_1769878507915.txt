@@ -1,0 +1,116 @@
+
+Upgrade the existing React + localStorage app.
+Do NOT rebuild the app.
+First, fix or complete anything unfinished from previous upgrades (dashboard, shutdown timeline, weekly review, protocols, body‑factor tracking, insight inbox, pattern analysis, UI).
+Then add all Version 4 features below.
+Keep everything ND‑friendly, calm, autosaving, and local‑only.
+
+---
+
+1. Mobile‑First UI
+
+Make the entire app fully mobile‑friendly:
+
+• responsive layout
+• larger tap targets
+• simplified mobile navigation
+• touch‑friendly sliders and buttons
+• smooth scrolling
+• mobile‑optimised spacing and typography
+
+
+---
+
+2. Full PWA Support (Installable App)
+
+Add everything required for the app to install on iPhone:
+
+• manifest.json
+• app name, description, theme colour
+• icons (use placeholder icons until logo is uploaded)
+• service worker
+• offline caching for static assets
+• splash screen
+• full‑screen mode
+• “Add to Home Screen” compatibility
+
+
+---
+
+3. Logo Integration
+
+Add support for a custom logo:
+
+• place logo in /public
+• use it in the header or sidebar
+• use it as the PWA app icon
+• use it for the splash screen
+• use it as the favicon
+
+
+Include a placeholder until the real logo is uploaded.
+
+---
+
+4. Settings Page
+
+Add a new Settings page with:
+
+• theme switching (calm, dark, high‑contrast)
+• data export/import
+• optional local password lock
+• reset data option
+• app version number
+
+
+---
+
+5. Contact Page
+
+Add a simple Contact page with:
+
+• email link
+• optional contact form (local only)
+• links to website or store
+• “Report an issue” button
+
+
+---
+
+6. Navigation Polish
+
+Improve navigation across desktop and mobile:
+
+• collapsible sidebar
+• icons for each section
+• mobile menu drawer
+• cleaner layout
+• consistent spacing
+
+
+---
+
+7. Performance & Stability
+
+• optimise localStorage usage
+• add loading states
+• add error boundaries
+• improve component structure
+• ensure smooth performance on mobile
+
+
+---
+
+8. Practitioner‑Ready Polish
+
+• consistent typography
+• calm colour cues
+• improved readability
+• smoother transitions
+• predictable UI behaviour
+
+
+---
+
+End of Prompt
+

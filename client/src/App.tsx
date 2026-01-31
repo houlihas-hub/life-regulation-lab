@@ -12,6 +12,7 @@ import Manual from "@/pages/Manual";
 import History from "@/pages/History";
 import Analysis from "@/pages/Analysis";
 import Settings from "@/pages/Settings";
+import Contact from "@/pages/Contact";
 import Experiments from "@/pages/Experiments";
 import Timeline from "@/pages/Timeline";
 import WeeklyReview from "@/pages/WeeklyReview";
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/capacity-map" component={CapacityMap} />
       <Route path="/insight-generator" component={InsightGenerator} />
       <Route path="/settings" component={Settings} />
+      <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
   );

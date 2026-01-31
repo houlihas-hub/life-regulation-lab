@@ -7,15 +7,14 @@ import {
   History, 
   LineChart, 
   Settings,
-  BrainCircuit,
   GitBranch,
   Calendar,
-  Inbox,
   Library,
   CalendarDays,
   Battery,
   Sparkles,
-  FileText
+  FileText,
+  Mail
 } from "lucide-react";
 import {
   Sidebar,
@@ -59,8 +58,15 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-border">
         <div className="flex items-center gap-3 px-2 py-3">
-          <div className="p-2 bg-primary/10 rounded-lg shrink-0">
-            <BrainCircuit className="w-5 h-5 text-primary" />
+          <div className="shrink-0 w-9 h-9 rounded-lg overflow-hidden bg-primary/10 flex items-center justify-center">
+            <img 
+              src="/logo.png" 
+              alt="Life Lab" 
+              className="w-7 h-7 object-contain"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
           </div>
           <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
             <h1 className="font-display font-bold text-base leading-tight truncate">Life Regulation</h1>
@@ -151,6 +157,19 @@ export function AppSidebar() {
 
       <SidebarFooter className="border-t border-border">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton 
+              asChild 
+              isActive={location === '/contact'}
+              tooltip="Contact"
+              data-testid="nav-contact"
+            >
+              <Link href="/contact">
+                <Mail className="w-4 h-4" />
+                <span>Contact</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton 
               asChild 
