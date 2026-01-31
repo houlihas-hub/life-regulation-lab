@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Lock, AlertTriangle } from "lucide-react";
 import { Link } from "wouter";
 import { registerAllWidgets } from "@/lib/register-widgets";
+import lrlLogo from "@/assets/lrl-logo.jpeg";
 
 registerAllWidgets();
 
@@ -173,7 +174,7 @@ function AppContent() {
             <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
             <div className="flex items-center flex-1 min-w-0 z-0">
               <img 
-                src="/logo.png" 
+                src={lrlLogo} 
                 alt="Life Regulation Lab" 
                 className="h-8 max-h-8 w-auto max-w-[180px] object-contain"
               />

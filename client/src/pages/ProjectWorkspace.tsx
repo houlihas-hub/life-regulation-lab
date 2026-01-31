@@ -193,12 +193,12 @@ export default function ProjectWorkspace() {
 
               <div className="space-y-2">
                 <Label>Template (optional)</Label>
-                <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
+                <Select value={selectedTemplate || "_scratch"} onValueChange={(val) => setSelectedTemplate(val === "_scratch" ? "" : val)}>
                   <SelectTrigger data-testid="select-template">
                     <SelectValue placeholder="Start from scratch" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Start from scratch</SelectItem>
+                    <SelectItem value="_scratch">Start from scratch</SelectItem>
                     {[...templates, ...defaultTemplates.map((t, i) => ({ ...t, id: `default-${i}` }))].map((template) => (
                       <SelectItem key={template.id || template.name} value={template.id || template.name}>
                         {template.name}
