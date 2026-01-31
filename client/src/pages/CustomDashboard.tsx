@@ -1,7 +1,7 @@
-import { useMemo, useEffect, useState } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { 
   Dialog, 
   DialogContent, 
@@ -32,9 +32,7 @@ import {
 } from "lucide-react";
 import { useDashboardConfig } from "@/hooks/use-dashboard-config";
 import { widgetRegistry, getWidgetGridClass, WidgetConfig } from "@/lib/widget-registry";
-import { registerAllWidgets, getWidgetsByCategory } from "@/lib/register-widgets";
-
-registerAllWidgets();
+import { getWidgetsByCategory } from "@/lib/register-widgets";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Sun: <Sun className="w-4 h-4" />,

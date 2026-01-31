@@ -11,6 +11,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lock } from "lucide-react";
+import { registerAllWidgets } from "@/lib/register-widgets";
+
+registerAllWidgets();
 
 // Pages
 import CustomDashboard from "@/pages/CustomDashboard";

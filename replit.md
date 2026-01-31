@@ -4,9 +4,50 @@
 A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
 
 ## Current State
-**Status:** Version 5 Complete - Intelligent pattern recognition and adaptive suggestions
+**Status:** Version 6 Complete - Customizable widget dashboard with plugin architecture
 **Last Updated:** January 31, 2026
-**App Version:** v5.0.0
+**App Version:** v6.0.0
+
+## Version 6 New Features
+
+### Custom Dashboard with Widgets
+- Fully customizable dashboard at `/` (replaces fixed layout)
+- Add, remove, and reorder widgets via simple controls
+- Widget grid with responsive sizing (small/medium/large/full-width)
+- Classic view still available at `/classic` route
+
+### Widget System (Plugin Architecture)
+- Widget registry pattern for extensibility
+- New widgets can be added without modifying core code
+- Built-in widgets:
+  - State Forecast: daily prediction with weather-style icons
+  - Body Factors: trackable sliders for sleep, food, hydration, etc.
+  - Capacity Meter: visual capacity percentage
+  - Quick Actions: TRACE/RESET/CLEAR shortcuts
+  - Suggestions: pattern-based gentle suggestions
+  - What Might Help: protocols and recent RESET actions
+  - Recent Shutdowns: latest cycle entries
+  - Experiments: active experiment stats
+  - Weekly Trends: shutdown count and recovery times
+  - Protocol Library: category counts and quick access
+
+### Performance Improvements
+- In-memory cache for localStorage reads
+- Debounced localStorage writes (300ms)
+- Optimized memo dependencies for pattern detection
+- Lazy widget rendering in grid
+
+### UI Polish (v6)
+- Consistent widget card styling with subtle borders
+- Mobile-first responsive grid layout
+- Clean spacing with 4-column grid on desktop
+- Widget controls appear on hover (non-intrusive)
+- Smooth fade-in animations for widget loading
+
+### Navigation Updates
+- New "Dashboard" nav item for customizable view
+- "Classic View" option for traditional layout
+- Updated sidebar with LayoutGrid icon
 
 ## Version 5 New Features
 

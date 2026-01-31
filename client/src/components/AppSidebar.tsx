@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { 
   LayoutDashboard, 
+  LayoutGrid,
   BookOpen, 
   Activity, 
   FlaskConical, 
@@ -30,7 +31,8 @@ import {
 } from "@/components/ui/sidebar";
 
 const NAV_ITEMS = [
-  { label: "Daily Check-In", icon: LayoutDashboard, href: "/" },
+  { label: "Dashboard", icon: LayoutGrid, href: "/" },
+  { label: "Classic View", icon: LayoutDashboard, href: "/classic" },
   { label: "Operating Manual", icon: BookOpen, href: "/manual" },
   { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
   { label: "Timeline", icon: GitBranch, href: "/timeline" },

@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from "react";
-import { Battery, BatteryLow, BatteryMedium, BatteryFull } from "lucide-react";
+import { BatteryLow, BatteryMedium, BatteryFull } from "lucide-react";
 import { WidgetProps } from "@/lib/widget-registry";
 import { WidgetWrapper } from "./WidgetWrapper";
 import { useBodyFactors } from "@/hooks/use-data";
@@ -13,37 +12,18 @@ const DEFAULT_BODY_FACTORS = {
 };
 
 export function CapacityWidget({ config, onRemove, onResize }: WidgetProps) {
-  const { getTodayEntry } = useBodyFactors();
-  const [bodyFactors, setBodyFactors] = useState(DEFAULT_BODY_FACTORS);
-  const initialized = useRef(false);
-
-  useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-    const existing = getTodayEntry();
-    if (existing) {
-      setBodyFactors({
-        sleep: existing.sleep,
-        food: existing.food,
-        hydration: existing.hydration,
-        sensoryLoad: existing.sensoryLoad,
-        socialLoad: existing.socialLoad,
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    const existing = getTodayEntry();
-    if (existing) {
-      setBodyFactors({
-        sleep: existing.sleep,
-        food: existing.food,
-        hydration: existing.hydration,
-        sensoryLoad: existing.sensoryLoad,
-        socialLoad: existing.socialLoad,
-      });
-    }
-  }, [getTodayEntry]);
+  const { entries } = useBodyFactors();
+  
+  const todayStr = new Date().toDateString();
+  const todayEntry = entries.find(e => new Date(e.date).toDateString() === todayStr);
+  
+  const bodyFactors = todayEntry ? {
+    sleep: todayEntry.sleep,
+    food: todayEntry.food,
+    hydration: todayEntry.hydration,
+    sensoryLoad: todayEntry.sensoryLoad,
+    socialLoad: todayEntry.socialLoad,
+  } : DEFAULT_BODY_FACTORS;
 
   const capacityScore = Math.round(
     ((bodyFactors.sleep + bodyFactors.food + bodyFactors.hydration + 
