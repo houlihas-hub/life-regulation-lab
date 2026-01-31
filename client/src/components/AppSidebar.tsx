@@ -26,6 +26,7 @@ import {
   Inbox,
   Clock,
   Sunrise,
+  MapPin,
 } from "lucide-react";
 import {
   Sidebar,
@@ -45,6 +46,7 @@ const NAV_ITEMS = [
   { label: "Dashboard", icon: LayoutGrid, href: "/" },
   { label: "Classic View", icon: LayoutDashboard, href: "/classic" },
   { label: "Rhythm Dashboard", icon: Sunrise, href: "/rhythm" },
+  { label: "Context Dashboard", icon: MapPin, href: "/context" },
   { label: "Operating Manual", icon: BookOpen, href: "/manual" },
   { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
   { label: "Timeline", icon: GitBranch, href: "/timeline" },

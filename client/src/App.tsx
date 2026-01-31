@@ -43,6 +43,7 @@ import Gallery from "@/pages/Gallery";
 import AdvancedPatternLab from "@/pages/AdvancedPatternLab";
 import RhythmDashboard from "@/pages/RhythmDashboard";
 import RoutineBuilder from "@/pages/RoutineBuilder";
+import ContextDashboard from "@/pages/ContextDashboard";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -75,6 +76,7 @@ function Router() {
       <Route path="/pattern-lab" component={AdvancedPatternLab} />
       <Route path="/rhythm" component={RhythmDashboard} />
       <Route path="/routines" component={RoutineBuilder} />
+      <Route path="/context" component={ContextDashboard} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
