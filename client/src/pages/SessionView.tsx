@@ -756,7 +756,7 @@ export default function SessionView() {
                     </Badge>
                   </div>
                   
-                  {activeContext.riskFactors.length > 0 && (
+                  {activeContext.riskFactors.length > 0 && (activeContext.overlay?.showRiskFactors !== false) && (
                     <div>
                       <p className="text-xs font-medium text-muted-foreground mb-1">Risk Factors</p>
                       <div className="flex flex-wrap gap-1">
@@ -769,7 +769,7 @@ export default function SessionView() {
                     </div>
                   )}
 
-                  {activeContext.overlay.sensoryWarnings.length > 0 && (
+                  {activeContext.overlay?.sensoryWarnings?.length > 0 && (activeContext.overlay?.showSensoryWarnings !== false) && (
                     <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/30">
                       <p className="text-xs font-medium text-amber-700 dark:text-amber-300 mb-1">Sensory Alerts</p>
                       <ul className="text-xs text-amber-600 dark:text-amber-400 space-y-0.5">

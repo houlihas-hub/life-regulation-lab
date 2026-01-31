@@ -126,6 +126,12 @@ export default function ContextDashboard() {
         </div>
         <div className="flex items-center gap-2">
           <ContextBadge />
+          <Link href="/context/settings">
+            <Button variant="outline" size="sm" data-testid="button-context-settings">
+              <Settings className="w-4 h-4 mr-2" />
+              Settings
+            </Button>
+          </Link>
           <Button 
             variant="outline" 
             size="sm"
@@ -143,7 +149,8 @@ export default function ContextDashboard() {
         <div className="space-y-6">
           <ContextSelector onCreateNew={() => setShowCreateContext(true)} />
 
-          {activeContext && (
+          {/* Risk Factors - respects showRiskFactors toggle */}
+          {activeContext && (activeContext.overlay?.showRiskFactors !== false) && (
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
@@ -178,8 +185,10 @@ export default function ContextDashboard() {
             </Card>
           )}
 
-          {/* Sensory Warnings */}
-          {activeContext?.overlay.sensoryWarnings && activeContext.overlay.sensoryWarnings.length > 0 && (
+          {/* Sensory Warnings - respects showSensoryWarnings toggle */}
+          {activeContext?.overlay?.sensoryWarnings && 
+           activeContext.overlay.sensoryWarnings.length > 0 && 
+           (activeContext.overlay?.showSensoryWarnings !== false) && (
             <Card className={cn(
               "border-amber-200 dark:border-amber-800",
               highSensoryWarning && "bg-amber-50 dark:bg-amber-950/20"

@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useProtocolPacks, ProtocolPack, PackCategory } from "@/hooks/use-data";
+import { useProtocolPacks, useContexts, ProtocolPack, PackCategory } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -57,6 +57,7 @@ export default function PackBrowser() {
     exportPack,
     importPack
   } = useProtocolPacks();
+  const { activeContext } = useContexts();
   const { toast } = useToast();
   
   const [searchQuery, setSearchQuery] = useState('');
@@ -69,13 +70,18 @@ export default function PackBrowser() {
   const [importJson, setImportJson] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Get hidden pack IDs from active context overlay
+  const hiddenPackIds = activeContext?.overlay?.hiddenPackIds || [];
+
   const filteredPacks = packs.filter(p => {
     const matchesSearch = 
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesCategory = selectedCategory === 'all' || p.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    // Filter out hidden packs based on context
+    const notHidden = !hiddenPackIds.includes(p.id);
+    return matchesSearch && matchesCategory && notHidden;
   });
 
   const handleClone = (id: string) => {

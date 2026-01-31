@@ -1,12 +1,51 @@
 # Life Regulation Lab – Operating Manual Companion
 
 ## Current State
-**Status:** Version 13 Complete - Routine & Rhythm Layer
+**Status:** Version 14 Complete - Contextual Overlay System
 **Last Updated:** January 31, 2026
-**App Version:** v13.0.0
+**App Version:** v14.0.0
 
 ## Overview
-A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, Contextual Overlay System, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+
+## Version 14 Features - Contextual Overlay System
+
+### Context Types & Overlays
+- Six built-in contexts: Home, Work, Travel, Social, Recovery, Shutdown-Risk
+- Custom context creation with icons, colors, and capacity settings
+- Context overlays control prioritized/hidden items (routines, protocols, packs)
+- Risk levels: low, moderate, high, critical with color-coded warnings
+- Sensory warnings per context (e.g., "fluorescent lighting", "loud environment")
+
+### Context Dashboard (/context)
+- Active context display with quick switching
+- Context-specific capacity recommendations
+- Prioritized routines and protocols for current context
+- Risk factor monitoring with visual warnings
+- Sensory load indicators and high-load alerts
+- One-click context switching with history tracking
+
+### Context Settings (/context/settings)
+- Edit context profiles with name, description, color, and icon
+- Configure prioritized vs. hidden routines per context
+- Configure prioritized vs. hidden protocol packs per context
+- Toggle overlay features (suggestions, sensory warnings, risk factors)
+- Set default capacity level and risk level per context
+- Delete custom contexts (built-in contexts protected)
+
+### Context Integration
+- ContextSelector component with compact and full modes
+- ContextBadge shows active context throughout app
+- RhythmDashboard shows context-specific routine suggestions
+- Practitioner Mode Session View includes Context Overview panel
+- Context history tracking (last 20 context switches)
+- Context-aware filtering in all suggestion systems
+
+### Practitioner Mode Integration
+- Context Overview panel in Session View sidebar
+- Quick context switching badges for practitioners
+- Risk level monitoring per client context
+- Direct links to Rhythm Dashboard from context panel
 
 ## Version 13 Features - Routine & Rhythm Layer
 

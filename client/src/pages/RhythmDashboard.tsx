@@ -59,11 +59,20 @@ export default function RhythmDashboard() {
   const activeRoutines = getActiveRoutines();
 
   // Context-aware routine filtering
+  // Get hidden routine IDs from active context (if any)
+  const hiddenRoutineIds = activeContext?.overlay?.hiddenRoutineIds || [];
+  
+  // Filter out hidden routines from suggestions
+  const filteredSuggestedRoutines = suggestedRoutines.filter(
+    r => !hiddenRoutineIds.includes(r.id)
+  );
+  
   const contextRoutines = activeContext
     ? routines.filter(r => 
-        activeContext.defaultRoutineIds.includes(r.id) || 
-        activeContext.overlay.prioritizedRoutineIds.includes(r.id)
-      ).filter(r => !suggestedRoutines.find(sr => sr.id === r.id)) // Exclude already suggested
+        (activeContext.defaultRoutineIds.includes(r.id) || 
+        activeContext.overlay.prioritizedRoutineIds.includes(r.id)) &&
+        !hiddenRoutineIds.includes(r.id) // Also exclude hidden from context routines
+      ).filter(r => !filteredSuggestedRoutines.find(sr => sr.id === r.id)) // Exclude already suggested
     : [];
 
   const getSensoryContext = () => {
@@ -204,12 +213,12 @@ export default function RhythmDashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {suggestedRoutines.length === 0 ? (
+            {filteredSuggestedRoutines.length === 0 ? (
               <p className="text-sm text-muted-foreground py-4 text-center">
                 No routines match your current state. Try a capacity check-in first.
               </p>
             ) : (
-              suggestedRoutines.map(routine => {
+              filteredSuggestedRoutines.map(routine => {
                 const RoutinePhaseIcon = PHASE_CONFIG[routine.phase].icon;
                 return (
                   <div 

@@ -175,11 +175,15 @@ export interface ContextOverlay {
   hiddenProtocolIds: string[];
   hiddenExperimentIds: string[];
   hiddenOMSectionIds: string[];
+  hiddenPackIds: string[];
   // Sensory adjustments for this context
   defaultSensoryContext: 'low-stim' | 'moderate' | 'high-stim' | 'flexible';
   sensoryWarnings: string[]; // e.g., "fluorescent lighting", "loud environment"
   // Context-specific suggestions enabled
   suggestionsEnabled: boolean;
+  // Display toggles
+  showSensoryWarnings: boolean;
+  showRiskFactors: boolean;
 }
 
 // User context profile with customization
@@ -532,9 +536,12 @@ const createDefaultOverlay = (contextId: string, sensoryContext: 'low-stim' | 'm
   hiddenProtocolIds: [],
   hiddenExperimentIds: [],
   hiddenOMSectionIds: [],
+  hiddenPackIds: [],
   defaultSensoryContext: sensoryContext,
   sensoryWarnings: [],
   suggestionsEnabled: true,
+  showSensoryWarnings: true,
+  showRiskFactors: true,
 });
 
 // Default context profiles
