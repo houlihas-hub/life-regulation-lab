@@ -1,0 +1,11 @@
+export { StateForecastWidget } from './StateForecastWidget';
+export { BodyFactorsWidget } from './BodyFactorsWidget';
+export { CapacityWidget } from './CapacityWidget';
+export { QuickActionsWidget } from './QuickActionsWidget';
+export { SuggestionsWidget } from './SuggestionsWidget';
+export { QuickHelpWidget } from './QuickHelpWidget';
+export { RecentShutdownsWidget } from './RecentShutdownsWidget';
+export { ExperimentsWidget } from './ExperimentsWidget';
+export { WeeklyTrendsWidget } from './WeeklyTrendsWidget';
+export { ProtocolsWidget } from './ProtocolsWidget';
+export { WidgetWrapper } from './WidgetWrapper';

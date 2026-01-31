@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Lock } from "lucide-react";
 
 // Pages
+import CustomDashboard from "@/pages/CustomDashboard";
 import DailyDashboard from "@/pages/DailyDashboard";
 import Manual from "@/pages/Manual";
 import History from "@/pages/History";
@@ -35,7 +36,8 @@ import { CycleForm } from "@/components/CycleForm";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={DailyDashboard} />
+      <Route path="/" component={CustomDashboard} />
+      <Route path="/classic" component={DailyDashboard} />
       <Route path="/manual" component={Manual} />
       <Route path="/cycle/new" component={CycleForm} />
       <Route path="/timeline" component={Timeline} />
