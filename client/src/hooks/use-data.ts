@@ -3869,3 +3869,1090 @@ export function useWearableData() {
     disconnectSource,
   };
 }
+
+// ============================================================================
+// VERSION 26: AUTOMATION & WORKFLOW LAYER
+// ============================================================================
+
+export type AutomationTriggerType = 
+  | 'context-change'
+  | 'capacity-low'
+  | 'capacity-high'
+  | 'cycle-phase'
+  | 'time-of-day'
+  | 'wearable-metric'
+  | 'persona-active'
+  | 'shutdown-risk'
+  | 'sensory-high'
+  | 'manual';
+
+export type AutomationActionType =
+  | 'suggest-routine'
+  | 'suggest-protocol'
+  | 'suggest-grounding'
+  | 'suggest-break'
+  | 'suggest-sensory-pacing'
+  | 'show-notification'
+  | 'log-reminder';
+
+export interface AutomationTrigger {
+  type: AutomationTriggerType;
+  conditions: Record<string, any>;
+}
+
+export interface AutomationAction {
+  type: AutomationActionType;
+  params: Record<string, any>;
+  optional: boolean;
+}
+
+export interface Automation {
+  id: string;
+  name: string;
+  description?: string;
+  enabled: boolean;
+  triggers: AutomationTrigger[];
+  actions: AutomationAction[];
+  cooldownMinutes: number;
+  lastTriggeredAt?: Date;
+  createdAt: Date;
+  updatedAt?: Date;
+  isTemplate: boolean;
+  templateCategory?: 'grounding' | 'shutdown-prevention' | 'sensory-pacing' | 'routine' | 'custom';
+}
+
+export interface AutomationLog {
+  id: string;
+  automationId: string;
+  automationName: string;
+  triggeredAt: Date;
+  triggerType: AutomationTriggerType;
+  actionsTaken: AutomationActionType[];
+  userResponse?: 'accepted' | 'dismissed' | 'snoozed';
+}
+
+export function useAutomations() {
+  const [automations, setAutomations] = useLocalStorage<Automation[]>('life-lab-automations', []);
+  const [logs, setLogs] = useLocalStorage<AutomationLog[]>('life-lab-automation-logs', []);
+
+  const addAutomation = (data: Omit<Automation, 'id' | 'createdAt'>) => {
+    const newAutomation: Automation = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setAutomations([...automations, newAutomation]);
+    return newAutomation.id;
+  };
+
+  const updateAutomation = (id: string, updates: Partial<Automation>) => {
+    setAutomations(automations.map(a => 
+      a.id === id ? { ...a, ...updates, updatedAt: new Date() } : a
+    ));
+  };
+
+  const deleteAutomation = (id: string) => {
+    setAutomations(automations.filter(a => a.id !== id));
+  };
+
+  const toggleAutomation = (id: string) => {
+    setAutomations(automations.map(a => 
+      a.id === id ? { ...a, enabled: !a.enabled } : a
+    ));
+  };
+
+  const logTrigger = (automationId: string, triggerType: AutomationTriggerType, actionsTaken: AutomationActionType[]) => {
+    const automation = automations.find(a => a.id === automationId);
+    const log: AutomationLog = {
+      id: nanoid(),
+      automationId,
+      automationName: automation?.name || 'Unknown',
+      triggeredAt: new Date(),
+      triggerType,
+      actionsTaken,
+    };
+    setLogs([log, ...logs].slice(0, 100));
+    
+    if (automation) {
+      updateAutomation(automationId, { lastTriggeredAt: new Date() });
+    }
+  };
+
+  const recordResponse = (logId: string, response: 'accepted' | 'dismissed' | 'snoozed') => {
+    setLogs(logs.map(l => l.id === logId ? { ...l, userResponse: response } : l));
+  };
+
+  const activeAutomations = automations.filter(a => a.enabled);
+  const templates = automations.filter(a => a.isTemplate);
+
+  const getDefaultTemplates = (): Omit<Automation, 'id' | 'createdAt'>[] => [
+    {
+      name: 'Morning Capacity Check',
+      description: 'Suggest capacity check-in when you start your day',
+      enabled: false,
+      triggers: [{ type: 'time-of-day', conditions: { hour: 8, minute: 0 } }],
+      actions: [{ type: 'suggest-routine', params: { routineName: 'Gentle Morning Start' }, optional: true }],
+      cooldownMinutes: 1440,
+      isTemplate: true,
+      templateCategory: 'routine',
+    },
+    {
+      name: 'Low Capacity Grounding',
+      description: 'Suggest grounding when capacity drops',
+      enabled: false,
+      triggers: [{ type: 'capacity-low', conditions: { threshold: 2 } }],
+      actions: [{ type: 'suggest-grounding', params: {}, optional: true }],
+      cooldownMinutes: 60,
+      isTemplate: true,
+      templateCategory: 'grounding',
+    },
+    {
+      name: 'Shutdown Prevention',
+      description: 'Alert when shutdown risk is high',
+      enabled: false,
+      triggers: [{ type: 'shutdown-risk', conditions: { threshold: 'high' } }],
+      actions: [{ type: 'suggest-protocol', params: { category: 'shutdown-safe' }, optional: true }],
+      cooldownMinutes: 30,
+      isTemplate: true,
+      templateCategory: 'shutdown-prevention',
+    },
+    {
+      name: 'Sensory Pacing',
+      description: 'Suggest break when sensory load is high',
+      enabled: false,
+      triggers: [{ type: 'sensory-high', conditions: { threshold: 4 } }],
+      actions: [{ type: 'suggest-break', params: { duration: 10 }, optional: true }],
+      cooldownMinutes: 45,
+      isTemplate: true,
+      templateCategory: 'sensory-pacing',
+    },
+  ];
+
+  return {
+    automations,
+    activeAutomations,
+    templates,
+    logs,
+    addAutomation,
+    updateAutomation,
+    deleteAutomation,
+    toggleAutomation,
+    logTrigger,
+    recordResponse,
+    getDefaultTemplates,
+  };
+}
+
+// ============================================================================
+// VERSION 27: COLLABORATION & SHARED PACKS LAYER
+// ============================================================================
+
+export type CollaboratorRole = 'owner' | 'editor' | 'viewer';
+
+export interface Collaborator {
+  id: string;
+  name: string;
+  email?: string;
+  role: CollaboratorRole;
+  addedAt: Date;
+  isPractitioner?: boolean;
+}
+
+export interface SharedPackVersion {
+  id: string;
+  version: number;
+  changes: string;
+  createdAt: Date;
+  createdBy: string;
+  snapshot: Record<string, any>;
+}
+
+export interface SharedPack {
+  id: string;
+  originalPackId?: string;
+  name: string;
+  description?: string;
+  type: 'protocol-pack' | 'routine' | 'template' | 'insight-collection';
+  content: Record<string, any>;
+  collaborators: Collaborator[];
+  versions: SharedPackVersion[];
+  currentVersion: number;
+  isPublic: boolean;
+  cloudSyncEnabled: boolean;
+  lastSyncAt?: Date;
+  createdAt: Date;
+  updatedAt?: Date;
+}
+
+export interface ShareInvite {
+  id: string;
+  packId: string;
+  packName: string;
+  fromName: string;
+  role: CollaboratorRole;
+  createdAt: Date;
+  expiresAt: Date;
+  status: 'pending' | 'accepted' | 'declined' | 'expired';
+}
+
+export function useSharedPacks() {
+  const [sharedPacks, setSharedPacks] = useLocalStorage<SharedPack[]>('life-lab-shared-packs', []);
+  const [invites, setInvites] = useLocalStorage<ShareInvite[]>('life-lab-share-invites', []);
+
+  const createSharedPack = (data: Omit<SharedPack, 'id' | 'versions' | 'currentVersion' | 'createdAt'>) => {
+    const newPack: SharedPack = {
+      ...data,
+      id: nanoid(),
+      versions: [],
+      currentVersion: 1,
+      createdAt: new Date(),
+    };
+    setSharedPacks([...sharedPacks, newPack]);
+    return newPack.id;
+  };
+
+  const updateSharedPack = (id: string, updates: Partial<SharedPack>, changeNote?: string) => {
+    setSharedPacks(sharedPacks.map(p => {
+      if (p.id !== id) return p;
+      
+      const newVersion: SharedPackVersion = {
+        id: nanoid(),
+        version: p.currentVersion + 1,
+        changes: changeNote || 'Updated',
+        createdAt: new Date(),
+        createdBy: 'user',
+        snapshot: { ...p.content },
+      };
+
+      return {
+        ...p,
+        ...updates,
+        versions: [...p.versions, newVersion].slice(-20),
+        currentVersion: p.currentVersion + 1,
+        updatedAt: new Date(),
+      };
+    }));
+  };
+
+  const deleteSharedPack = (id: string) => {
+    setSharedPacks(sharedPacks.filter(p => p.id !== id));
+  };
+
+  const addCollaborator = (packId: string, collaborator: Omit<Collaborator, 'id' | 'addedAt'>) => {
+    setSharedPacks(sharedPacks.map(p => {
+      if (p.id !== packId) return p;
+      const newCollab: Collaborator = {
+        ...collaborator,
+        id: nanoid(),
+        addedAt: new Date(),
+      };
+      return { ...p, collaborators: [...p.collaborators, newCollab] };
+    }));
+  };
+
+  const removeCollaborator = (packId: string, collabId: string) => {
+    setSharedPacks(sharedPacks.map(p => 
+      p.id === packId 
+        ? { ...p, collaborators: p.collaborators.filter(c => c.id !== collabId) }
+        : p
+    ));
+  };
+
+  const updateCollaboratorRole = (packId: string, collabId: string, role: CollaboratorRole) => {
+    setSharedPacks(sharedPacks.map(p => {
+      if (p.id !== packId) return p;
+      return {
+        ...p,
+        collaborators: p.collaborators.map(c => 
+          c.id === collabId ? { ...c, role } : c
+        ),
+      };
+    }));
+  };
+
+  const revertToVersion = (packId: string, versionId: string) => {
+    const pack = sharedPacks.find(p => p.id === packId);
+    const version = pack?.versions.find(v => v.id === versionId);
+    if (pack && version) {
+      updateSharedPack(packId, { content: version.snapshot }, `Reverted to version ${version.version}`);
+    }
+  };
+
+  const createInvite = (packId: string, role: CollaboratorRole): string => {
+    const pack = sharedPacks.find(p => p.id === packId);
+    const invite: ShareInvite = {
+      id: nanoid(),
+      packId,
+      packName: pack?.name || 'Unknown',
+      fromName: 'You',
+      role,
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      status: 'pending',
+    };
+    setInvites([...invites, invite]);
+    return invite.id;
+  };
+
+  const respondToInvite = (inviteId: string, accept: boolean) => {
+    setInvites(invites.map(i => 
+      i.id === inviteId ? { ...i, status: accept ? 'accepted' : 'declined' } : i
+    ));
+  };
+
+  const myPacks = sharedPacks.filter(p => p.collaborators.some(c => c.role === 'owner'));
+  const collaboratingPacks = sharedPacks.filter(p => !p.collaborators.some(c => c.role === 'owner'));
+
+  return {
+    sharedPacks,
+    myPacks,
+    collaboratingPacks,
+    invites,
+    createSharedPack,
+    updateSharedPack,
+    deleteSharedPack,
+    addCollaborator,
+    removeCollaborator,
+    updateCollaboratorRole,
+    revertToVersion,
+    createInvite,
+    respondToInvite,
+  };
+}
+
+// ============================================================================
+// VERSION 28: WORKSPACE & PROJECT LAYER
+// ============================================================================
+
+export type ProjectStatus = 'planning' | 'active' | 'paused' | 'completed' | 'archived';
+export type TaskStatus = 'pending' | 'in-progress' | 'completed' | 'blocked' | 'cancelled';
+export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent';
+
+export interface ProjectTask {
+  id: string;
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  dueDate?: Date;
+  estimatedMinutes?: number;
+  actualMinutes?: number;
+  linkedRoutineId?: string;
+  linkedProtocolId?: string;
+  sensoryLoad?: 1 | 2 | 3 | 4 | 5;
+  energyRequired?: 1 | 2 | 3 | 4 | 5;
+  tags?: string[];
+  completedAt?: Date;
+  createdAt: Date;
+}
+
+export interface ProjectMilestone {
+  id: string;
+  title: string;
+  description?: string;
+  dueDate?: Date;
+  completedAt?: Date;
+  taskIds: string[];
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  description?: string;
+  status: ProjectStatus;
+  templateId?: string;
+  tasks: ProjectTask[];
+  milestones: ProjectMilestone[];
+  linkedPersonaId?: string;
+  linkedContextId?: string;
+  startDate?: Date;
+  targetEndDate?: Date;
+  actualEndDate?: Date;
+  insights: string[];
+  notes?: string;
+  createdAt: Date;
+  updatedAt?: Date;
+}
+
+export interface ProjectTemplate {
+  id: string;
+  name: string;
+  description?: string;
+  category: 'life-transition' | 'recovery' | 'skill-building' | 'work' | 'custom';
+  defaultTasks: Omit<ProjectTask, 'id' | 'createdAt'>[];
+  defaultMilestones: Omit<ProjectMilestone, 'id' | 'taskIds'>[];
+  estimatedDays?: number;
+  recommendedRoutineIds?: string[];
+  recommendedProtocolIds?: string[];
+  isBuiltIn: boolean;
+  createdAt: Date;
+}
+
+export function useProjects() {
+  const [projects, setProjects] = useLocalStorage<Project[]>('life-lab-projects', []);
+  const [templates, setTemplates] = useLocalStorage<ProjectTemplate[]>('life-lab-project-templates', []);
+
+  const createProject = (data: Omit<Project, 'id' | 'tasks' | 'milestones' | 'insights' | 'createdAt'>) => {
+    const newProject: Project = {
+      ...data,
+      id: nanoid(),
+      tasks: [],
+      milestones: [],
+      insights: [],
+      createdAt: new Date(),
+    };
+    setProjects([...projects, newProject]);
+    return newProject.id;
+  };
+
+  const createFromTemplate = (templateId: string, name: string): string => {
+    const template = templates.find(t => t.id === templateId);
+    if (!template) return '';
+
+    const tasks: ProjectTask[] = template.defaultTasks.map(t => ({
+      ...t,
+      id: nanoid(),
+      createdAt: new Date(),
+    }));
+
+    const milestones: ProjectMilestone[] = template.defaultMilestones.map(m => ({
+      ...m,
+      id: nanoid(),
+      taskIds: [],
+    }));
+
+    const newProject: Project = {
+      id: nanoid(),
+      name,
+      description: template.description,
+      status: 'planning',
+      templateId,
+      tasks,
+      milestones,
+      insights: [],
+      createdAt: new Date(),
+    };
+
+    setProjects([...projects, newProject]);
+    return newProject.id;
+  };
+
+  const updateProject = (id: string, updates: Partial<Project>) => {
+    setProjects(projects.map(p => 
+      p.id === id ? { ...p, ...updates, updatedAt: new Date() } : p
+    ));
+  };
+
+  const deleteProject = (id: string) => {
+    setProjects(projects.filter(p => p.id !== id));
+  };
+
+  const addTask = (projectId: string, task: Omit<ProjectTask, 'id' | 'createdAt'>) => {
+    const newTask: ProjectTask = {
+      ...task,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setProjects(projects.map(p => 
+      p.id === projectId ? { ...p, tasks: [...p.tasks, newTask] } : p
+    ));
+    return newTask.id;
+  };
+
+  const updateTask = (projectId: string, taskId: string, updates: Partial<ProjectTask>) => {
+    setProjects(projects.map(p => {
+      if (p.id !== projectId) return p;
+      return {
+        ...p,
+        tasks: p.tasks.map(t => 
+          t.id === taskId 
+            ? { ...t, ...updates, completedAt: updates.status === 'completed' ? new Date() : t.completedAt }
+            : t
+        ),
+      };
+    }));
+  };
+
+  const deleteTask = (projectId: string, taskId: string) => {
+    setProjects(projects.map(p => 
+      p.id === projectId ? { ...p, tasks: p.tasks.filter(t => t.id !== taskId) } : p
+    ));
+  };
+
+  const addMilestone = (projectId: string, milestone: Omit<ProjectMilestone, 'id' | 'taskIds'>) => {
+    const newMilestone: ProjectMilestone = {
+      ...milestone,
+      id: nanoid(),
+      taskIds: [],
+    };
+    setProjects(projects.map(p => 
+      p.id === projectId ? { ...p, milestones: [...p.milestones, newMilestone] } : p
+    ));
+  };
+
+  const addProjectInsight = (projectId: string, insight: string) => {
+    setProjects(projects.map(p => 
+      p.id === projectId ? { ...p, insights: [...p.insights, insight] } : p
+    ));
+  };
+
+  const createTemplate = (data: Omit<ProjectTemplate, 'id' | 'createdAt' | 'isBuiltIn'>) => {
+    const newTemplate: ProjectTemplate = {
+      ...data,
+      id: nanoid(),
+      isBuiltIn: false,
+      createdAt: new Date(),
+    };
+    setTemplates([...templates, newTemplate]);
+    return newTemplate.id;
+  };
+
+  const getDefaultTemplates = (): Omit<ProjectTemplate, 'id' | 'createdAt'>[] => [
+    {
+      name: 'Moving House',
+      description: 'ND-friendly project plan for moving to a new home',
+      category: 'life-transition',
+      defaultTasks: [
+        { title: 'Research neighborhoods', status: 'pending', priority: 'high', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Sort and declutter belongings', status: 'pending', priority: 'medium', energyRequired: 4, sensoryLoad: 3 },
+        { title: 'Pack non-essentials', status: 'pending', priority: 'medium', energyRequired: 4, sensoryLoad: 3 },
+        { title: 'Arrange utilities transfer', status: 'pending', priority: 'high', energyRequired: 2, sensoryLoad: 2 },
+        { title: 'Pack essentials box', status: 'pending', priority: 'high', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Moving day recovery plan', status: 'pending', priority: 'urgent', energyRequired: 5, sensoryLoad: 5 },
+      ],
+      defaultMilestones: [
+        { title: 'New home secured' },
+        { title: 'Packing complete' },
+        { title: 'Moved in and settled' },
+      ],
+      estimatedDays: 60,
+      isBuiltIn: true,
+    },
+    {
+      name: 'Job Change',
+      description: 'Managing transition to a new job with ND support',
+      category: 'life-transition',
+      defaultTasks: [
+        { title: 'Prepare for first day', status: 'pending', priority: 'high', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Map commute and sensory needs', status: 'pending', priority: 'high', energyRequired: 2, sensoryLoad: 3 },
+        { title: 'Set up workspace accommodations', status: 'pending', priority: 'high', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Build buffer days into calendar', status: 'pending', priority: 'medium', energyRequired: 2, sensoryLoad: 1 },
+        { title: 'Establish new routines', status: 'pending', priority: 'medium', energyRequired: 3, sensoryLoad: 2 },
+      ],
+      defaultMilestones: [
+        { title: 'First week complete' },
+        { title: 'First month complete' },
+        { title: 'Fully settled (3 months)' },
+      ],
+      estimatedDays: 90,
+      isBuiltIn: true,
+    },
+    {
+      name: 'Burnout Recovery',
+      description: 'Structured recovery plan for burnout',
+      category: 'recovery',
+      defaultTasks: [
+        { title: 'Identify current stressors', status: 'pending', priority: 'high', energyRequired: 2, sensoryLoad: 1 },
+        { title: 'Reduce commitments by 50%', status: 'pending', priority: 'urgent', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Establish rest routine', status: 'pending', priority: 'high', energyRequired: 2, sensoryLoad: 1 },
+        { title: 'Identify early warning signs', status: 'pending', priority: 'high', energyRequired: 2, sensoryLoad: 1 },
+        { title: 'Build sustainable schedule', status: 'pending', priority: 'medium', energyRequired: 3, sensoryLoad: 2 },
+        { title: 'Create prevention plan', status: 'pending', priority: 'medium', energyRequired: 2, sensoryLoad: 1 },
+      ],
+      defaultMilestones: [
+        { title: 'Acute phase managed' },
+        { title: 'Energy returning' },
+        { title: 'Sustainable routines established' },
+      ],
+      estimatedDays: 90,
+      isBuiltIn: true,
+    },
+  ];
+
+  const activeProjects = projects.filter(p => p.status === 'active');
+  const completedProjects = projects.filter(p => p.status === 'completed');
+
+  return {
+    projects,
+    activeProjects,
+    completedProjects,
+    templates,
+    createProject,
+    createFromTemplate,
+    updateProject,
+    deleteProject,
+    addTask,
+    updateTask,
+    deleteTask,
+    addMilestone,
+    addProjectInsight,
+    createTemplate,
+    getDefaultTemplates,
+  };
+}
+
+// ============================================================================
+// VERSION 29: ENVIRONMENT & SENSORY MAPPING LAYER
+// ============================================================================
+
+export type SensoryFactor = 
+  | 'noise'
+  | 'lighting'
+  | 'temperature'
+  | 'crowding'
+  | 'smells'
+  | 'movement'
+  | 'predictability'
+  | 'escape-routes';
+
+export interface SensoryProfile {
+  noise: 1 | 2 | 3 | 4 | 5;
+  lighting: 1 | 2 | 3 | 4 | 5;
+  temperature: 1 | 2 | 3 | 4 | 5;
+  crowding: 1 | 2 | 3 | 4 | 5;
+  smells: 1 | 2 | 3 | 4 | 5;
+  movement: 1 | 2 | 3 | 4 | 5;
+  predictability: 1 | 2 | 3 | 4 | 5;
+  escapeRoutes: 1 | 2 | 3 | 4 | 5;
+}
+
+export interface Environment {
+  id: string;
+  name: string;
+  description?: string;
+  type: 'home' | 'work' | 'commute' | 'shops' | 'social' | 'medical' | 'outdoor' | 'custom';
+  icon: string;
+  color: string;
+  sensoryProfile: SensoryProfile;
+  overallSensoryLoad: 1 | 2 | 3 | 4 | 5;
+  warnings: string[];
+  calmingFeatures: string[];
+  linkedContextId?: string;
+  linkedPersonaId?: string;
+  preferredRoutineIds: string[];
+  emergencyProtocolId?: string;
+  notes?: string;
+  visitCount: number;
+  lastVisitAt?: Date;
+  createdAt: Date;
+  updatedAt?: Date;
+}
+
+export interface EnvironmentVisit {
+  id: string;
+  environmentId: string;
+  startedAt: Date;
+  endedAt?: Date;
+  sensoryRating?: 1 | 2 | 3 | 4 | 5;
+  energyBefore?: 1 | 2 | 3 | 4 | 5;
+  energyAfter?: 1 | 2 | 3 | 4 | 5;
+  notes?: string;
+  triggeredShutdown?: boolean;
+}
+
+export interface EnvironmentInsight {
+  id: string;
+  environmentId: string;
+  environmentName: string;
+  type: 'sensory-spike' | 'energy-drain' | 'positive-pattern' | 'warning' | 'suggestion';
+  content: string;
+  confidence: number;
+  createdAt: Date;
+}
+
+export function useEnvironments() {
+  const [environments, setEnvironments] = useLocalStorage<Environment[]>('life-lab-environments', []);
+  const [visits, setVisits] = useLocalStorage<EnvironmentVisit[]>('life-lab-environment-visits', []);
+  const [insights, setInsights] = useLocalStorage<EnvironmentInsight[]>('life-lab-environment-insights', []);
+  const [activeEnvironmentId, setActiveEnvironmentId] = useLocalStorage<string | null>('life-lab-active-environment', null);
+
+  const createEnvironment = (data: Omit<Environment, 'id' | 'visitCount' | 'createdAt'>) => {
+    const newEnv: Environment = {
+      ...data,
+      id: nanoid(),
+      visitCount: 0,
+      createdAt: new Date(),
+    };
+    setEnvironments([...environments, newEnv]);
+    return newEnv.id;
+  };
+
+  const updateEnvironment = (id: string, updates: Partial<Environment>) => {
+    setEnvironments(environments.map(e => 
+      e.id === id ? { ...e, ...updates, updatedAt: new Date() } : e
+    ));
+  };
+
+  const deleteEnvironment = (id: string) => {
+    setEnvironments(environments.filter(e => e.id !== id));
+    if (activeEnvironmentId === id) setActiveEnvironmentId(null);
+  };
+
+  const setActiveEnvironment = (id: string | null) => {
+    setActiveEnvironmentId(id);
+    if (id) {
+      const env = environments.find(e => e.id === id);
+      if (env) {
+        updateEnvironment(id, { 
+          visitCount: env.visitCount + 1,
+          lastVisitAt: new Date(),
+        });
+        
+        const visit: EnvironmentVisit = {
+          id: nanoid(),
+          environmentId: id,
+          startedAt: new Date(),
+        };
+        setVisits([visit, ...visits].slice(0, 200));
+      }
+    }
+  };
+
+  const endEnvironmentVisit = (rating?: 1 | 2 | 3 | 4 | 5, energyAfter?: 1 | 2 | 3 | 4 | 5, notes?: string) => {
+    const activeVisit = visits.find(v => v.environmentId === activeEnvironmentId && !v.endedAt);
+    if (activeVisit) {
+      setVisits(visits.map(v => 
+        v.id === activeVisit.id 
+          ? { ...v, endedAt: new Date(), sensoryRating: rating, energyAfter, notes }
+          : v
+      ));
+    }
+    setActiveEnvironmentId(null);
+  };
+
+  const addInsight = (data: Omit<EnvironmentInsight, 'id' | 'createdAt'>) => {
+    const newInsight: EnvironmentInsight = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setInsights([newInsight, ...insights].slice(0, 100));
+  };
+
+  const calculateOverallSensoryLoad = (profile: SensoryProfile): 1 | 2 | 3 | 4 | 5 => {
+    const values = Object.values(profile);
+    const avg = values.reduce((a, b) => a + b, 0) / values.length;
+    return Math.round(avg) as 1 | 2 | 3 | 4 | 5;
+  };
+
+  const getDefaultEnvironments = (): Omit<Environment, 'id' | 'visitCount' | 'createdAt'>[] => [
+    {
+      name: 'Home - Living Space',
+      type: 'home',
+      icon: 'home',
+      color: '#4CAF50',
+      sensoryProfile: { noise: 2, lighting: 2, temperature: 2, crowding: 1, smells: 1, movement: 1, predictability: 5, escapeRoutes: 5 },
+      overallSensoryLoad: 2,
+      warnings: [],
+      calmingFeatures: ['Familiar space', 'Control over environment', 'Safe retreat'],
+      preferredRoutineIds: [],
+    },
+    {
+      name: 'Work - Office',
+      type: 'work',
+      icon: 'briefcase',
+      color: '#2196F3',
+      sensoryProfile: { noise: 4, lighting: 4, temperature: 3, crowding: 3, smells: 2, movement: 3, predictability: 3, escapeRoutes: 3 },
+      overallSensoryLoad: 3,
+      warnings: ['Fluorescent lighting', 'Open plan noise'],
+      calmingFeatures: [],
+      preferredRoutineIds: [],
+    },
+    {
+      name: 'Commute',
+      type: 'commute',
+      icon: 'car',
+      color: '#FF9800',
+      sensoryProfile: { noise: 4, lighting: 3, temperature: 3, crowding: 4, smells: 3, movement: 4, predictability: 2, escapeRoutes: 2 },
+      overallSensoryLoad: 4,
+      warnings: ['Unpredictable delays', 'Crowding', 'No control over environment'],
+      calmingFeatures: [],
+      preferredRoutineIds: [],
+    },
+    {
+      name: 'Supermarket',
+      type: 'shops',
+      icon: 'shopping-cart',
+      color: '#E91E63',
+      sensoryProfile: { noise: 4, lighting: 5, temperature: 3, crowding: 4, smells: 4, movement: 4, predictability: 3, escapeRoutes: 4 },
+      overallSensoryLoad: 4,
+      warnings: ['Bright lighting', 'Background music', 'Crowded aisles', 'Strong smells'],
+      calmingFeatures: [],
+      preferredRoutineIds: [],
+    },
+  ];
+
+  const activeEnvironment = environments.find(e => e.id === activeEnvironmentId);
+  const highSensoryEnvironments = environments.filter(e => e.overallSensoryLoad >= 4);
+  const lowSensoryEnvironments = environments.filter(e => e.overallSensoryLoad <= 2);
+
+  return {
+    environments,
+    activeEnvironment,
+    activeEnvironmentId,
+    visits,
+    insights,
+    highSensoryEnvironments,
+    lowSensoryEnvironments,
+    createEnvironment,
+    updateEnvironment,
+    deleteEnvironment,
+    setActiveEnvironment,
+    endEnvironmentVisit,
+    addInsight,
+    calculateOverallSensoryLoad,
+    getDefaultEnvironments,
+  };
+}
+
+// ============================================================================
+// VERSION 30: ECOSYSTEM & EXTENSIBILITY LAYER
+// ============================================================================
+
+export type PluginCategory = 'dashboard' | 'routine' | 'insight' | 'persona' | 'integration' | 'theme' | 'other';
+export type PluginStatus = 'active' | 'inactive' | 'error';
+
+export interface Plugin {
+  id: string;
+  name: string;
+  description?: string;
+  version: string;
+  author?: string;
+  category: PluginCategory;
+  status: PluginStatus;
+  config: Record<string, any>;
+  permissions: string[];
+  installedAt: Date;
+  lastUpdatedAt?: Date;
+}
+
+export interface ThemeConfig {
+  id: string;
+  name: string;
+  description?: string;
+  isBuiltIn: boolean;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    foreground: string;
+    muted: string;
+    border: string;
+  };
+  fonts?: {
+    heading?: string;
+    body?: string;
+  };
+  borderRadius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
+  createdAt: Date;
+}
+
+export interface UserProfileExport {
+  version: string;
+  exportedAt: Date;
+  sections: {
+    operatingManual: boolean;
+    cycles: boolean;
+    experiments: boolean;
+    protocols: boolean;
+    routines: boolean;
+    contexts: boolean;
+    personas: boolean;
+    projects: boolean;
+    environments: boolean;
+    automations: boolean;
+    settings: boolean;
+  };
+  data: Record<string, any>;
+}
+
+export interface AdvancedSettings {
+  enableDeveloperMode: boolean;
+  showExperimentalFeatures: boolean;
+  dataRetentionDays: number;
+  autoArchiveEnabled: boolean;
+  autoArchiveDays: number;
+  enablePlugins: boolean;
+  enableCloudSync: boolean;
+  enableAnonymousAnalytics: boolean;
+  customCssEnabled: boolean;
+  customCss?: string;
+}
+
+export function useEcosystem() {
+  const [plugins, setPlugins] = useLocalStorage<Plugin[]>('life-lab-plugins', []);
+  const [themes, setThemes] = useLocalStorage<ThemeConfig[]>('life-lab-themes', []);
+  const [activeThemeId, setActiveThemeId] = useLocalStorage<string>('life-lab-active-theme', 'default');
+  const [advancedSettings, setAdvancedSettings] = useLocalStorage<AdvancedSettings>('life-lab-advanced-settings', {
+    enableDeveloperMode: false,
+    showExperimentalFeatures: false,
+    dataRetentionDays: 365,
+    autoArchiveEnabled: false,
+    autoArchiveDays: 180,
+    enablePlugins: false,
+    enableCloudSync: false,
+    enableAnonymousAnalytics: false,
+    customCssEnabled: false,
+  });
+
+  const installPlugin = (plugin: Omit<Plugin, 'id' | 'status' | 'installedAt'>) => {
+    const newPlugin: Plugin = {
+      ...plugin,
+      id: nanoid(),
+      status: 'inactive',
+      installedAt: new Date(),
+    };
+    setPlugins([...plugins, newPlugin]);
+    return newPlugin.id;
+  };
+
+  const uninstallPlugin = (id: string) => {
+    setPlugins(plugins.filter(p => p.id !== id));
+  };
+
+  const togglePlugin = (id: string) => {
+    setPlugins(plugins.map(p => 
+      p.id === id ? { ...p, status: p.status === 'active' ? 'inactive' : 'active' } : p
+    ));
+  };
+
+  const updatePluginConfig = (id: string, config: Record<string, any>) => {
+    setPlugins(plugins.map(p => 
+      p.id === id ? { ...p, config: { ...p.config, ...config }, lastUpdatedAt: new Date() } : p
+    ));
+  };
+
+  const createTheme = (theme: Omit<ThemeConfig, 'id' | 'isBuiltIn' | 'createdAt'>) => {
+    const newTheme: ThemeConfig = {
+      ...theme,
+      id: nanoid(),
+      isBuiltIn: false,
+      createdAt: new Date(),
+    };
+    setThemes([...themes, newTheme]);
+    return newTheme.id;
+  };
+
+  const deleteTheme = (id: string) => {
+    const theme = themes.find(t => t.id === id);
+    if (theme?.isBuiltIn) return;
+    setThemes(themes.filter(t => t.id !== id));
+    if (activeThemeId === id) setActiveThemeId('default');
+  };
+
+  const setActiveTheme = (id: string) => {
+    setActiveThemeId(id);
+  };
+
+  const updateAdvancedSettings = (updates: Partial<AdvancedSettings>) => {
+    setAdvancedSettings({ ...advancedSettings, ...updates });
+  };
+
+  const exportProfile = (sections: UserProfileExport['sections']): UserProfileExport => {
+    const data: Record<string, any> = {};
+    
+    if (sections.settings) {
+      data.advancedSettings = advancedSettings;
+      data.themes = themes;
+    }
+    
+    return {
+      version: '30.0.0',
+      exportedAt: new Date(),
+      sections,
+      data,
+    };
+  };
+
+  const importProfile = (profileData: UserProfileExport): boolean => {
+    try {
+      if (profileData.sections.settings && profileData.data.advancedSettings) {
+        setAdvancedSettings(profileData.data.advancedSettings);
+      }
+      if (profileData.sections.settings && profileData.data.themes) {
+        setThemes([...themes, ...profileData.data.themes.filter((t: ThemeConfig) => !t.isBuiltIn)]);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const archiveOldData = (olderThanDays: number): number => {
+    console.log(`Would archive data older than ${olderThanDays} days`);
+    return 0;
+  };
+
+  const getDefaultThemes = (): Omit<ThemeConfig, 'id' | 'createdAt'>[] => [
+    {
+      name: 'Calm Default',
+      description: 'Soft, calming colors for reduced visual stress',
+      isBuiltIn: true,
+      colors: {
+        primary: '#6366F1',
+        secondary: '#8B5CF6',
+        accent: '#06B6D4',
+        background: '#F8FAFC',
+        foreground: '#1E293B',
+        muted: '#94A3B8',
+        border: '#E2E8F0',
+      },
+      borderRadius: 'md',
+    },
+    {
+      name: 'Forest',
+      description: 'Earthy greens and browns for grounding',
+      isBuiltIn: true,
+      colors: {
+        primary: '#059669',
+        secondary: '#0D9488',
+        accent: '#84CC16',
+        background: '#ECFDF5',
+        foreground: '#064E3B',
+        muted: '#6EE7B7',
+        border: '#A7F3D0',
+      },
+      borderRadius: 'md',
+    },
+    {
+      name: 'Sunset',
+      description: 'Warm oranges and pinks for comfort',
+      isBuiltIn: true,
+      colors: {
+        primary: '#F97316',
+        secondary: '#EC4899',
+        accent: '#EAB308',
+        background: '#FFF7ED',
+        foreground: '#7C2D12',
+        muted: '#FDBA74',
+        border: '#FED7AA',
+      },
+      borderRadius: 'md',
+    },
+  ];
+
+  const activePlugins = plugins.filter(p => p.status === 'active');
+  const activeTheme = themes.find(t => t.id === activeThemeId);
+
+  return {
+    plugins,
+    activePlugins,
+    themes,
+    activeTheme,
+    activeThemeId,
+    advancedSettings,
+    installPlugin,
+    uninstallPlugin,
+    togglePlugin,
+    updatePluginConfig,
+    createTheme,
+    deleteTheme,
+    setActiveTheme,
+    updateAdvancedSettings,
+    exportProfile,
+    importProfile,
+    archiveOldData,
+    getDefaultThemes,
+  };
+}
