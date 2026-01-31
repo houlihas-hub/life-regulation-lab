@@ -96,6 +96,61 @@ export interface ProtocolPack {
 }
 
 // ============================================
+// ROUTINE & RHYTHM TYPES (Version 13)
+// ============================================
+
+// Rhythm phases throughout the day
+export type RhythmPhase = 'morning' | 'mid-day' | 'evening' | 'shutdown-safe' | 'sensory-safe';
+
+// Pacing options for routine steps
+export type PacingType = 'slow' | 'gentle' | 'moderate' | 'flexible';
+
+// Individual step within a routine
+export interface RoutineStep {
+  id: string;
+  title: string;
+  description?: string;
+  duration?: number; // in minutes
+  sensoryNotes?: string; // sensory considerations for this step
+  pacing: PacingType;
+  hasTimer?: boolean; // whether to show countdown timer
+  linkedProtocolId?: string; // optional link to a protocol
+  linkedExperimentId?: string; // optional link to an experiment
+  order: number;
+}
+
+// Complete routine with steps and metadata
+export interface Routine {
+  id: string;
+  name: string;
+  description: string;
+  phase: RhythmPhase;
+  steps: RoutineStep[];
+  tags: string[];
+  linkedOMSections?: string[]; // optional links to Operating Manual sections
+  isActive: boolean;
+  isPractitionerRoutine?: boolean; // for practitioner-grade routines
+  estimatedDuration?: number; // total minutes
+  capacityLevel?: 'low' | 'medium' | 'high'; // recommended capacity level
+  sensoryContext?: 'low-stim' | 'moderate' | 'flexible'; // sensory environment
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+// Current capacity estimate (1-5 scale for each dimension)
+export interface CapacityEstimate {
+  id: string;
+  date: Date | string;
+  time: string; // HH:MM format
+  energy: number; // 1-5
+  sensoryLoad: number; // 1-5 (current load, not tolerance)
+  cognitiveBandwidth: number; // 1-5
+  emotionalCapacity: number; // 1-5
+  overallCapacity: number; // calculated average
+  notes?: string;
+}
+
+// ============================================
 // DEFAULT DATA
 // ============================================
 
@@ -273,6 +328,126 @@ const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
     isEditable: false,
     isPractitionerPack: true,
     license: "free",
+    createdAt: new Date()
+  },
+];
+
+// Default routines for different phases and capacity levels
+const DEFAULT_ROUTINES: Routine[] = [
+  {
+    id: "routine-morning-gentle",
+    name: "Gentle Morning Start",
+    description: "A calm, low-demand morning routine for building capacity gradually",
+    phase: "morning",
+    steps: [
+      { id: "gms-1", title: "Wake Gently", description: "Stay in bed for 2-3 minutes. No phone. Just breathe.", duration: 3, pacing: "slow", order: 0 },
+      { id: "gms-2", title: "Hydrate", description: "Drink a glass of water before anything else.", duration: 2, pacing: "gentle", order: 1 },
+      { id: "gms-3", title: "Sensory Check", description: "Notice: Light level okay? Sounds manageable? Temperature comfortable?", duration: 2, pacing: "slow", sensoryNotes: "Adjust environment before continuing if needed", order: 2 },
+      { id: "gms-4", title: "Gentle Movement", description: "Stretch, walk around room, or do light body movements.", duration: 5, pacing: "gentle", order: 3 },
+      { id: "gms-5", title: "Nourishment", description: "Eat something simple. Don't overthink it.", duration: 10, pacing: "flexible", order: 4 },
+    ],
+    tags: ["morning", "gentle", "low-capacity"],
+    isActive: true,
+    capacityLevel: "low",
+    sensoryContext: "low-stim",
+    estimatedDuration: 22,
+    createdAt: new Date()
+  },
+  {
+    id: "routine-midday-reset",
+    name: "Midday Reset",
+    description: "A brief pause to check in and recalibrate mid-day",
+    phase: "mid-day",
+    steps: [
+      { id: "mdr-1", title: "Pause Current Task", description: "Set a natural stopping point. Save your work.", duration: 2, pacing: "gentle", order: 0 },
+      { id: "mdr-2", title: "Body Scan", description: "Quick check: Tension? Hunger? Thirst? Need bathroom?", duration: 2, pacing: "slow", order: 1 },
+      { id: "mdr-3", title: "Sensory Reset", description: "Step away from screens. Look at something distant. Reduce noise if possible.", duration: 3, pacing: "gentle", sensoryNotes: "This step is especially important after screen-heavy work", order: 2 },
+      { id: "mdr-4", title: "Move", description: "Walk, stretch, or change position for a few minutes.", duration: 5, pacing: "moderate", order: 3 },
+      { id: "mdr-5", title: "Refuel", description: "Snack and hydrate if needed.", duration: 5, pacing: "flexible", order: 4 },
+    ],
+    tags: ["midday", "reset", "break"],
+    isActive: true,
+    capacityLevel: "medium",
+    sensoryContext: "moderate",
+    estimatedDuration: 17,
+    createdAt: new Date()
+  },
+  {
+    id: "routine-evening-wind",
+    name: "Evening Wind-Down",
+    description: "Transition from active day to restful evening",
+    phase: "evening",
+    steps: [
+      { id: "ewd-1", title: "Day Closing", description: "Review what got done. Acknowledge effort, not just outcomes.", duration: 5, pacing: "slow", order: 0 },
+      { id: "ewd-2", title: "Tomorrow Prep", description: "One small thing ready for morning (clothes, bag, etc.)", duration: 5, pacing: "gentle", order: 1 },
+      { id: "ewd-3", title: "Sensory Softening", description: "Dim lights, reduce noise, maybe add calming scents or sounds.", duration: 3, pacing: "slow", sensoryNotes: "This signals to your system that the active day is ending", order: 2 },
+      { id: "ewd-4", title: "Screen Sunset", description: "Set a time to stop screens. Switch to low-stimulation activities.", duration: 2, pacing: "gentle", order: 3 },
+      { id: "ewd-5", title: "Comfort Ritual", description: "Something pleasant: tea, reading, music, gentle stretching.", duration: 15, pacing: "slow", order: 4 },
+    ],
+    tags: ["evening", "wind-down", "transition"],
+    isActive: true,
+    capacityLevel: "low",
+    sensoryContext: "low-stim",
+    estimatedDuration: 30,
+    createdAt: new Date()
+  },
+  {
+    id: "routine-shutdown-safe",
+    name: "Shutdown Safety Routine",
+    description: "For when capacity is very low or shutdown is imminent/occurring",
+    phase: "shutdown-safe",
+    steps: [
+      { id: "sds-1", title: "Stop All Demands", description: "Nothing is required right now. Tasks can wait.", duration: 1, pacing: "slow", order: 0 },
+      { id: "sds-2", title: "Safe Space", description: "Go to your designated quiet/safe spot if possible.", duration: 2, pacing: "slow", sensoryNotes: "Low light, reduced sound, familiar textures", order: 1 },
+      { id: "sds-3", title: "Pressure/Comfort", description: "Weighted blanket, tight hug, compression if it helps.", duration: 10, pacing: "slow", order: 2 },
+      { id: "sds-4", title: "Minimal Input", description: "No questions, no decisions, no conversation unless wanted.", duration: 15, pacing: "slow", order: 3 },
+      { id: "sds-5", title: "Time Signal", description: "Set a gentle timer for check-in. No rush to 'recover'.", duration: 1, pacing: "slow", hasTimer: true, order: 4 },
+    ],
+    tags: ["shutdown", "safety", "low-capacity", "crisis"],
+    isActive: true,
+    capacityLevel: "low",
+    sensoryContext: "low-stim",
+    estimatedDuration: 29,
+    createdAt: new Date()
+  },
+  {
+    id: "routine-sensory-safe",
+    name: "Sensory Overload Recovery",
+    description: "For managing and recovering from sensory overwhelm",
+    phase: "sensory-safe",
+    steps: [
+      { id: "ssr-1", title: "Reduce Input", description: "Remove or move away from sensory sources (noise, lights, crowds).", duration: 2, pacing: "slow", sensoryNotes: "Priority: stop the incoming overload", order: 0 },
+      { id: "ssr-2", title: "Protective Gear", description: "Noise-canceling headphones, sunglasses, or other sensory shields.", duration: 1, pacing: "gentle", order: 1 },
+      { id: "ssr-3", title: "Grounding Touch", description: "Hold something with a comforting texture. Focus on that sensation.", duration: 5, pacing: "slow", order: 2 },
+      { id: "ssr-4", title: "Regulate Breathing", description: "Slow, deep breaths. Exhale longer than inhale.", duration: 5, pacing: "slow", order: 3 },
+      { id: "ssr-5", title: "Wait It Out", description: "Stay in reduced-input state until system calms. No timeline pressure.", duration: 15, pacing: "slow", order: 4 },
+    ],
+    tags: ["sensory", "overload", "recovery"],
+    isActive: true,
+    capacityLevel: "low",
+    sensoryContext: "low-stim",
+    estimatedDuration: 28,
+    createdAt: new Date()
+  },
+  {
+    id: "routine-practitioner-intake",
+    name: "Client Intake Rhythm",
+    description: "Practitioner routine for initial client sessions",
+    phase: "morning",
+    steps: [
+      { id: "pir-1", title: "Welcome & Orient", description: "Explain what this session involves. Check consent and comfort.", duration: 5, pacing: "gentle", order: 0 },
+      { id: "pir-2", title: "Current State Check", description: "How is the client feeling right now? Capacity level?", duration: 3, pacing: "gentle", order: 1 },
+      { id: "pir-3", title: "History Overview", description: "Brief exploration of regulation history and patterns.", duration: 15, pacing: "moderate", order: 2 },
+      { id: "pir-4", title: "Sensory Profile", description: "Identify sensory preferences and sensitivities.", duration: 10, pacing: "gentle", sensoryNotes: "Be attentive to client's sensory state during this discussion", order: 3 },
+      { id: "pir-5", title: "Goals & Hopes", description: "What does the client want from working together?", duration: 10, pacing: "gentle", order: 4 },
+      { id: "pir-6", title: "Session Close", description: "Summarize, set next steps, check how they're feeling.", duration: 5, pacing: "slow", order: 5 },
+    ],
+    tags: ["practitioner", "intake", "assessment"],
+    isActive: false,
+    isPractitionerRoutine: true,
+    capacityLevel: "medium",
+    sensoryContext: "moderate",
+    estimatedDuration: 48,
     createdAt: new Date()
   },
 ];
@@ -486,6 +661,173 @@ export function useProtocols() {
   };
 
   return { protocols, addProtocol, updateProtocol, deleteProtocol, linkProtocolToCycle, getByCategory };
+}
+
+// ============================================
+// ROUTINES HOOK (Version 13)
+// ============================================
+
+export function useRoutines() {
+  const [rawRoutines, setRoutines] = useLocalStorage<Routine[]>("life-lab-routines", DEFAULT_ROUTINES);
+
+  // Rehydrate dates
+  const routines = rawRoutines.map(r => ({
+    ...r,
+    createdAt: typeof r.createdAt === 'string' ? new Date(r.createdAt) : r.createdAt,
+    updatedAt: r.updatedAt ? (typeof r.updatedAt === 'string' ? new Date(r.updatedAt) : r.updatedAt) : undefined
+  }));
+
+  const addRoutine = (data: Omit<Routine, "id" | "createdAt">) => {
+    const newRoutine: Routine = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setRoutines((prev) => [newRoutine, ...prev]);
+    return newRoutine.id;
+  };
+
+  const updateRoutine = (id: string, updates: Partial<Routine>) => {
+    setRoutines(rawRoutines.map(r => r.id === id ? { ...r, ...updates, updatedAt: new Date() } : r));
+  };
+
+  const deleteRoutine = (id: string) => {
+    setRoutines(rawRoutines.filter(r => r.id !== id));
+  };
+
+  const toggleActive = (id: string) => {
+    const routine = rawRoutines.find(r => r.id === id);
+    if (routine) {
+      updateRoutine(id, { isActive: !routine.isActive });
+    }
+  };
+
+  const getByPhase = (phase: RhythmPhase) => {
+    return routines.filter(r => r.phase === phase);
+  };
+
+  const getActiveRoutines = () => {
+    return routines.filter(r => r.isActive);
+  };
+
+  const getPractitionerRoutines = () => {
+    return routines.filter(r => r.isPractitionerRoutine);
+  };
+
+  const getByCapacityLevel = (level: 'low' | 'medium' | 'high') => {
+    return routines.filter(r => r.capacityLevel === level);
+  };
+
+  // Get suggested routines based on current time and capacity
+  const getSuggestedRoutines = (currentCapacity?: number) => {
+    const hour = new Date().getHours();
+    let phase: RhythmPhase;
+    
+    if (hour >= 5 && hour < 12) {
+      phase = 'morning';
+    } else if (hour >= 12 && hour < 17) {
+      phase = 'mid-day';
+    } else {
+      phase = 'evening';
+    }
+
+    let suggestions = routines.filter(r => r.phase === phase && r.isActive);
+
+    // If capacity is very low, prioritize shutdown-safe or sensory-safe routines
+    if (currentCapacity !== undefined && currentCapacity <= 2) {
+      const safeRoutines = routines.filter(r => 
+        (r.phase === 'shutdown-safe' || r.phase === 'sensory-safe') && r.isActive
+      );
+      suggestions = [...safeRoutines, ...suggestions];
+    }
+
+    // Filter by capacity level if provided
+    if (currentCapacity !== undefined) {
+      const capacityLevel = currentCapacity <= 2 ? 'low' : currentCapacity <= 3.5 ? 'medium' : 'high';
+      suggestions = suggestions.filter(r => 
+        !r.capacityLevel || r.capacityLevel === capacityLevel || r.capacityLevel === 'low'
+      );
+    }
+
+    return suggestions.slice(0, 3); // Return top 3 suggestions
+  };
+
+  return { 
+    routines, 
+    addRoutine, 
+    updateRoutine, 
+    deleteRoutine, 
+    toggleActive,
+    getByPhase, 
+    getActiveRoutines,
+    getPractitionerRoutines,
+    getByCapacityLevel,
+    getSuggestedRoutines
+  };
+}
+
+// ============================================
+// CAPACITY ESTIMATES HOOK (Version 13)
+// ============================================
+
+export function useCapacityEstimates() {
+  const [rawEstimates, setEstimates] = useLocalStorage<CapacityEstimate[]>("life-lab-capacity-estimates", []);
+
+  // Rehydrate dates
+  const estimates = rawEstimates.map(e => ({
+    ...e,
+    date: typeof e.date === 'string' ? new Date(e.date) : e.date
+  }));
+
+  const addEstimate = (data: Omit<CapacityEstimate, "id" | "overallCapacity">) => {
+    // Invert sensory load: high sensory load (5) = low capacity contribution, low load (1) = high capacity
+    const invertedSensoryLoad = 6 - data.sensoryLoad;
+    const overall = (data.energy + invertedSensoryLoad + data.cognitiveBandwidth + data.emotionalCapacity) / 4;
+    const newEstimate: CapacityEstimate = {
+      ...data,
+      id: nanoid(),
+      overallCapacity: Math.round(overall * 10) / 10, // Round to 1 decimal
+    };
+    setEstimates((prev) => [newEstimate, ...prev]);
+    return newEstimate;
+  };
+
+  const getTodayEstimates = () => {
+    const today = new Date().toDateString();
+    return estimates.filter(e => new Date(e.date).toDateString() === today);
+  };
+
+  const getLatestEstimate = () => {
+    const today = getTodayEstimates();
+    return today.length > 0 ? today[0] : null;
+  };
+
+  const getRecentEstimates = (days: number = 7) => {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    return estimates.filter(e => new Date(e.date) >= cutoff);
+  };
+
+  const getAverageCapacity = (days: number = 7) => {
+    const recent = getRecentEstimates(days);
+    if (recent.length === 0) return null;
+    const avg = recent.reduce((sum, e) => sum + e.overallCapacity, 0) / recent.length;
+    return Math.round(avg * 10) / 10;
+  };
+
+  const deleteEstimate = (id: string) => {
+    setEstimates(rawEstimates.filter(e => e.id !== id));
+  };
+
+  return { 
+    estimates, 
+    addEstimate, 
+    getTodayEstimates, 
+    getLatestEstimate, 
+    getRecentEstimates,
+    getAverageCapacity,
+    deleteEstimate 
+  };
 }
 
 // ============================================

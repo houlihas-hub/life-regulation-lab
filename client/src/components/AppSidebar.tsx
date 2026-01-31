@@ -24,6 +24,8 @@ import {
   Layers,
   Microscope,
   Inbox,
+  Clock,
+  Sunrise,
 } from "lucide-react";
 import {
   Sidebar,
@@ -42,6 +44,7 @@ import { usePractitionerMode } from "@/hooks/use-data";
 const NAV_ITEMS = [
   { label: "Dashboard", icon: LayoutGrid, href: "/" },
   { label: "Classic View", icon: LayoutDashboard, href: "/classic" },
+  { label: "Rhythm Dashboard", icon: Sunrise, href: "/rhythm" },
   { label: "Operating Manual", icon: BookOpen, href: "/manual" },
   { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
   { label: "Timeline", icon: GitBranch, href: "/timeline" },
@@ -69,6 +72,7 @@ const BUILDER_ITEMS = [
   { label: "Gallery", icon: Grid3X3, href: "/gallery" },
   { label: "Pack Library", icon: Package, href: "/pack-library" },
   { label: "Pack Manager", icon: Layers, href: "/packs" },
+  { label: "Routine Builder", icon: Clock, href: "/routines" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
 ];
 

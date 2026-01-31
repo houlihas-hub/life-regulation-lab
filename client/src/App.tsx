@@ -41,6 +41,8 @@ import PackManager from "@/pages/PackManager";
 import PackBrowser from "@/pages/PackBrowser";
 import Gallery from "@/pages/Gallery";
 import AdvancedPatternLab from "@/pages/AdvancedPatternLab";
+import RhythmDashboard from "@/pages/RhythmDashboard";
+import RoutineBuilder from "@/pages/RoutineBuilder";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -71,6 +73,8 @@ function Router() {
       <Route path="/pack-library" component={PackBrowser} />
       <Route path="/gallery" component={Gallery} />
       <Route path="/pattern-lab" component={AdvancedPatternLab} />
+      <Route path="/rhythm" component={RhythmDashboard} />
+      <Route path="/routines" component={RoutineBuilder} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

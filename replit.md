@@ -1,7 +1,61 @@
 # Life Regulation Lab – Operating Manual Companion
 
+## Current State
+**Status:** Version 13 Complete - Routine & Rhythm Layer
+**Last Updated:** January 31, 2026
+**App Version:** v13.0.0
+
 ## Overview
-A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+
+## Version 13 Features - Routine & Rhythm Layer
+
+### Rhythm Dashboard (/rhythm)
+- Current phase indicator (morning, mid-day, evening)
+- Capacity check-in button for quick assessment
+- Suggested routines based on time and capacity
+- Active routines by phase overview
+- Sensory context display from body factors
+- High sensory load warning with quick reset
+
+### Capacity Estimator
+- Four-dimensional capacity check: energy, sensory load, cognitive bandwidth, emotional capacity
+- Quick compact mode for dashboard widgets
+- Historical tracking of capacity estimates
+- 7-day average calculation
+- Overall capacity score (1-5 scale)
+
+### Routine Builder (/routines)
+- Create custom routines with multiple steps
+- Phase assignment (morning, mid-day, evening, shutdown-safe, sensory-safe)
+- Step-by-step configuration:
+  - Title and description
+  - Duration (minutes)
+  - Pacing (slow, gentle, moderate, flexible)
+  - Sensory notes
+  - Optional timer
+  - Link to protocols or experiments
+- Capacity level setting (low, medium, high)
+- Sensory context (low-stim, moderate, flexible)
+- Link to Operating Manual sections
+- Practitioner routine flag
+
+### Default Routines
+- Gentle Morning Start (5 steps, 22min)
+- Midday Reset (5 steps, 17min)
+- Evening Wind-Down (5 steps, 30min)
+- Shutdown Safety Routine (5 steps, 29min)
+- Sensory Overload Recovery (5 steps, 28min)
+- Client Intake Rhythm (practitioner, 6 steps, 48min)
+
+### Practitioner Mode Integration
+- Practitioner Routines panel in Session View sidebar
+- Quick enable/disable for session routines
+- Direct link to Rhythm Dashboard for running routines
+
+### Navigation Updates
+- Rhythm Dashboard in Main navigation
+- Routine Builder in Builder Tools section
 
 ## User Preferences
 - I prefer simple language.

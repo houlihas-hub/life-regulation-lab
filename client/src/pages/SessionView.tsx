@@ -9,6 +9,7 @@ import {
   useProfileProtocols,
   useProfileExperiments,
   useProtocolPacks,
+  useRoutines,
 } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,6 +39,8 @@ import {
   Target,
   Sparkles,
   Package,
+  Sunrise,
+  Play,
 } from "lucide-react";
 
 export default function SessionView() {
@@ -58,6 +61,8 @@ export default function SessionView() {
   const { protocols } = useProfileProtocols(profileId || null);
   const { practitionerPacks, togglePack } = useProtocolPacks();
   const { experiments } = useProfileExperiments(profileId || null);
+  const { getPractitionerRoutines, toggleActive } = useRoutines();
+  const practitionerRoutines = getPractitionerRoutines();
   const sessionNotes = profileId ? getSessionNotes(profileId) : [];
   
   const [newNote, setNewNote] = useState("");
@@ -657,6 +662,57 @@ export default function SessionView() {
                     </Badge>
                   </div>
                 ))}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Practitioner Routines */}
+          {practitionerRoutines.length > 0 && (
+            <Card className="border-amber-200 dark:border-amber-800">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Sunrise className="w-4 h-4 text-amber-600" />
+                  Practitioner Routines
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Session structure and client routines
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {practitionerRoutines.map(routine => (
+                  <div 
+                    key={routine.id} 
+                    className={`p-2 rounded flex items-center justify-between ${
+                      routine.isActive ? 'bg-amber-50 dark:bg-amber-950/30' : 'bg-secondary/30'
+                    }`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-medium truncate">{routine.name}</h4>
+                      <p className="text-xs text-muted-foreground">
+                        {routine.steps.length} steps · {routine.estimatedDuration || '?'}min
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Link href="/rhythm">
+                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0">
+                          <Play className="w-3 h-3" />
+                        </Button>
+                      </Link>
+                      <Badge 
+                        variant={routine.isActive ? "default" : "secondary"}
+                        className={`text-xs cursor-pointer ${routine.isActive ? 'bg-amber-600' : ''}`}
+                        onClick={() => toggleActive(routine.id)}
+                      >
+                        {routine.isActive ? 'Active' : 'Enable'}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+                <Link href="/routines" className="block">
+                  <Button variant="ghost" size="sm" className="w-full mt-1 text-xs">
+                    Manage Routines
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           )}
