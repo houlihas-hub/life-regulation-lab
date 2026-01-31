@@ -1,0 +1,243 @@
+Build a complete web app called “Life Regulation Lab – Operating Manual Companion.”
+Use React + localStorage.
+No backend, no login, no authentication.
+Everything must autosave.
+The UI must be ND‑friendly, calm, and predictable.
+Use modular components and clear comments.
+Create a clean file structure.
+
+---
+
+1. Core Purpose of the App
+
+Create a private, local‑only companion tool that allows a user to:
+
+• build and maintain their Operating Manual
+• log TRACE → RESET → CLEAR cycles
+• run and review experiments
+• analyse patterns over time
+• send insights into their OM sections
+• export their data
+
+
+The app must run entirely in the browser using localStorage.
+
+---
+
+2. App Structure
+
+Create a React app with:
+
+• a sidebar navigation menu
+• a top header
+• a main content area
+• calm, ND‑friendly styling (large spacing, high contrast, minimal clutter)
+• mobile‑friendly layout
+
+
+Sidebar items:
+
+1. Dashboard
+2. Operating Manual
+3. TRACE → RESET → CLEAR
+4. Experiments
+5. History
+6. Pattern Analysis
+7. Settings
+
+
+---
+
+3. Operating Manual Builder
+
+Create editable sections:
+
+• Patterns
+• Early Signs
+• Shutdown Profile
+• Aftermath Needs
+• Re‑Entry Plan
+• Working Rules
+• Custom Sections (user can add/remove)
+
+
+Each section must:
+
+• autosave to localStorage
+• support rich text (bold, bullet points, headings)
+• allow reordering
+• allow exporting to text or PDF
+
+
+---
+
+4. TRACE → RESET → CLEAR Logging
+
+Create a 3‑step form:
+
+TRACE
+
+• trigger or pattern
+• state
+• early signs
+• body factors
+• notes
+
+
+RESET
+
+• stabilising action
+• what helped
+• what didn’t
+• recovery duration
+• notes
+
+
+CLEAR
+
+• re‑entry conditions
+• what they returned to
+• insights
+
+
+Each entry must:
+
+• save to localStorage
+• be viewable in a list
+• be searchable
+• be taggable
+• have a timestamp
+• have a “Send insight to OM” button
+
+
+---
+
+5. Experiment Tracker
+
+Users can create experiments with:
+
+• experiment name
+• hypothesis
+• steps
+• duration
+• results
+• insights
+• optional link to TRACE/RESET/CLEAR entries
+
+
+Experiments must:
+
+• autosave
+• be editable
+• appear in the History page
+• be exportable
+
+
+---
+
+6. History Page
+
+Show:
+
+• all TRACE/RESET/CLEAR entries
+• all experiments
+
+
+Include:
+
+• filters (date, tags, type)
+• search
+• click‑to‑expand entries
+• ability to export individual entries
+
+
+---
+
+7. Pattern Analysis
+
+Create a simple analytics view using charts (bar/line):
+
+• most common triggers
+• most common states
+• average recovery time
+• number of shutdowns per week/month
+• most used RESET actions
+
+
+Use any lightweight chart library.
+
+---
+
+8. Integration with the Operating Manual
+
+Every TRACE/RESET/CLEAR entry and experiment must include a button:
+
+“Send insight to OM”
+
+When clicked:
+
+• user chooses which OM section to append the insight to
+• insight is added to the bottom of that section
+• autosave triggers
+
+
+---
+
+9. Settings Page
+
+Include:
+
+• light/dark mode
+• export all data (JSON + text)
+• import data (JSON)
+• reset all data (with confirmation)
+
+
+---
+
+10. Technical Requirements
+
+• React functional components
+• localStorage for all data
+• modular file structure
+• clear comments explaining each component
+• CSS modules or styled components
+• mobile‑friendly layout
+• placeholder data for demonstration
+• no backend, no authentication
+
+
+---
+
+11. File Structure
+
+Generate something like:
+
+src/
+  components/
+  pages/
+  hooks/
+  utils/
+  styles/
+  data/
+  App.js
+  index.js
+
+
+---
+
+12. Deliverables
+
+Produce:
+
+• full React codebase
+• all components
+• all pages
+• all styles
+• all logic for localStorage
+• all charts
+• all export/import functions
+• placeholder data
+• instructions for running the app
+
+
