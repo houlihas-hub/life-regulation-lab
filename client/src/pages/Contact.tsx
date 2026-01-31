@@ -4,7 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, ExternalLink, AlertCircle, Send, Check } from "lucide-react";
+import { Mail, ExternalLink, AlertCircle, Send, Check, FileText } from "lucide-react";
+import { CompactBrandFooter } from "@/components/BrandFooter";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -94,6 +95,19 @@ export default function Contact() {
                 <p className="text-xs text-muted-foreground">Let us know about bugs or problems</p>
               </div>
             </Button>
+
+            <a 
+              href="mailto:licensing@liferegulationlab.com"
+              className="flex items-center gap-3 p-4 rounded-lg bg-secondary/50 hover-elevate transition-all"
+              data-testid="link-licensing"
+            >
+              <FileText className="w-5 h-5 text-primary shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-sm">Licensing Enquiries</p>
+                <p className="text-xs text-muted-foreground truncate">licensing@liferegulationlab.com</p>
+              </div>
+              <ExternalLink className="w-4 h-4 text-muted-foreground shrink-0" />
+            </a>
           </CardContent>
         </Card>
 
@@ -166,12 +180,7 @@ export default function Contact() {
         </Card>
       </div>
 
-      {/* Version Info */}
-      <div className="text-center pt-4">
-        <p className="text-xs text-muted-foreground">
-          Life Regulation Lab v4.0.0
-        </p>
-      </div>
+      <CompactBrandFooter />
     </div>
   );
 }

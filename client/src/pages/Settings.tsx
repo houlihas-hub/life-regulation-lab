@@ -9,7 +9,7 @@ import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Sh
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 
-const APP_VERSION = "8.0.0";
+const APP_VERSION = "30.0.0";
 
 export default function Settings() {
   const { theme, setTheme, resetAllData } = useSettings();
