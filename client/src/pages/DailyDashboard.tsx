@@ -47,10 +47,13 @@ export default function DailyDashboard() {
   const initialized = useRef(false);
 
   // Get state forecast and suggestions
-  const forecast = useMemo(() => getStateForecast(), [cycles.length, bodyFactors]);
+  // Use JSON.stringify to detect actual data changes, not just length
+  const cyclesKey = useMemo(() => JSON.stringify(cycles.map(c => ({ id: c.id, date: c.date, trigger: c.trigger }))), [cycles]);
+  
+  const forecast = useMemo(() => getStateForecast(), [cyclesKey, bodyFactors]);
   const suggestions = useMemo(() => 
     getDashboardSuggestions().filter(s => !dismissedSuggestions.includes(s.id)),
-    [cycles.length, bodyFactors, dismissedSuggestions]
+    [cyclesKey, bodyFactors, dismissedSuggestions]
   );
 
   const dismissSuggestion = (id: string) => {

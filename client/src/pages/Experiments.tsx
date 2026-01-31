@@ -17,9 +17,12 @@ export default function Experiments() {
   const [newExp, setNewExp] = useState({ name: "", hypothesis: "", steps: "", duration: "" });
   const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
 
+  // Use a key based on experiment data changes, not just length
+  const experimentsKey = useMemo(() => JSON.stringify(experiments.map(e => ({ id: e.id, status: e.status, results: e.results }))), [experiments]);
+
   const suggestions = useMemo(() => 
     getExperimentSuggestions().filter(s => !dismissedSuggestions.includes(s.id)),
-    [experiments.length, dismissedSuggestions]
+    [experimentsKey, dismissedSuggestions]
   );
 
   const stats = useMemo(() => {

@@ -36,6 +36,9 @@ export default function OMAutoUpdate() {
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
 
+  // Use a key based on cycle data changes, not just length
+  const cyclesKey = useMemo(() => JSON.stringify(cycles.map(c => ({ id: c.id, trigger: c.trigger, whatHelped: c.whatHelped, state: c.state }))), [cycles]);
+
   const suggestions = useMemo((): OMSuggestion[] => {
     const rawSuggestions = getOMUpdateSuggestions();
     return rawSuggestions
@@ -52,7 +55,7 @@ export default function OMAutoUpdate() {
           type: typ
         };
       });
-  }, [cycles.length, dismissedIds, acceptedIds]);
+  }, [cyclesKey, dismissedIds, acceptedIds]);
 
   const groupedSuggestions = useMemo(() => {
     const groups: Record<string, OMSuggestion[]> = {};
