@@ -51,6 +51,11 @@ import LongRangeTimeline from "@/pages/LongRangeTimeline";
 import EmergencyScreen from "@/pages/EmergencyScreen";
 import CycleTracking from "@/pages/CycleTracking";
 import MedicationTracker from "@/pages/MedicationTracker";
+import AutomationBuilder from "@/pages/AutomationBuilder";
+import SharedPacks from "@/pages/SharedPacks";
+import ProjectWorkspace from "@/pages/ProjectWorkspace";
+import EnvironmentMapper from "@/pages/EnvironmentMapper";
+import SettingsExport from "@/pages/SettingsExport";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -90,6 +95,11 @@ function Router() {
       <Route path="/emergency" component={EmergencyScreen} />
       <Route path="/cycle-tracking" component={CycleTracking} />
       <Route path="/medications" component={MedicationTracker} />
+      <Route path="/automations" component={AutomationBuilder} />
+      <Route path="/shared-packs" component={SharedPacks} />
+      <Route path="/projects" component={ProjectWorkspace} />
+      <Route path="/environments" component={EnvironmentMapper} />
+      <Route path="/settings-export" component={SettingsExport} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

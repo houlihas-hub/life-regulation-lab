@@ -32,6 +32,11 @@ import {
   Pill,
   AlertTriangle,
   TrendingUp,
+  Zap,
+  Share2,
+  FolderKanban,
+  Map,
+  Download,
 } from "lucide-react";
 import {
   Sidebar,
@@ -89,6 +94,14 @@ const BUILDER_ITEMS = [
   { label: "Pack Manager", icon: Layers, href: "/packs" },
   { label: "Routine Builder", icon: Clock, href: "/routines" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
+];
+
+const ADVANCED_ITEMS = [
+  { label: "Automations", icon: Zap, href: "/automations" },
+  { label: "Shared Packs", icon: Share2, href: "/shared-packs" },
+  { label: "Projects", icon: FolderKanban, href: "/projects" },
+  { label: "Environments", icon: Map, href: "/environments" },
+  { label: "Settings & Export", icon: Download, href: "/settings-export" },
 ];
 
 const PRACTITIONER_ITEMS = [
@@ -221,6 +234,32 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {BUILDER_ITEMS.map((item) => {
+                const isActive = location === item.href;
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Advanced</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {ADVANCED_ITEMS.map((item) => {
                 const isActive = location === item.href;
                 return (
                   <SidebarMenuItem key={item.href}>
