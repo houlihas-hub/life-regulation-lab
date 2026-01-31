@@ -2,19 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
     
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#6366f1" />
+    <meta name="theme-color" content="#4a9d8e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2d3748" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Life Lab" />
     <meta name="application-name" content="Life Regulation Lab" />
-    <meta name="description" content="A neurodivergent-friendly companion tool for self-regulation and operating manual building" />
+    <meta name="description" content="A neurodivergent-friendly companion tool for self-regulation, dysregulation tracking, and personal operating manual building. Private, local-only, and calm by design." />
+    
+    <!-- SEO and Social -->
+    <meta name="author" content="Life Regulation Lab" />
+    <meta name="keywords" content="neurodivergent, self-regulation, ADHD, autism, operating manual, dysregulation, mental health, self-care" />
+    <meta property="og:title" content="Life Regulation Lab" />
+    <meta property="og:description" content="A neurodivergent-friendly companion tool for self-regulation and operating manual building" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Life Regulation Lab" />
+    <meta name="twitter:description" content="Track dysregulation cycles, build your operating manual, and understand your patterns" />
     
     <!-- Favicon and Icons -->
-    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
@@ -24,14 +37,24 @@
     <link rel="manifest" href="/manifest.json" />
     
     <!-- iOS Splash Screens -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-startup-image" href="/icons/icon-512.png" />
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     
-    <title>Life Regulation Lab</title>
+    <!-- Fonts with display swap -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    
+    <title>Life Regulation Lab - Self-Regulation Companion</title>
+    
+    <!-- Prevent FOUC -->
+    <style>
+      html { background-color: #f8fafc; }
+      html.dark { background-color: #1e293b; }
+      #root { min-height: 100vh; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

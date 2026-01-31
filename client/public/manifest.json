@@ -1,42 +1,47 @@
 {
   "name": "Life Regulation Lab",
   "short_name": "Life Lab",
-  "description": "A neurodivergent-friendly companion tool for self-regulation and operating manual building",
+  "description": "A neurodivergent-friendly companion tool for self-regulation, dysregulation tracking, and personal operating manual building. Track cycles, build protocols, and understand your patterns.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f8fafc",
-  "theme_color": "#6366f1",
+  "theme_color": "#4a9d8e",
   "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "/",
   "icons": [
     {
       "src": "/icons/icon-72.png",
       "sizes": "72x72",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-96.png",
       "sizes": "96x96",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-128.png",
       "sizes": "128x128",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-144.png",
       "sizes": "144x144",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-152.png",
       "sizes": "152x152",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-192.png",
@@ -57,6 +62,36 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["health", "lifestyle", "productivity"],
-  "prefer_related_applications": false
+  "shortcuts": [
+    {
+      "name": "Log Cycle",
+      "short_name": "Log",
+      "description": "Record a new TRACE/RESET/CLEAR cycle",
+      "url": "/cycle/new",
+      "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Operating Manual",
+      "short_name": "Manual",
+      "description": "View your personal operating manual",
+      "url": "/manual",
+      "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Protocols",
+      "short_name": "Protocols",
+      "description": "Browse regulation protocols",
+      "url": "/protocols",
+      "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "categories": ["health", "lifestyle", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
 }
