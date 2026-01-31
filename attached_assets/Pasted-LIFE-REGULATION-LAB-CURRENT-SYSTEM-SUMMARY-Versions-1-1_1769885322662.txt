@@ -1,0 +1,218 @@
+LIFE REGULATION LAB — CURRENT SYSTEM SUMMARY (Versions 1–12)
+
+1. Core Architecture
+
+You’ve built a fully modular, local‑only, privacy‑first PWA with:
+
+• React front‑end
+• localStorage data layer
+• plugin‑ready architecture
+• clean module boundaries
+• mobile‑first UI
+• offline support
+• app‑store readiness (manifest, service worker, icons)
+
+
+This is the foundation that makes rapid iteration possible.
+
+---
+
+2. Core Regulation System
+
+The app now contains the full ND‑friendly regulation workflow:
+
+TRACE
+
+• Track sensory load, overwhelm, shutdown signals, energy, sleep, and context
+• Simple sliders, toggles, and notes
+• Designed for speed and clarity
+
+
+RESET
+
+• Immediate regulation tools
+• Sensory‑specific strategies
+• Grounding, pacing, and capacity‑aware options
+
+
+CLEAR
+
+• Reflection, meaning‑making, and pattern noticing
+• Gentle prompts
+• Optional deeper processing
+
+
+Operating Manual
+
+• A living document
+• Stores insights, patterns, preferences, boundaries, and strategies
+• User‑owned and editable
+
+
+This is the heart of the system.
+
+---
+
+3. Sensory & Shutdown Mapping
+
+You now have:
+
+• sensory pattern tracking
+• shutdown pattern mapping
+• triggers, early signs, and recovery patterns
+• visual dashboards
+• correlation‑ready data
+
+
+This is the first time users can see their sensory world clearly.
+
+---
+
+4. Experiments & Protocols
+
+The app supports:
+
+• structured experiments
+• repeatable protocols
+• step‑by‑step guidance
+• outcome tracking
+• integration with the Operating Manual
+
+
+This is where users build personalised regulation systems.
+
+---
+
+5. Dashboards
+
+Multiple dashboards now exist:
+
+• daily regulation dashboard
+• sensory load dashboard
+• shutdown frequency and patterns
+• experiment outcomes
+• protocol usage
+• subscription status
+• practitioner tools (if enabled)
+
+
+All calm, visual, and ND‑friendly.
+
+---
+
+6. Practitioner Mode
+
+A fully separate, optional mode with:
+
+• practitioner tools
+• client profile creation
+• session‑ready summaries
+• pack creation tools
+• pattern overview panel (from V11)
+• strict user‑controlled data sharing
+
+
+No monitoring. No automatic access.
+Only what the user chooses to show.
+
+---
+
+7. Subscription System
+
+Version 8 added:
+
+• Free tier
+• Core tier
+• Premium tier
+• Practitioner tier
+
+
+Plus:
+
+• paywall logic
+• gated modules
+• subscription settings page
+• calm upgrade prompts
+
+
+No payments yet — just the structure.
+
+---
+
+8. Template Builder (Version 9)
+
+Users can now create:
+
+• protocol templates
+• experiment templates
+• reflection templates
+• dashboard templates
+
+
+These can be saved, reused, cloned, and edited.
+
+This is the beginning of user‑generated content.
+
+---
+
+9. Protocol Pack Manager (Version 9)
+
+A full system for:
+
+• browsing packs
+• enabling/disabling packs
+• cloning packs
+• editing packs
+• saving packs locally
+
+
+This is the foundation for your commercial ecosystem.
+
+---
+
+10. App‑Store Polish (Version 10)
+
+You now have:
+
+• consistent typography and spacing
+• calm animations
+• refined colour palette
+• branding integration
+• splash screens
+• manifest metadata
+• offline behaviour
+• performance optimisation
+
+
+This is what makes the app feel “real”.
+
+---
+
+11. Advanced Pattern Lab (Version 11)
+
+This is where the app becomes intelligent:
+
+• multi‑factor correlations
+• sensory + shutdown + sleep + overwhelm patterns
+• pattern timelines
+• correlation strength indicators
+• Insight Inbox (review, accept, reject, pin)
+• practitioner pattern overview
+
+
+This is the first true “insight engine”.
+
+---
+
+12. Protocol Pack Library (Version 12)
+
+A full library system with:
+
+• pack metadata
+• categories and tags
+• preview and browsing
+• import/export (local‑only JSON)
+• practitioner‑grade packs
+• integration across all modules
+
+
