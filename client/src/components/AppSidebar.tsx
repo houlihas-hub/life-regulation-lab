@@ -22,6 +22,8 @@ import {
   Grid3X3,
   Package,
   Layers,
+  Microscope,
+  Inbox,
 } from "lucide-react";
 import {
   Sidebar,
@@ -51,9 +53,11 @@ const SECONDARY_ITEMS = [
   { label: "History", icon: History, href: "/history" },
   { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
   { label: "Monthly Reflection", icon: FileText, href: "/monthly-reflection" },
+  { label: "Insight Inbox", icon: Inbox, href: "/insights" },
   { label: "Insight Generator", icon: Sparkles, href: "/insight-generator" },
   { label: "OM Auto-Update", icon: Sparkles, href: "/om-update" },
   { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
+  { label: "Advanced Pattern Lab", icon: Microscope, href: "/pattern-lab" },
 ];
 
 const TERTIARY_ITEMS = [

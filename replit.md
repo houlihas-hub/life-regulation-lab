@@ -6,9 +6,9 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 **Important:** This tool is designed for self-coaching and awareness support. It is not intended for diagnosis or clinical treatment. All data remains local and private.
 
 ## Current State
-**Status:** Version 10 Complete - Polish, Stability, and App-Store Readiness
+**Status:** Version 11 Complete - Advanced Pattern Lab and Insight Management
 **Last Updated:** January 31, 2026
-**App Version:** v10.0.0
+**App Version:** v11.0.0
 
 ## User Preferences
 - I prefer simple language.
@@ -173,6 +173,37 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 - Reduced motion support for accessibility
 - Improved slider and touch interactions
 
+## Version 11 Features
+
+### Advanced Pattern Lab (/pattern-lab)
+- Multi-factor correlation detection across sensory load, shutdowns, sleep, energy, overwhelm, routines, experiments, and protocols
+- ND-friendly strength indicators: Strong (green), Moderate (blue), Weak (amber), Emerging (purple)
+- Visual pattern timelines showing 30-day trends with charts
+- Pattern clusters detecting spikes, dips, extended patterns, and sequences
+- Sensory-specific pattern analysis with contextual recommendations
+- Protocol effectiveness tracking with trigger/state associations
+- Experiment impact measurement before/during comparison
+
+### Enhanced Insight Inbox (/insights)
+- Tabbed interface: Pending, Pinned, Accepted, Rejected
+- Pin insights for later review
+- Reject insights to dismiss them (with restore option)
+- Accept insights directly to Operating Manual sections
+- Visual status indicators and counts
+- Source tracking (Cycle Log, Experiment, Weekly Review)
+
+### Pattern Overview Panel (Practitioner Mode)
+- Compact pattern summary in Session View sidebar
+- Top trigger, common state, and best action at a glance
+- Data quality indicator (Strong/Emerging)
+- Cycle count and analysis status
+
+### Sensory Pattern Integration
+- Triggers analyzed in context of sensory load
+- Recommendations based on sensory environment
+- High/low sensory context tracking
+- Recovery time correlations
+
 ## System Architecture
 
 ### Core Functionality
@@ -214,6 +245,8 @@ The application includes rich visualization tools such as a **Shutdown Timeline*
 
 ### Analysis Routes
 - `/analysis` - Pattern Analysis
+- `/pattern-lab` - Advanced Pattern Lab (v11)
+- `/insights` - Insight Inbox (v11)
 - `/weekly-review` - Weekly Review
 - `/monthly-reflection` - Monthly Reflection
 - `/insight-generator` - Insight Generator

@@ -39,6 +39,7 @@ import SubscriptionSettings from "@/pages/SubscriptionSettings";
 import TemplateBuilder from "@/pages/TemplateBuilder";
 import PackManager from "@/pages/PackManager";
 import Gallery from "@/pages/Gallery";
+import AdvancedPatternLab from "@/pages/AdvancedPatternLab";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -67,6 +68,7 @@ function Router() {
       <Route path="/templates" component={TemplateBuilder} />
       <Route path="/packs" component={PackManager} />
       <Route path="/gallery" component={Gallery} />
+      <Route path="/pattern-lab" component={AdvancedPatternLab} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

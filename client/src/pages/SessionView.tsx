@@ -29,6 +29,13 @@ import {
   Trash2,
   Plus,
   Heart,
+  Microscope,
+  Volume2,
+  Moon,
+  Users,
+  CheckCircle,
+  Target,
+  Sparkles,
 } from "lucide-react";
 
 export default function SessionView() {
@@ -443,6 +450,83 @@ export default function SessionView() {
         </div>
 
         <div className="space-y-6">
+          <Card className="border-primary/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Microscope className="w-4 h-4 text-primary" />
+                Pattern Overview
+              </CardTitle>
+              <CardDescription className="text-xs">
+                Key correlations from this client's data
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {patternSummary && patternSummary.totalCycles >= 3 ? (
+                <>
+                  {patternSummary.topTriggers.length > 0 && (
+                    <div className="flex items-start gap-2">
+                      <Volume2 className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                      <div>
+                        <p className="text-xs font-medium">Top Trigger</p>
+                        <p className="text-sm text-muted-foreground">
+                          {patternSummary.topTriggers[0][0]} ({patternSummary.topTriggers[0][1]}x)
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  {patternSummary.topStates.length > 0 && (
+                    <div className="flex items-start gap-2">
+                      <Moon className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                      <div>
+                        <p className="text-xs font-medium">Common State</p>
+                        <p className="text-sm text-muted-foreground">
+                          {patternSummary.topStates[0][0]} ({patternSummary.topStates[0][1]}x)
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  {patternSummary.topActions.length > 0 && (
+                    <div className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                      <div>
+                        <p className="text-xs font-medium">Best Action</p>
+                        <p className="text-sm text-muted-foreground">
+                          {patternSummary.topActions[0][0]} ({patternSummary.topActions[0][1]}x)
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  <Separator />
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">
+                      {patternSummary.totalCycles} cycles analyzed
+                    </span>
+                    <Badge variant="secondary" className="text-xs gap-1">
+                      {patternSummary.topTriggers.length + patternSummary.topStates.length >= 3 ? (
+                        <>
+                          <CheckCircle className="w-3 h-3 text-green-500" />
+                          Strong data
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-3 h-3 text-purple-500" />
+                          Emerging
+                        </>
+                      )}
+                    </Badge>
+                  </div>
+                </>
+              ) : (
+                <div className="text-center py-3">
+                  <Microscope className="w-8 h-8 mx-auto text-muted-foreground/30 mb-2" />
+                  <p className="text-xs text-muted-foreground">
+                    Need 3+ cycles for pattern analysis
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
