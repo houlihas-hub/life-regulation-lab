@@ -38,6 +38,7 @@ import SessionView from "@/pages/SessionView";
 import SubscriptionSettings from "@/pages/SubscriptionSettings";
 import TemplateBuilder from "@/pages/TemplateBuilder";
 import PackManager from "@/pages/PackManager";
+import PackBrowser from "@/pages/PackBrowser";
 import Gallery from "@/pages/Gallery";
 import AdvancedPatternLab from "@/pages/AdvancedPatternLab";
 import NotFound from "@/pages/not-found";
@@ -67,6 +68,7 @@ function Router() {
       <Route path="/subscription" component={SubscriptionSettings} />
       <Route path="/templates" component={TemplateBuilder} />
       <Route path="/packs" component={PackManager} />
+      <Route path="/pack-library" component={PackBrowser} />
       <Route path="/gallery" component={Gallery} />
       <Route path="/pattern-lab" component={AdvancedPatternLab} />
       <Route path="/settings" component={Settings} />

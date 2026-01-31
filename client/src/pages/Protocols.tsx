@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useProtocols, Protocol } from "@/hooks/use-data";
+import { useProtocols, useProtocolPacks, Protocol } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 import { 
   Plus, 
   RotateCcw, 
@@ -17,7 +18,8 @@ import {
   GitBranch, 
   Trash2,
   Edit2,
-  Save
+  Save,
+  Package
 } from "lucide-react";
 
 const CATEGORY_CONFIG = {
@@ -29,6 +31,7 @@ const CATEGORY_CONFIG = {
 
 export default function Protocols() {
   const { protocols, addProtocol, updateProtocol, deleteProtocol } = useProtocols();
+  const { enabledPacks, enabledPackProtocols } = useProtocolPacks();
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -165,20 +168,43 @@ export default function Protocols() {
         </Dialog>
       </div>
 
+      {/* Pack Protocols Summary */}
+      {enabledPacks.length > 0 && (
+        <Card className="bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <Package className="w-5 h-5 text-green-600 dark:text-green-400" />
+              <div>
+                <p className="text-sm font-medium text-green-700 dark:text-green-300">
+                  {enabledPackProtocols.length} protocol{enabledPackProtocols.length !== 1 ? 's' : ''} from {enabledPacks.length} active pack{enabledPacks.length !== 1 ? 's' : ''}
+                </p>
+                <p className="text-xs text-green-600 dark:text-green-400">
+                  {enabledPacks.map(p => p.name).join(', ')}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       <Tabs defaultValue="all" className="w-full">
         <TabsList className="grid w-full grid-cols-5 mb-6">
-          <TabsTrigger value="all">All</TabsTrigger>
+          <TabsTrigger value="all">All ({protocols.length + enabledPackProtocols.length})</TabsTrigger>
           <TabsTrigger value="reset">RESET</TabsTrigger>
           <TabsTrigger value="grounding">Grounding</TabsTrigger>
           <TabsTrigger value="sensory">Sensory</TabsTrigger>
           <TabsTrigger value="rule">If-Then</TabsTrigger>
         </TabsList>
 
-        {['all', 'reset', 'grounding', 'sensory', 'rule'].map(tab => (
-          <TabsContent key={tab} value={tab} className="space-y-4">
-            {protocols
-              .filter(p => tab === 'all' || p.category === tab)
-              .map(protocol => {
+        {['all', 'reset', 'grounding', 'sensory', 'rule'].map(tab => {
+          const userProtocols = protocols.filter(p => tab === 'all' || p.category === tab);
+          const packProtocols = enabledPackProtocols.filter(p => tab === 'all' || p.category === tab);
+          const allEmpty = userProtocols.length === 0 && packProtocols.length === 0;
+          
+          return (
+            <TabsContent key={tab} value={tab} className="space-y-4">
+              {/* User protocols */}
+              {userProtocols.map(protocol => {
                 const config = CATEGORY_CONFIG[protocol.category];
                 const Icon = config.icon;
                 
@@ -228,13 +254,64 @@ export default function Protocols() {
                   </Card>
                 );
               })}
-            {protocols.filter(p => tab === 'all' || p.category === tab).length === 0 && (
-              <div className="text-center py-12 text-muted-foreground">
-                No protocols in this category yet.
-              </div>
-            )}
-          </TabsContent>
-        ))}
+              
+              {/* Pack protocols */}
+              {packProtocols.length > 0 && userProtocols.length > 0 && (
+                <div className="flex items-center gap-3 py-2">
+                  <Separator className="flex-1" />
+                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Package className="w-3 h-3" /> From Packs
+                  </span>
+                  <Separator className="flex-1" />
+                </div>
+              )}
+              
+              {packProtocols.map(protocol => {
+                const config = CATEGORY_CONFIG[protocol.category];
+                const Icon = config.icon;
+                const pack = enabledPacks.find(p => p.protocols.some(proto => proto.id === protocol.id));
+                
+                return (
+                  <Card key={protocol.id} className="opacity-90 border-dashed" data-testid={`pack-protocol-card-${protocol.id}`}>
+                    <CardHeader className="pb-3">
+                      <div className="flex justify-between items-start">
+                        <CardTitle className="flex items-center gap-2 text-lg">
+                          <Icon className={`w-5 h-5 ${config.color}`} />
+                          {protocol.title}
+                        </CardTitle>
+                        <Badge variant="secondary" className="gap-1 text-xs">
+                          <Package className="w-3 h-3" />
+                          {pack?.name || 'Pack'}
+                        </Badge>
+                      </div>
+                      <Badge variant="outline" className="w-fit text-xs">
+                        {config.label}
+                      </Badge>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground whitespace-pre-wrap">{protocol.content}</p>
+                      {protocol.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-4">
+                          {protocol.tags.map(tag => (
+                            <Badge key={tag} variant="secondary" className="text-xs">
+                              #{tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+              
+              {allEmpty && (
+                <div className="text-center py-12 text-muted-foreground">
+                  No protocols in this category yet.
+                </div>
+              )}
+            </TabsContent>
+          );
+        })}
       </Tabs>
     </div>
   );

@@ -8,6 +8,7 @@ import {
   useProfileCycles,
   useProfileProtocols,
   useProfileExperiments,
+  useProtocolPacks,
 } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,6 +37,7 @@ import {
   CheckCircle,
   Target,
   Sparkles,
+  Package,
 } from "lucide-react";
 
 export default function SessionView() {
@@ -54,6 +56,7 @@ export default function SessionView() {
   const { sections } = useProfileManual(profileId || null);
   const { cycles } = useProfileCycles(profileId || null);
   const { protocols } = useProfileProtocols(profileId || null);
+  const { practitionerPacks, togglePack } = useProtocolPacks();
   const { experiments } = useProfileExperiments(profileId || null);
   const sessionNotes = profileId ? getSessionNotes(profileId) : [];
   
@@ -618,6 +621,45 @@ export default function SessionView() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Practitioner Packs */}
+          {practitionerPacks.length > 0 && (
+            <Card className="border-teal-200 dark:border-teal-800">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Package className="w-4 h-4 text-teal-600" />
+                  Practitioner Packs
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Professional assessment and intervention tools
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {practitionerPacks.map(pack => (
+                  <div 
+                    key={pack.id} 
+                    className={`p-2 rounded flex items-center justify-between ${
+                      pack.isEnabled ? 'bg-teal-50 dark:bg-teal-950/30' : 'bg-secondary/30'
+                    }`}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-medium truncate">{pack.name}</h4>
+                      <p className="text-xs text-muted-foreground">
+                        {pack.protocols.length} protocols
+                      </p>
+                    </div>
+                    <Badge 
+                      variant={pack.isEnabled ? "default" : "secondary"}
+                      className={`text-xs cursor-pointer ${pack.isEnabled ? 'bg-teal-600' : ''}`}
+                      onClick={() => togglePack(pack.id)}
+                    >
+                      {pack.isEnabled ? 'Active' : 'Enable'}
+                    </Badge>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
 
           <Card className="border-muted bg-muted/30">
             <CardContent className="p-4 text-center">

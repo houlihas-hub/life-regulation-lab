@@ -70,6 +70,9 @@ export interface Template {
   updatedAt?: Date | string;
 }
 
+// Pack categories for organizing and filtering
+export type PackCategory = 'regulation' | 'sensory' | 'social' | 'workplace' | 'sleep' | 'movement' | 'mindfulness' | 'emergency' | 'practitioner' | 'custom';
+
 // Protocol Pack - bundled set of protocols that can be enabled/disabled
 export interface ProtocolPack {
   id: string;
@@ -77,11 +80,13 @@ export interface ProtocolPack {
   description: string;
   author: string;
   version: string;
+  category: PackCategory;
   protocols: Protocol[];
   tags: string[];
   isEnabled: boolean;
   isBuiltIn: boolean; // True for default packs
   isEditable: boolean; // False for built-in, true for cloned/user packs
+  isPractitionerPack?: boolean; // True for practitioner-grade packs
   createdAt: Date | string;
   updatedAt?: Date | string;
   // Future fields for selling/licensing
@@ -161,6 +166,7 @@ const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
     description: "Essential regulation strategies for getting started",
     author: "Life Lab",
     version: "1.0",
+    category: "regulation",
     protocols: [
       { id: "sp-1", title: "Deep Breathing 4-7-8", category: "grounding", content: "Breathe in for 4 counts, hold for 7, exhale for 8. Repeat 3 times.", tags: ["breathing", "calm"], linkedCycleIds: [], createdAt: new Date() },
       { id: "sp-2", title: "Body Scan Check", category: "grounding", content: "Close eyes. Notice tension in head, shoulders, stomach, hands. Breathe into each area.", tags: ["body", "awareness"], linkedCycleIds: [], createdAt: new Date() },
@@ -179,6 +185,7 @@ const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
     description: "Strategies for managing sensory overload and seeking regulation",
     author: "Life Lab",
     version: "1.0",
+    category: "sensory",
     protocols: [
       { id: "st-1", title: "Dim the Lights", category: "sensory", content: "Reduce visual input: dim lights, close blinds, or use sunglasses indoors.", tags: ["visual", "overload"], linkedCycleIds: [], createdAt: new Date() },
       { id: "st-2", title: "Pressure Input", category: "sensory", content: "Apply deep pressure: weighted blanket, tight hug, or press hands together hard.", tags: ["proprioceptive", "calming"], linkedCycleIds: [], createdAt: new Date() },
@@ -197,6 +204,7 @@ const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
     description: "Discreet strategies for managing dysregulation at work",
     author: "Life Lab",
     version: "1.0",
+    category: "workplace",
     protocols: [
       { id: "wp-1", title: "Bathroom Break Reset", category: "reset", content: "Excuse yourself. Cold water on wrists. 5 slow breaths. Return when ready.", tags: ["discreet", "quick"], linkedCycleIds: [], createdAt: new Date() },
       { id: "wp-2", title: "Meeting Buffer", category: "rule", content: "Block 10 minutes before and after meetings for transition time.", tags: ["scheduling", "prevention"], linkedCycleIds: [], createdAt: new Date() },
@@ -206,6 +214,64 @@ const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
     isEnabled: false,
     isBuiltIn: true,
     isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
+  {
+    id: "pack-sleep",
+    name: "Sleep & Wind-Down",
+    description: "Evening regulation and sleep preparation protocols",
+    author: "Life Lab",
+    version: "1.0",
+    category: "sleep",
+    protocols: [
+      { id: "sl-1", title: "Screen Dimming Ritual", category: "sensory", content: "30 minutes before bed: dim all screens to warmest setting, reduce brightness to 50%.", tags: ["evening", "visual"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "sl-2", title: "Progressive Muscle Relaxation", category: "grounding", content: "Tense each muscle group for 5 seconds, then release. Start with toes, work up to face.", tags: ["body", "sleep"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "sl-3", title: "Tomorrow's Brain Dump", category: "reset", content: "Write down 3 things to do tomorrow. Close the notebook. Your brain can let go now.", tags: ["cognitive", "worry"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["sleep", "evening", "wind-down"],
+    isEnabled: false,
+    isBuiltIn: true,
+    isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
+  {
+    id: "pack-emergency",
+    name: "Emergency Reset",
+    description: "Quick-access strategies for acute dysregulation",
+    author: "Life Lab",
+    version: "1.0",
+    category: "emergency",
+    protocols: [
+      { id: "em-1", title: "Ice Dive Response", category: "reset", content: "Fill bowl with ice water. Submerge face for 10-30 seconds. Activates parasympathetic system.", tags: ["physical", "intense"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "em-2", title: "TIPP Skill", category: "reset", content: "Temperature (cold), Intense exercise (2 min), Paced breathing, Paired muscle relaxation.", tags: ["dbt", "crisis"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "em-3", title: "Safe Person Contact", category: "rule", content: "Text or call your designated safe person. Use pre-agreed signal if words are hard.", tags: ["social", "support"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["emergency", "crisis", "acute"],
+    isEnabled: false,
+    isBuiltIn: true,
+    isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
+  {
+    id: "pack-practitioner-assessment",
+    name: "Practitioner Assessment Pack",
+    description: "Professional tools for initial client assessment and profiling",
+    author: "Life Lab",
+    version: "1.0",
+    category: "practitioner",
+    protocols: [
+      { id: "pa-1", title: "Sensory Profile Interview", category: "grounding", content: "Guide client through sensory preferences: visual, auditory, tactile, proprioceptive, vestibular responses.", tags: ["assessment", "sensory"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "pa-2", title: "Regulation History Mapping", category: "grounding", content: "Explore past regulation strategies: what worked, what didn't, current coping patterns.", tags: ["assessment", "history"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "pa-3", title: "Support Network Mapping", category: "grounding", content: "Identify safe people, places, and resources. Note accessibility and reliability.", tags: ["assessment", "support"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["practitioner", "assessment", "professional"],
+    isEnabled: false,
+    isBuiltIn: true,
+    isEditable: false,
+    isPractitionerPack: true,
     license: "free",
     createdAt: new Date()
   },
@@ -1798,10 +1864,80 @@ export function useProtocolPacks() {
     });
   };
 
+  // Export a pack as JSON
+  const exportPack = (id: string): string | null => {
+    const pack = packs.find(p => p.id === id);
+    if (!pack) return null;
+    
+    const exportData = {
+      ...pack,
+      id: undefined, // Remove ID for clean export
+      isBuiltIn: false,
+      isEditable: true,
+      exportedAt: new Date().toISOString(),
+      exportVersion: '1.0',
+    };
+    
+    return JSON.stringify(exportData, null, 2);
+  };
+  
+  // Import a pack from JSON
+  const importPack = (jsonString: string): { success: boolean; packId?: string; error?: string } => {
+    try {
+      const data = JSON.parse(jsonString);
+      
+      // Validate required fields
+      if (!data.name || !data.description || !data.protocols) {
+        return { success: false, error: 'Invalid pack format: missing required fields' };
+      }
+      
+      // Create new pack from imported data
+      const newPack: ProtocolPack = {
+        id: nanoid(),
+        name: data.name,
+        description: data.description,
+        author: data.author || 'Unknown',
+        version: data.version || '1.0',
+        category: data.category || 'custom',
+        protocols: (data.protocols || []).map((p: any) => ({
+          id: nanoid(),
+          title: p.title || 'Untitled',
+          category: p.category || 'reset',
+          content: p.content || '',
+          tags: p.tags || [],
+          linkedCycleIds: [],
+          createdAt: new Date(),
+        })),
+        tags: data.tags || [],
+        isEnabled: false,
+        isBuiltIn: false,
+        isEditable: true,
+        isPractitionerPack: data.isPractitionerPack || false,
+        license: data.license || 'free',
+        createdAt: new Date(),
+        sourcePackId: data.sourcePackId,
+      };
+      
+      setPacks([...rawPacks, newPack]);
+      return { success: true, packId: newPack.id };
+    } catch (e) {
+      return { success: false, error: 'Failed to parse JSON' };
+    }
+  };
+  
+  // Get packs filtered by category
+  const getPacksByCategory = (category: PackCategory) => {
+    return packs.filter(p => p.category === category);
+  };
+  
+  // Get practitioner packs
+  const practitionerPacks = packs.filter(p => p.isPractitionerPack);
+
   return {
     packs,
     enabledPacks,
     enabledPackProtocols,
+    practitionerPacks,
     addPack,
     updatePack,
     deletePack,
@@ -1810,5 +1946,8 @@ export function useProtocolPacks() {
     addProtocolToPack,
     removeProtocolFromPack,
     updateProtocolInPack,
+    exportPack,
+    importPack,
+    getPacksByCategory,
   };
 }

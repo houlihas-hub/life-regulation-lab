@@ -67,8 +67,9 @@ const TERTIARY_ITEMS = [
 
 const BUILDER_ITEMS = [
   { label: "Gallery", icon: Grid3X3, href: "/gallery" },
+  { label: "Pack Library", icon: Package, href: "/pack-library" },
+  { label: "Pack Manager", icon: Layers, href: "/packs" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
-  { label: "Protocol Packs", icon: Package, href: "/packs" },
 ];
 
 const PRACTITIONER_ITEMS = [

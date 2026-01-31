@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useProtocolPacks, ProtocolPack, Protocol } from "@/hooks/use-data";
+import { useProtocolPacks, ProtocolPack, Protocol, PackCategory } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -62,6 +62,7 @@ export default function PackManager() {
     description: '',
     author: '',
     version: '1.0',
+    category: 'custom' as PackCategory,
     tags: [] as string[],
     protocols: [] as Protocol[],
     isEnabled: true,
@@ -89,7 +90,7 @@ export default function PackManager() {
         updatePack(editingId, formData);
         setEditingId(null);
       } else {
-        addPack({ ...formData, license: 'free' });
+        addPack({ ...formData, category: formData.category as any, license: 'free' });
       }
       setIsOpen(false);
       resetForm();
@@ -97,7 +98,7 @@ export default function PackManager() {
   };
 
   const resetForm = () => {
-    setFormData({ name: '', description: '', author: '', version: '1.0', tags: [], protocols: [], isEnabled: true });
+    setFormData({ name: '', description: '', author: '', version: '1.0', category: 'custom', tags: [], protocols: [], isEnabled: true });
     setTagInput('');
     setEditingId(null);
   };
@@ -110,6 +111,7 @@ export default function PackManager() {
       description: pack.description,
       author: pack.author,
       version: pack.version,
+      category: pack.category || 'custom',
       tags: pack.tags,
       protocols: pack.protocols,
       isEnabled: pack.isEnabled,
