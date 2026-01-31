@@ -19,6 +19,9 @@ import {
   Users,
   UserCircle,
   Crown,
+  Grid3X3,
+  Package,
+  Layers,
 } from "lucide-react";
 import {
   Sidebar,
@@ -56,6 +59,12 @@ const SECONDARY_ITEMS = [
 const TERTIARY_ITEMS = [
   { label: "Shutdown Calendar", icon: CalendarDays, href: "/calendar" },
   { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
+];
+
+const BUILDER_ITEMS = [
+  { label: "Gallery", icon: Grid3X3, href: "/gallery" },
+  { label: "Template Builder", icon: Layers, href: "/templates" },
+  { label: "Protocol Packs", icon: Package, href: "/packs" },
 ];
 
 const PRACTITIONER_ITEMS = [
@@ -136,6 +145,32 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {TERTIARY_ITEMS.map((item) => {
+                const isActive = location === item.href;
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Builder Tools</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {BUILDER_ITEMS.map((item) => {
                 const isActive = location === item.href;
                 return (
                   <SidebarMenuItem key={item.href}>

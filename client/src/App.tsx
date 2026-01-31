@@ -36,6 +36,9 @@ import OMAutoUpdate from "@/pages/OMAutoUpdate";
 import ClientProfiles from "@/pages/ClientProfiles";
 import SessionView from "@/pages/SessionView";
 import SubscriptionSettings from "@/pages/SubscriptionSettings";
+import TemplateBuilder from "@/pages/TemplateBuilder";
+import PackManager from "@/pages/PackManager";
+import Gallery from "@/pages/Gallery";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -61,6 +64,9 @@ function Router() {
       <Route path="/profiles" component={ClientProfiles} />
       <Route path="/session/:profileId" component={SessionView} />
       <Route path="/subscription" component={SubscriptionSettings} />
+      <Route path="/templates" component={TemplateBuilder} />
+      <Route path="/packs" component={PackManager} />
+      <Route path="/gallery" component={Gallery} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

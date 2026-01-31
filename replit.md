@@ -6,9 +6,9 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 **Important:** This tool is designed for self-coaching and awareness support. It is not intended for diagnosis or clinical treatment. All data remains local and private.
 
 ## Current State
-**Status:** Version 8 Complete - Subscription tier scaffolding with feature gating
+**Status:** Version 9 Complete - Template Builder and Protocol Pack Manager
 **Last Updated:** January 31, 2026
-**App Version:** v8.0.0
+**App Version:** v9.0.0
 
 ## User Preferences
 - I prefer simple language.
@@ -92,6 +92,44 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 - Subscription card in Settings page
 - Tier badge displays current plan
 
+## Version 9 Features
+
+### Template Builder (/templates)
+- Create reusable layouts for protocols, experiments, reflections, or dashboards
+- Four template types with distinct icons and descriptions
+- Define custom template fields with key-value structure
+- Tag-based organization for easy filtering
+- Clone built-in templates to create personalized versions
+- Edit and delete custom templates (built-in templates are protected)
+- All templates stored locally in localStorage
+
+### Protocol Pack Manager (/packs)
+- Browse bundled sets of regulation protocols
+- Enable/disable packs to include their protocols in the Protocol Library
+- Clone any pack to create an editable customized version
+- Add, edit, and remove protocols within editable packs
+- Three built-in packs: Starter Pack, Sensory Toolkit, Workplace Survival
+- Pack metadata includes author, version, and tags
+- Future licensing architecture prepared (license field, price placeholder)
+
+### Gallery View (/gallery)
+- Unified view of all templates and protocol packs
+- Search across templates and packs by name, description, or tags
+- Summary statistics: total items, templates count, packs count, active packs
+- Quick navigation to Template Builder and Pack Manager
+- Highlights user-created content vs built-in items
+
+### Architecture for Future Pack Marketplace
+- ProtocolPack interface includes license, price, and sourcePackId fields
+- isBuiltIn and isEditable flags distinguish pack types
+- Cloning creates independent copies with source reference
+- All data remains local-only (no payment processing yet)
+
+### Navigation Updates
+- New "Builder Tools" section in sidebar
+- Gallery, Template Builder, and Protocol Packs navigation items
+- Consistent ND-friendly design across all new pages
+
 ## System Architecture
 
 ### Core Functionality
@@ -148,6 +186,11 @@ The application includes rich visualization tools such as a **Shutdown Timeline*
 
 ### Subscription Routes (v8)
 - `/subscription` - Subscription Settings and Plan Management
+
+### Builder Routes (v9)
+- `/templates` - Template Builder
+- `/packs` - Protocol Pack Manager  
+- `/gallery` - Gallery View (templates and packs)
 
 ## External Dependencies
 - **React**: Frontend JavaScript library.
