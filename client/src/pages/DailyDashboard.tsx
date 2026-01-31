@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "wouter";
-import { useBodyFactors, useCycles, useProtocols } from "@/hooks/use-data";
+import { useBodyFactors, useCycles, useProtocols, useAdaptiveSuggestions } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -18,7 +18,13 @@ import {
   Droplets,
   Ear,
   Users,
-  Battery
+  Battery,
+  Sun,
+  Cloud,
+  CloudRain,
+  AlertTriangle,
+  Lightbulb,
+  X
 } from "lucide-react";
 
 const DEFAULT_BODY_FACTORS = {
@@ -33,10 +39,41 @@ export default function DailyDashboard() {
   const { getTodayEntry, getOrCreateTodayEntry, updateEntry } = useBodyFactors();
   const { cycles } = useCycles();
   const { getByCategory } = useProtocols();
+  const { getDashboardSuggestions, getStateForecast } = useAdaptiveSuggestions();
 
   const [bodyFactors, setBodyFactors] = useState(DEFAULT_BODY_FACTORS);
   const [todayEntryId, setTodayEntryId] = useState<string | null>(null);
+  const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
   const initialized = useRef(false);
+
+  // Get state forecast and suggestions
+  const forecast = useMemo(() => getStateForecast(), [cycles.length, bodyFactors]);
+  const suggestions = useMemo(() => 
+    getDashboardSuggestions().filter(s => !dismissedSuggestions.includes(s.id)),
+    [cycles.length, bodyFactors, dismissedSuggestions]
+  );
+
+  const dismissSuggestion = (id: string) => {
+    setDismissedSuggestions(prev => [...prev, id]);
+  };
+
+  const getForecastIcon = () => {
+    switch (forecast.level) {
+      case 'green': return <Sun className="w-6 h-6 text-green-500" />;
+      case 'yellow': return <Cloud className="w-6 h-6 text-amber-500" />;
+      case 'orange': return <Cloud className="w-6 h-6 text-orange-500" />;
+      case 'red': return <CloudRain className="w-6 h-6 text-red-500" />;
+    }
+  };
+
+  const getForecastColor = () => {
+    switch (forecast.level) {
+      case 'green': return 'bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800';
+      case 'yellow': return 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800';
+      case 'orange': return 'bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800';
+      case 'red': return 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800';
+    }
+  };
 
   // Initialize: Load today's entry or create one
   useEffect(() => {
@@ -150,6 +187,79 @@ export default function DailyDashboard() {
           </div>
         </CardContent>
       </Card>
+
+      {/* State Forecast - Gentle daily prediction */}
+      <Card className={`border transition-colors duration-300 ${getForecastColor()}`}>
+        <CardContent className="p-4 md:p-6">
+          <div className="flex items-start gap-4">
+            <div className="shrink-0 p-2 rounded-full bg-background/50">
+              {getForecastIcon()}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-semibold text-lg" data-testid="text-forecast-label">{forecast.label}</h3>
+                <Badge variant="secondary" className="text-xs">
+                  {forecast.confidence} confidence
+                </Badge>
+              </div>
+              <p className="text-sm text-muted-foreground mt-1" data-testid="text-forecast-description">
+                {forecast.description}
+              </p>
+              {forecast.factors.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {forecast.factors.map((factor, i) => (
+                    <Badge key={i} variant="outline" className="text-xs">
+                      {factor}
+                    </Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Adaptive Suggestions - Subtle, dismissible */}
+      {suggestions.length > 0 && (
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Gentle Suggestions
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {suggestions.map(suggestion => (
+              <Card 
+                key={suggestion.id} 
+                className={`relative transition-all duration-200 ${
+                  suggestion.priority === 'high' 
+                    ? 'border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-amber-950/20' 
+                    : 'border-border/50'
+                }`}
+              >
+                <CardContent className="p-4">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute top-2 right-2 h-6 w-6 opacity-50 hover:opacity-100"
+                    onClick={() => dismissSuggestion(suggestion.id)}
+                    data-testid={`button-dismiss-${suggestion.id}`}
+                  >
+                    <X className="w-3 h-3" />
+                  </Button>
+                  <div className="pr-6">
+                    <div className="flex items-center gap-2 mb-1">
+                      {suggestion.type === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-500" />}
+                      {suggestion.type === 'insight' && <Lightbulb className="w-4 h-4 text-primary" />}
+                      <span className="text-sm font-medium">{suggestion.title}</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{suggestion.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Body Factor Sliders */}

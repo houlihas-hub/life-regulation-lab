@@ -1,6 +1,19 @@
 import { useLocalStorage } from "./use-local-storage";
 import { ManualSection, Cycle, Experiment } from "@shared/schema";
 import { nanoid } from "nanoid";
+import { 
+  analyzePatterns, 
+  getPatternMemory, 
+  PatternMemory 
+} from "@/lib/pattern-memory";
+import { 
+  generateDashboardSuggestions, 
+  generateStateForecast,
+  generateOMUpdateSuggestions,
+  generateExperimentSuggestions,
+  Suggestion,
+  StateForecast 
+} from "@/lib/adaptive-suggestions";
 
 // ============================================
 // TYPE DEFINITIONS FOR NEW FEATURES
@@ -855,4 +868,63 @@ export function useProtocolSuggestions() {
   };
 
   return { getSuggestions };
+}
+
+// ============================================
+// PATTERN MEMORY HOOK
+// ============================================
+
+export function usePatternMemory() {
+  const { cycles } = useCycles();
+  const { entries } = useBodyFactors();
+  const { protocols } = useProtocols();
+
+  const refreshPatterns = (): PatternMemory => {
+    return analyzePatterns(cycles, entries, protocols);
+  };
+
+  const getMemory = (): PatternMemory => {
+    return getPatternMemory();
+  };
+
+  return { refreshPatterns, getMemory };
+}
+
+// ============================================
+// ADAPTIVE SUGGESTIONS HOOK
+// ============================================
+
+export function useAdaptiveSuggestions() {
+  const { cycles } = useCycles();
+  const { entries } = useBodyFactors();
+  const { protocols } = useProtocols();
+  const { experiments } = useExperiments();
+  const { refreshPatterns } = usePatternMemory();
+
+  const getDashboardSuggestions = (): Suggestion[] => {
+    const memory = refreshPatterns();
+    return generateDashboardSuggestions(cycles, entries, protocols, memory);
+  };
+
+  const getStateForecast = (): StateForecast => {
+    const memory = getPatternMemory();
+    return generateStateForecast(entries, cycles, memory);
+  };
+
+  const getOMUpdateSuggestions = (): Suggestion[] => {
+    const memory = getPatternMemory();
+    return generateOMUpdateSuggestions(cycles, memory);
+  };
+
+  const getExperimentSuggestions = (): Suggestion[] => {
+    const memory = getPatternMemory();
+    return generateExperimentSuggestions(experiments, cycles, memory);
+  };
+
+  return { 
+    getDashboardSuggestions, 
+    getStateForecast,
+    getOMUpdateSuggestions,
+    getExperimentSuggestions,
+  };
 }

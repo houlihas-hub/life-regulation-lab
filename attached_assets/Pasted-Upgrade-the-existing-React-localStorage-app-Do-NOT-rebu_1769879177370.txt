@@ -1,0 +1,111 @@
+Upgrade the existing React + localStorage app.
+Do NOT rebuild the app.
+First, fix or complete anything unfinished from previous versions (mobile UI, PWA installability, logo integration, settings, contact page, navigation polish).
+Then add all Version 5 features below.
+Keep everything ND‑friendly, calm, optional, and local‑only.
+
+---
+
+1. Adaptive Suggestions Engine
+
+Add a lightweight rules‑based engine that generates gentle, optional suggestions based on:
+
+• recent TRACE → RESET → CLEAR entries
+• body‑factor patterns
+• repeated triggers
+• recovery times
+• protocols used
+• weekly/monthly reflections
+
+
+Suggestions should appear in:
+
+• Dashboard
+• TRACE logging
+• RESET actions
+• Weekly Review
+• Monthly Reflection
+
+
+Keep suggestions subtle and non‑intrusive.
+
+---
+
+2. OM Auto‑Update Helper
+
+Add a helper that detects stable patterns and offers optional updates:
+
+• “Add this to your Operating Manual?”
+• “Update Early Signs?”
+• “Update Shutdown Profile?”
+• “Create a new protocol based on this?”
+
+
+User must approve all changes manually.
+
+---
+
+3. Experiment Intelligence
+
+Enhance experiments with:
+
+• automatic detection of repeated outcomes
+• success/failure summaries
+• suggestions for next steps
+• links to relevant protocols
+
+
+---
+
+4. Pattern Memory (Local Only)
+
+Add a small internal memory layer that tracks:
+
+• recurring triggers
+• recurring states
+• effective RESET actions
+• ineffective RESET actions
+• body‑factor correlations
+
+
+Use this to improve suggestions over time.
+
+---
+
+5. Daily “State Forecast”
+
+Add a gentle forecast on the Dashboard based on:
+
+• yesterday’s body‑factors
+• recent shutdowns
+• current load
+• sleep
+• sensory/social strain
+
+
+Keep it calm, non‑diagnostic, and optional.
+
+---
+
+6. UI Enhancements
+
+• subtle animations
+• clearer section headers
+• calm colour cues for suggestions
+• improved spacing
+• mobile‑first layout for all new features
+
+
+---
+
+7. Architecture
+
+• add utilities for pattern detection
+• add hooks for adaptive suggestions
+• keep everything in localStorage
+• ensure performance remains smooth
+
+
+---
+
+End of Prompt
