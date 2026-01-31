@@ -46,7 +46,7 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
           data-state={open ? "open" : "closed"}
           data-side={side}
           className={cn(
-            "fixed top-0 z-50 h-screen bg-sidebar text-sidebar-foreground shadow-lg transition-transform duration-300 ease-in-out",
+            "fixed top-0 z-50 bg-sidebar text-sidebar-foreground shadow-lg transition-transform duration-300 ease-in-out",
             side === "left" ? "left-0" : "right-0",
             side === "left" 
               ? (open ? "translate-x-0" : "-translate-x-full")
@@ -54,13 +54,17 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
             className
           )}
           style={{
-            width: "18rem",
+            width: "80vw",
+            maxWidth: "320px",
             height: "100vh",
+            minHeight: "100vh",
           }}
           aria-modal={open}
           role={open ? "dialog" : undefined}
         >
-          {children}
+          <div className="flex flex-col h-full w-full overflow-y-auto">
+            {children}
+          </div>
         </div>
       </>
     )

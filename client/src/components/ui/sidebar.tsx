@@ -194,7 +194,7 @@ function Sidebar({
           <MobileDrawerTitle>Sidebar</MobileDrawerTitle>
           <MobileDrawerDescription>Displays the mobile sidebar.</MobileDrawerDescription>
         </MobileDrawerHeader>
-        <div className="flex h-full w-full flex-col">{children}</div>
+        {children}
       </MobileDrawer>
     )
   }
