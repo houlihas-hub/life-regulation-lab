@@ -294,7 +294,7 @@ export default function DailyDashboard() {
                 )}
               </div>
               <Link href="/protocols">
-                <Button variant="link" size="sm" className="mt-2 px-0" data-testid="link-view-protocols">View all protocols</Button>
+                <Button variant="ghost" size="sm" className="mt-2 text-primary" data-testid="link-view-protocols">View all protocols</Button>
               </Link>
             </div>
 

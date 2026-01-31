@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
@@ -5,6 +6,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
+import { ErrorBoundary, PageErrorBoundary } from "@/components/ErrorBoundary";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Lock } from "lucide-react";
 
 // Pages
 import DailyDashboard from "@/pages/DailyDashboard";
@@ -49,32 +55,122 @@ function Router() {
   );
 }
 
-function App() {
+function LockScreen({ onUnlock }: { onUnlock: () => void }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const storedPassword = localStorage.getItem('life-lab-password');
+    if (password === storedPassword) {
+      sessionStorage.setItem('life-lab-unlocked', 'true');
+      onUnlock();
+    } else {
+      setError("Incorrect password");
+      setPassword("");
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+      <Card className="max-w-sm w-full">
+        <CardContent className="p-6 space-y-6">
+          <div className="text-center space-y-2">
+            <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+              <Lock className="w-8 h-8 text-primary" />
+            </div>
+            <h1 className="text-xl font-display font-semibold">Life Regulation Lab</h1>
+            <p className="text-sm text-muted-foreground">Enter your password to continue</p>
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              type="password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError("");
+              }}
+              placeholder="Password"
+              className="h-12 text-center"
+              autoFocus
+              data-testid="input-unlock-password"
+            />
+            {error && <p className="text-sm text-destructive text-center">{error}</p>}
+            <Button type="submit" className="w-full h-12" data-testid="button-unlock">
+              Unlock
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function AppContent() {
   const sidebarStyle = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3.5rem",
   };
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-          <div className="flex h-screen w-full">
-            <AppSidebar />
-            <SidebarInset className="flex flex-col">
-              <header className="flex items-center gap-4 h-12 px-4 border-b border-border bg-background shrink-0">
-                <SidebarTrigger data-testid="button-sidebar-toggle" />
-                <span className="text-sm font-medium text-muted-foreground">Life Regulation Lab</span>
-              </header>
-              <main className="flex-1 overflow-y-auto">
-                <Router />
-              </main>
-            </SidebarInset>
-          </div>
-        </SidebarProvider>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <SidebarProvider style={sidebarStyle as React.CSSProperties}>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <SidebarInset className="flex flex-col min-w-0">
+          <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
+            <SidebarTrigger className="touch-target" data-testid="button-sidebar-toggle" />
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <img 
+                src="/logo.png" 
+                alt="Life Lab" 
+                className="w-6 h-6 rounded shrink-0 hidden sm:block"
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              />
+              <span className="text-sm font-medium text-muted-foreground truncate">Life Regulation Lab</span>
+            </div>
+          </header>
+          <main className="flex-1 overflow-y-auto smooth-scroll safe-area-bottom">
+            <PageErrorBoundary>
+              <Router />
+            </PageErrorBoundary>
+          </main>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
+  );
+}
+
+function App() {
+  const [isLocked, setIsLocked] = useState(() => {
+    const passwordEnabled = localStorage.getItem('life-lab-password-enabled') === 'true';
+    const isUnlocked = sessionStorage.getItem('life-lab-unlocked') === 'true';
+    return passwordEnabled && !isUnlocked;
+  });
+
+  // Apply saved theme on mount
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('life-lab-theme') || 'calm';
+    document.documentElement.classList.remove('dark', 'high-contrast');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (savedTheme === 'high-contrast') {
+      document.documentElement.classList.add('dark', 'high-contrast');
+    }
+  }, []);
+
+  return (
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          {isLocked ? (
+            <LockScreen onUnlock={() => setIsLocked(false)} />
+          ) : (
+            <AppContent />
+          )}
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 
