@@ -33,32 +33,47 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
 
     return (
       <>
-        {open && (
-          <div
-            data-testid="drawer-overlay"
-            className="fixed inset-0 z-40 bg-black/80 animate-in fade-in-0 duration-300"
-            onClick={() => onOpenChange(false)}
-            aria-hidden="true"
-          />
-        )}
+        <div
+          data-testid="drawer-overlay"
+          onClick={() => onOpenChange(false)}
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 50,
+            backgroundColor: "rgba(0, 0, 0, 0.8)",
+            opacity: open ? 1 : 0,
+            pointerEvents: open ? "auto" : "none",
+            transition: "opacity 300ms ease-in-out",
+          }}
+        />
         <div
           ref={ref}
           data-state={open ? "open" : "closed"}
           data-side={side}
-          className={cn(
-            "fixed top-0 z-50 bg-sidebar text-sidebar-foreground shadow-lg transition-transform duration-300 ease-in-out",
-            side === "left" ? "left-0" : "right-0",
-            side === "left" 
-              ? (open ? "translate-x-0" : "-translate-x-full")
-              : (open ? "translate-x-0" : "translate-x-full"),
-            className
-          )}
+          data-testid="mobile-drawer"
           style={{
+            position: "fixed",
+            top: 0,
+            left: side === "left" ? 0 : "auto",
+            right: side === "right" ? 0 : "auto",
             width: "80vw",
             maxWidth: "320px",
             height: "100vh",
-            minHeight: "100vh",
+            zIndex: 60,
+            transform: open 
+              ? "translateX(0)" 
+              : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
+            transition: "transform 300ms ease-in-out",
+            display: "flex",
+            flexDirection: "column",
+            visibility: open ? "visible" : "hidden",
+            pointerEvents: open ? "auto" : "none",
           }}
+          className={cn(
+            "bg-sidebar text-sidebar-foreground shadow-lg",
+            className
+          )}
           aria-modal={open}
           role={open ? "dialog" : undefined}
         >
