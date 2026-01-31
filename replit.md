@@ -1,12 +1,80 @@
 # Life Regulation Lab – Operating Manual Companion
 
 ## Current State
-**Status:** Version 14 Complete - Contextual Overlay System
+**Status:** Version 20 Complete - Long-Range Insights, Emergency Support, Women's ADHD, Medication Tracking, Wearable Foundations
 **Last Updated:** January 31, 2026
-**App Version:** v14.0.0
+**App Version:** v20.0.0
 
 ## Overview
-A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, Contextual Overlay System, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, Contextual Overlay System, Long-Range Insights, Emergency Support Layer, Women's ADHD Cycle Tracking, Medication Tracker, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+
+## Version 15-20 Features - Long-Range Insights & Health Support
+
+### Seasonal Dashboard (/seasonal)
+- Week/month/season/year view selector
+- Energy and sensory trend summaries per time period
+- Shutdown cluster detection and visualization
+- Seasonal pattern recognition (holidays, weather, transitions)
+- Seasonal anchors with activate/deactivate toggles
+- Pattern type filtering (energy, sensory, shutdown, trigger)
+- Add manual seasonal insights
+
+### Long-Range Timeline (/long-range-timeline)
+- Aggregated event timeline from all data sources
+- Shutdown episodes, sensory spikes, routine runs, context switches, experiments
+- Zoom controls (7/14/30/60/90 days)
+- Event type filtering by category
+- List and grid view modes
+- Add custom timeline events
+
+### Emergency Screen (/emergency)
+- Low-stimulus dark mode UI (bg-slate-900)
+- Grounding prompts with simple, calming exercises
+- Breathing exercise with visual guide
+- Communication cards for non-verbal moments
+- Support person contact display
+- Exit to aftercare suggestions when ready
+- No auto-calling - user-controlled only
+
+### Cycle Tracking (/cycle-tracking) - Women's ADHD Layer
+- Optional feature with enable/disable toggle
+- Track menstrual cycle phases (menstrual, follicular, ovulatory, luteal)
+- 30-day calendar view with phase color coding
+- Per-day tracking: energy, sensory load, emotional regulation, executive function
+- Medication effectiveness correlation by phase
+- Pain level and symptom logging
+- Pattern analysis by cycle phase
+- Phase-aware capacity suggestions
+
+### Medication Tracker (/medications)
+- Medication management with dosage and frequency
+- Daily dose logging with timestamps
+- Side effect tracking with severity levels
+- Perceived impact ratings (focus, energy, mood)
+- Missed dose logging
+- Prescriber summary generator
+- Export summaries to clipboard
+- Non-medical: user observations only, not diagnoses
+
+### Wearable Integration Foundations
+- Data structures for wearable metrics (heart rate, HRV, sleep, activity)
+- Source tracking for multiple devices
+- Confidence scoring for data quality
+- Ready for future device integrations
+
+### Global Emergency Button
+- Always-visible emergency button in header (AlertTriangle icon)
+- One-click access to Emergency Screen from anywhere in app
+
+### Implementation Notes
+- Pattern engine for seasonal detection is foundation-ready with data structures
+- Practitioner seasonal overview panel planned for future iteration
+- All new features are localStorage-only, no backend required
+
+### Navigation Updates
+- New "Health & Support" sidebar section
+- Emergency Support, Cycle Tracking, Medication Tracker links
+- Seasonal Insights and Long-Range Timeline in Visualizations section
 
 ## Version 14 Features - Contextual Overlay System
 

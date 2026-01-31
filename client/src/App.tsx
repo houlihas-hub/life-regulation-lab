@@ -10,7 +10,8 @@ import { ErrorBoundary, PageErrorBoundary } from "@/components/ErrorBoundary";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { Lock } from "lucide-react";
+import { Lock, AlertTriangle } from "lucide-react";
+import { Link } from "wouter";
 import { registerAllWidgets } from "@/lib/register-widgets";
 
 registerAllWidgets();
@@ -45,6 +46,11 @@ import RhythmDashboard from "@/pages/RhythmDashboard";
 import RoutineBuilder from "@/pages/RoutineBuilder";
 import ContextDashboard from "@/pages/ContextDashboard";
 import ContextSettings from "@/pages/ContextSettings";
+import SeasonalDashboard from "@/pages/SeasonalDashboard";
+import LongRangeTimeline from "@/pages/LongRangeTimeline";
+import EmergencyScreen from "@/pages/EmergencyScreen";
+import CycleTracking from "@/pages/CycleTracking";
+import MedicationTracker from "@/pages/MedicationTracker";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -79,6 +85,11 @@ function Router() {
       <Route path="/routines" component={RoutineBuilder} />
       <Route path="/context" component={ContextDashboard} />
       <Route path="/context/settings" component={ContextSettings} />
+      <Route path="/seasonal" component={SeasonalDashboard} />
+      <Route path="/long-range-timeline" component={LongRangeTimeline} />
+      <Route path="/emergency" component={EmergencyScreen} />
+      <Route path="/cycle-tracking" component={CycleTracking} />
+      <Route path="/medications" component={MedicationTracker} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
@@ -157,6 +168,17 @@ function AppContent() {
                 className="h-8 w-auto object-contain"
               />
             </div>
+            <Link href="/emergency">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-orange-500"
+                data-testid="button-emergency"
+                title="Emergency Support"
+              >
+                <AlertTriangle className="h-5 w-5" />
+              </Button>
+            </Link>
           </header>
           <main className="flex-1 overflow-y-auto smooth-scroll safe-area-bottom">
             <PageErrorBoundary>

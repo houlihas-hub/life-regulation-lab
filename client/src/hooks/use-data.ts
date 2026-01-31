@@ -222,6 +222,354 @@ export interface ActiveContextState {
 }
 
 // ============================================
+// LONG-RANGE INSIGHTS & SEASONAL PATTERNS (Version 15)
+// ============================================
+
+// Time range for seasonal analysis
+export type SeasonalTimeRange = 'week' | 'month' | 'season' | 'year';
+
+// Trend direction indicator
+export type TrendDirection = 'improving' | 'stable' | 'declining' | 'fluctuating';
+
+// Seasonal pattern types
+export type SeasonalPatternType = 
+  | 'energy-trend' 
+  | 'sensory-trend' 
+  | 'shutdown-cluster' 
+  | 'overwhelm-cycle' 
+  | 'routine-stability' 
+  | 'context-usage'
+  | 'medication-correlation'
+  | 'cycle-correlation';
+
+// Seasonal insight with user interaction
+export interface SeasonalInsight {
+  id: string;
+  type: SeasonalPatternType;
+  title: string;
+  description: string;
+  timeRange: SeasonalTimeRange;
+  confidence: number; // 0-100
+  dataPoints: number; // How many data points contributed
+  trend: TrendDirection;
+  status: 'new' | 'accepted' | 'rejected' | 'pinned';
+  actionSuggestion?: string;
+  relatedFactors?: string[]; // e.g., ["sleep", "hormones", "work-stress"]
+  seasonalAnchors?: string[]; // Linked seasonal anchor IDs
+  createdAt: Date | string;
+  reviewedAt?: Date | string;
+}
+
+// Seasonal anchor - influences routines and overlays based on time patterns
+export interface SeasonalAnchor {
+  id: string;
+  name: string;
+  description: string;
+  // When this anchor applies
+  timePattern: {
+    months?: number[]; // 1-12
+    weekDays?: number[]; // 0-6 (Sunday-Saturday)
+    timeOfYear?: 'winter' | 'spring' | 'summer' | 'fall';
+    customDates?: string[]; // Specific dates like holidays
+  };
+  // What adjustments to make
+  adjustments: {
+    capacityModifier: number; // -2 to +2
+    suggestedRoutineIds: string[];
+    suggestedPackIds: string[];
+    contextOverride?: string; // Context ID to suggest
+    sensoryAdjustment?: 'lower' | 'same' | 'higher';
+  };
+  // Metadata
+  isActive: boolean;
+  linkedInsightIds: string[];
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+// Long-range pattern detection
+export interface LongRangePattern {
+  id: string;
+  patternType: SeasonalPatternType;
+  description: string;
+  // Pattern details
+  recurrence: 'weekly' | 'monthly' | 'seasonal' | 'annual' | 'irregular';
+  peakPeriods: string[]; // e.g., ["Monday mornings", "End of month", "Winter"]
+  lowPeriods: string[];
+  correlatedFactors: { factor: string; strength: number }[]; // -1 to 1
+  // Historical data
+  firstDetected: Date | string;
+  lastOccurrence: Date | string;
+  occurrenceCount: number;
+  // User interaction
+  isAcknowledged: boolean;
+  notes?: string;
+}
+
+// Long-range timeline event
+export interface TimelineEvent {
+  id: string;
+  timestamp: Date | string;
+  type: 'shutdown' | 'sensory-spike' | 'routine-run' | 'context-switch' | 'experiment' | 'protocol-use' | 'capacity-check' | 'cycle-phase' | 'medication';
+  title: string;
+  description?: string;
+  severity?: number; // 1-5 for applicable events
+  relatedIds?: string[]; // IDs of related entities
+  metadata?: Record<string, unknown>;
+}
+
+// ============================================
+// EMERGENCY SUPPORT LAYER (Version 16)
+// ============================================
+
+// Emergency profile configuration
+export interface EmergencyProfile {
+  id: string;
+  // Support person contact (display only, no auto-send)
+  supportPerson: {
+    name: string;
+    relationship?: string;
+    phone?: string;
+    email?: string;
+    notes?: string; // e.g., "Best to call between 9am-9pm"
+  } | null;
+  // Grounding prompts
+  groundingPrompts: string[];
+  // Communication cards
+  communicationCards: {
+    cantSpeak: string; // Default: "I can't speak right now"
+    whatHelps: string; // What helps me text
+  };
+  // Aftercare suggestions
+  aftercareSuggestions: string[];
+  // Emergency behavior settings
+  settings: {
+    autoLowStimMode: boolean;
+    showBreathingExercise: boolean;
+    showGroundingFirst: boolean;
+    preferredProtocolIds: string[]; // Quick-access protocols
+    shutdownSafeRoutineId?: string; // Routine to suggest
+  };
+  // Metadata
+  lastUsed?: Date | string;
+  useCount: number;
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+// Emergency session log
+export interface EmergencySession {
+  id: string;
+  startedAt: Date | string;
+  endedAt?: Date | string;
+  contextAtStart?: string; // Context ID
+  actionsUsed: string[]; // e.g., ["grounding", "communication-card", "contacted-support"]
+  exitReason?: 'feeling-better' | 'got-help' | 'crisis-passed' | 'other';
+  notes?: string;
+  followUpCompleted: boolean;
+}
+
+// ============================================
+// WOMEN'S ADHD + CYCLE LAYER (Version 16)
+// ============================================
+
+// Menstrual cycle phases
+export type CyclePhase = 'menstrual' | 'follicular' | 'ovulatory' | 'luteal' | 'unknown';
+
+// Cycle tracking entry
+export interface CycleEntry {
+  id: string;
+  date: Date | string;
+  phase: CyclePhase;
+  dayOfCycle: number; // 1-based
+  // Physical factors (1-5 scale)
+  energy: number;
+  sensoryLoad: number;
+  painLevel?: number;
+  // Cognitive/emotional factors (1-5 scale)
+  emotionalRegulation: number;
+  executiveFunction: number;
+  focusLevel?: number;
+  // Medication interaction
+  medicationEffectiveness?: number; // 1-5, perceived medication effectiveness
+  medicationNotes?: string;
+  // General notes
+  symptoms?: string[];
+  notes?: string;
+  // Metadata
+  createdAt: Date | string;
+}
+
+// Cycle pattern analysis
+export interface CyclePattern {
+  id: string;
+  averageCycleLength: number;
+  phasePatterns: {
+    phase: CyclePhase;
+    avgEnergy: number;
+    avgSensoryLoad: number;
+    avgEmotionalRegulation: number;
+    avgExecutiveFunction: number;
+    commonSymptoms: string[];
+  }[];
+  predictedNextPhase?: { phase: CyclePhase; startDate: Date | string };
+  medicationEffectsByPhase?: { phase: CyclePhase; avgEffectiveness: number }[];
+  lastUpdated: Date | string;
+}
+
+// Cycle-aware routine adjustment
+export interface CycleRoutineAdjustment {
+  id: string;
+  phase: CyclePhase;
+  routineId: string;
+  adjustmentType: 'suggest' | 'avoid' | 'modify';
+  modificationNotes?: string;
+  isActive: boolean;
+}
+
+// ============================================
+// MEDICATION TRACKER (Version 16)
+// ============================================
+
+// Medication entry
+export interface Medication {
+  id: string;
+  name: string;
+  dosage: string;
+  frequency: string; // e.g., "twice daily", "as needed"
+  prescribedFor?: string;
+  startDate?: Date | string;
+  endDate?: Date | string;
+  isActive: boolean;
+  notes?: string;
+}
+
+// Medication log entry
+export interface MedicationLog {
+  id: string;
+  medicationId: string;
+  medicationName: string; // Denormalized for easier display
+  date: Date | string;
+  time: string; // HH:MM
+  doseTaken: string;
+  // Effects tracking
+  sideEffects?: {
+    name: string;
+    severity: 1 | 2 | 3 | 4 | 5;
+    duration?: string;
+  }[];
+  // Impact on function (1-5 scale)
+  perceivedImpact?: {
+    focus?: number;
+    energy?: number;
+    mood?: number;
+    anxiety?: number;
+    sleep?: number;
+  };
+  // Context
+  withFood: boolean;
+  missedDose: boolean;
+  notes?: string;
+  // Metadata
+  createdAt: Date | string;
+}
+
+// Medication insight (non-medical observation)
+export interface MedicationInsight {
+  id: string;
+  medicationId?: string;
+  type: 'timing' | 'side-effect' | 'effectiveness' | 'interaction' | 'pattern';
+  title: string;
+  description: string;
+  basedOnEntries: number; // How many log entries contributed
+  status: 'new' | 'reviewed' | 'shared-with-prescriber';
+  createdAt: Date | string;
+}
+
+// Prescriber summary (user-generated compilation)
+export interface PrescriberSummary {
+  id: string;
+  title: string;
+  dateRange: { start: Date | string; end: Date | string };
+  medications: string[];
+  // Summary sections
+  overallPattern: string;
+  sideEffectsSummary: string;
+  effectivenessSummary: string;
+  questionsForPrescriber: string[];
+  // Export
+  generatedAt: Date | string;
+  lastExportedAt?: Date | string;
+  exportFormat?: 'text' | 'pdf';
+}
+
+// ============================================
+// WEARABLE INTEGRATION FOUNDATIONS (Version 16)
+// ============================================
+
+// Wearable data source
+export type WearableSource = 'apple-healthkit' | 'android-health-connect' | 'manual' | 'other';
+
+// Wearable metric types
+export type WearableMetricType = 
+  | 'sleep-duration'
+  | 'sleep-quality'
+  | 'heart-rate'
+  | 'heart-rate-variability'
+  | 'activity-minutes'
+  | 'steps'
+  | 'temperature'
+  | 'stress-index'
+  | 'respiratory-rate';
+
+// Wearable metric entry
+export interface WearableMetric {
+  id: string;
+  source: WearableSource;
+  metricType: WearableMetricType;
+  value: number;
+  unit: string;
+  timestamp: Date | string;
+  // Quality indicators
+  confidence?: number; // 0-100, how reliable is this reading
+  isManualEntry: boolean;
+  // Metadata
+  rawData?: Record<string, unknown>;
+  createdAt: Date | string;
+}
+
+// Daily wearable summary (aggregated from multiple readings)
+export interface WearableDailySummary {
+  id: string;
+  date: Date | string;
+  source: WearableSource;
+  metrics: {
+    sleepDuration?: number; // minutes
+    sleepQuality?: number; // 1-5
+    avgHeartRate?: number;
+    hrvAvg?: number;
+    activityMinutes?: number;
+    steps?: number;
+    avgTemperature?: number;
+    stressIndex?: number; // derived 1-5
+  };
+  // Pattern Lab integration
+  patternLabMapped: boolean;
+  patternLabCorrelations?: { factor: string; correlation: number }[];
+  createdAt: Date | string;
+}
+
+// Wearable integration settings
+export interface WearableSettings {
+  enabled: boolean;
+  connectedSources: WearableSource[];
+  syncFrequency: 'manual' | 'daily' | 'realtime';
+  metricsToTrack: WearableMetricType[];
+  patternLabIntegration: boolean;
+  lastSyncAt?: Date | string;
+}
+
+// ============================================
 // DEFAULT DATA
 // ============================================
 
@@ -2651,5 +2999,873 @@ export function useProtocolPacks() {
     exportPack,
     importPack,
     getPacksByCategory,
+  };
+}
+
+// ============================================
+// SEASONAL INSIGHTS HOOK (Version 15)
+// ============================================
+
+const DEFAULT_SEASONAL_ANCHORS: SeasonalAnchor[] = [
+  {
+    id: 'anchor-winter',
+    name: 'Winter Low Energy',
+    description: 'Reduced energy and increased sensory sensitivity during darker months',
+    timePattern: { months: [12, 1, 2], timeOfYear: 'winter' },
+    adjustments: {
+      capacityModifier: -1,
+      suggestedRoutineIds: [],
+      suggestedPackIds: [],
+      sensoryAdjustment: 'lower',
+    },
+    isActive: true,
+    linkedInsightIds: [],
+    createdAt: new Date(),
+  },
+  {
+    id: 'anchor-monday',
+    name: 'Monday Transition',
+    description: 'Common difficulty transitioning from weekend to workweek',
+    timePattern: { weekDays: [1] },
+    adjustments: {
+      capacityModifier: -1,
+      suggestedRoutineIds: [],
+      suggestedPackIds: [],
+    },
+    isActive: true,
+    linkedInsightIds: [],
+    createdAt: new Date(),
+  },
+];
+
+export function useSeasonalInsights() {
+  const [rawInsights, setInsights] = useLocalStorage<SeasonalInsight[]>("life-lab-seasonal-insights", []);
+  const [rawAnchors, setAnchors] = useLocalStorage<SeasonalAnchor[]>("life-lab-seasonal-anchors", DEFAULT_SEASONAL_ANCHORS);
+  const [rawPatterns, setPatterns] = useLocalStorage<LongRangePattern[]>("life-lab-long-range-patterns", []);
+  const [rawTimeline, setTimeline] = useLocalStorage<TimelineEvent[]>("life-lab-timeline-events", []);
+
+  const insights = rawInsights.map(i => ({
+    ...i,
+    createdAt: typeof i.createdAt === 'string' ? new Date(i.createdAt) : i.createdAt,
+    reviewedAt: i.reviewedAt ? (typeof i.reviewedAt === 'string' ? new Date(i.reviewedAt) : i.reviewedAt) : undefined,
+  }));
+
+  const anchors = rawAnchors.map(a => ({
+    ...a,
+    createdAt: typeof a.createdAt === 'string' ? new Date(a.createdAt) : a.createdAt,
+    updatedAt: a.updatedAt ? (typeof a.updatedAt === 'string' ? new Date(a.updatedAt) : a.updatedAt) : undefined,
+  }));
+
+  const patterns = rawPatterns.map(p => ({
+    ...p,
+    firstDetected: typeof p.firstDetected === 'string' ? new Date(p.firstDetected) : p.firstDetected,
+    lastOccurrence: typeof p.lastOccurrence === 'string' ? new Date(p.lastOccurrence) : p.lastOccurrence,
+  }));
+
+  const timeline = rawTimeline.map(t => ({
+    ...t,
+    timestamp: typeof t.timestamp === 'string' ? new Date(t.timestamp) : t.timestamp,
+  }));
+
+  // Insight management
+  const addInsight = (data: Omit<SeasonalInsight, 'id' | 'createdAt' | 'status'>) => {
+    const newInsight: SeasonalInsight = {
+      ...data,
+      id: nanoid(),
+      status: 'new',
+      createdAt: new Date(),
+    };
+    setInsights([...rawInsights, newInsight]);
+    return newInsight.id;
+  };
+
+  const updateInsightStatus = (id: string, status: SeasonalInsight['status']) => {
+    setInsights(rawInsights.map(i =>
+      i.id === id ? { ...i, status, reviewedAt: new Date() } : i
+    ));
+  };
+
+  const deleteInsight = (id: string) => {
+    setInsights(rawInsights.filter(i => i.id !== id));
+  };
+
+  // Anchor management
+  const addAnchor = (data: Omit<SeasonalAnchor, 'id' | 'createdAt'>) => {
+    const newAnchor: SeasonalAnchor = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setAnchors([...rawAnchors, newAnchor]);
+    return newAnchor.id;
+  };
+
+  const updateAnchor = (id: string, updates: Partial<SeasonalAnchor>) => {
+    setAnchors(rawAnchors.map(a =>
+      a.id === id ? { ...a, ...updates, updatedAt: new Date() } : a
+    ));
+  };
+
+  const deleteAnchor = (id: string) => {
+    setAnchors(rawAnchors.filter(a => a.id !== id));
+  };
+
+  const toggleAnchor = (id: string) => {
+    setAnchors(rawAnchors.map(a =>
+      a.id === id ? { ...a, isActive: !a.isActive, updatedAt: new Date() } : a
+    ));
+  };
+
+  // Get active anchors for current date
+  const getActiveAnchorsForDate = (date: Date = new Date()) => {
+    const month = date.getMonth() + 1;
+    const dayOfWeek = date.getDay();
+    
+    return anchors.filter(a => {
+      if (!a.isActive) return false;
+      
+      const matchesMonth = !a.timePattern.months || a.timePattern.months.includes(month);
+      const matchesDay = !a.timePattern.weekDays || a.timePattern.weekDays.includes(dayOfWeek);
+      
+      return matchesMonth && matchesDay;
+    });
+  };
+
+  // Timeline management
+  const addTimelineEvent = (data: Omit<TimelineEvent, 'id'>) => {
+    const newEvent: TimelineEvent = {
+      ...data,
+      id: nanoid(),
+    };
+    setTimeline([...rawTimeline, newEvent].sort((a, b) => 
+      new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+    ));
+    return newEvent.id;
+  };
+
+  const getTimelineForRange = (start: Date, end: Date) => {
+    return timeline.filter(t => {
+      const time = new Date(t.timestamp).getTime();
+      return time >= start.getTime() && time <= end.getTime();
+    });
+  };
+
+  // Pattern detection (simplified - would be more sophisticated in production)
+  const detectPatterns = (cycles: any[], bodyFactors: BodyFactorEntry[], contextHistory: any[]) => {
+    // This would analyze historical data to detect patterns
+    // For now, returns existing patterns
+    return patterns;
+  };
+
+  // Get insights by status
+  const pinnedInsights = insights.filter(i => i.status === 'pinned');
+  const newInsights = insights.filter(i => i.status === 'new');
+  const activeAnchors = anchors.filter(a => a.isActive);
+
+  return {
+    insights,
+    anchors,
+    patterns,
+    timeline,
+    pinnedInsights,
+    newInsights,
+    activeAnchors,
+    addInsight,
+    updateInsightStatus,
+    deleteInsight,
+    addAnchor,
+    updateAnchor,
+    deleteAnchor,
+    toggleAnchor,
+    getActiveAnchorsForDate,
+    addTimelineEvent,
+    getTimelineForRange,
+    detectPatterns,
+  };
+}
+
+// ============================================
+// EMERGENCY PROFILE HOOK (Version 16)
+// ============================================
+
+const DEFAULT_EMERGENCY_PROFILE: EmergencyProfile = {
+  id: 'default-emergency-profile',
+  supportPerson: null,
+  groundingPrompts: [
+    "Name 5 things you can see right now",
+    "Feel your feet on the ground",
+    "Take 3 slow, deep breaths",
+    "Touch something with texture",
+    "Listen for the quietest sound you can hear",
+  ],
+  communicationCards: {
+    cantSpeak: "I can't speak right now. I'm safe but need quiet time.",
+    whatHelps: "What helps me: quiet space, dim lights, no questions, time to recover.",
+  },
+  aftercareSuggestions: [
+    "Drink some water",
+    "Eat something small if possible",
+    "Rest without expectations",
+    "Gentle movement when ready",
+    "Text someone you trust",
+  ],
+  settings: {
+    autoLowStimMode: true,
+    showBreathingExercise: true,
+    showGroundingFirst: true,
+    preferredProtocolIds: [],
+    shutdownSafeRoutineId: undefined,
+  },
+  useCount: 0,
+  createdAt: new Date(),
+};
+
+export function useEmergencyProfile() {
+  const [rawProfile, setProfile] = useLocalStorage<EmergencyProfile>("life-lab-emergency-profile", DEFAULT_EMERGENCY_PROFILE);
+  const [rawSessions, setSessions] = useLocalStorage<EmergencySession[]>("life-lab-emergency-sessions", []);
+
+  const profile = {
+    ...rawProfile,
+    createdAt: typeof rawProfile.createdAt === 'string' ? new Date(rawProfile.createdAt) : rawProfile.createdAt,
+    updatedAt: rawProfile.updatedAt ? (typeof rawProfile.updatedAt === 'string' ? new Date(rawProfile.updatedAt) : rawProfile.updatedAt) : undefined,
+    lastUsed: rawProfile.lastUsed ? (typeof rawProfile.lastUsed === 'string' ? new Date(rawProfile.lastUsed) : rawProfile.lastUsed) : undefined,
+  };
+
+  const sessions = rawSessions.map(s => ({
+    ...s,
+    startedAt: typeof s.startedAt === 'string' ? new Date(s.startedAt) : s.startedAt,
+    endedAt: s.endedAt ? (typeof s.endedAt === 'string' ? new Date(s.endedAt) : s.endedAt) : undefined,
+  }));
+
+  const updateProfile = (updates: Partial<EmergencyProfile>) => {
+    setProfile({ ...rawProfile, ...updates, updatedAt: new Date() });
+  };
+
+  const updateSupportPerson = (supportPerson: EmergencyProfile['supportPerson']) => {
+    updateProfile({ supportPerson });
+  };
+
+  const updateGroundingPrompts = (prompts: string[]) => {
+    updateProfile({ groundingPrompts: prompts });
+  };
+
+  const updateCommunicationCards = (cards: EmergencyProfile['communicationCards']) => {
+    updateProfile({ communicationCards: cards });
+  };
+
+  const updateAftercareSuggestions = (suggestions: string[]) => {
+    updateProfile({ aftercareSuggestions: suggestions });
+  };
+
+  const updateSettings = (settings: Partial<EmergencyProfile['settings']>) => {
+    updateProfile({ settings: { ...rawProfile.settings, ...settings } });
+  };
+
+  // Session management
+  const startEmergencySession = (contextId?: string): string => {
+    const newSession: EmergencySession = {
+      id: nanoid(),
+      startedAt: new Date(),
+      contextAtStart: contextId,
+      actionsUsed: [],
+      followUpCompleted: false,
+    };
+    setSessions([...rawSessions, newSession]);
+    setProfile({ ...rawProfile, lastUsed: new Date(), useCount: rawProfile.useCount + 1 });
+    return newSession.id;
+  };
+
+  const updateSession = (id: string, updates: Partial<EmergencySession>) => {
+    setSessions(rawSessions.map(s =>
+      s.id === id ? { ...s, ...updates } : s
+    ));
+  };
+
+  const endSession = (id: string, exitReason: EmergencySession['exitReason'], notes?: string) => {
+    updateSession(id, {
+      endedAt: new Date(),
+      exitReason,
+      notes,
+    });
+  };
+
+  const logAction = (sessionId: string, action: string) => {
+    const session = rawSessions.find(s => s.id === sessionId);
+    if (session) {
+      updateSession(sessionId, {
+        actionsUsed: [...session.actionsUsed, action],
+      });
+    }
+  };
+
+  const recentSessions = sessions.slice(-10).reverse();
+
+  return {
+    profile,
+    sessions,
+    recentSessions,
+    updateProfile,
+    updateSupportPerson,
+    updateGroundingPrompts,
+    updateCommunicationCards,
+    updateAftercareSuggestions,
+    updateSettings,
+    startEmergencySession,
+    updateSession,
+    endSession,
+    logAction,
+  };
+}
+
+// ============================================
+// CYCLE TRACKING HOOK (Version 16)
+// ============================================
+
+export function useCycleTracking() {
+  const [rawEntries, setEntries] = useLocalStorage<CycleEntry[]>("life-lab-cycle-entries", []);
+  const [rawPattern, setPattern] = useLocalStorage<CyclePattern | null>("life-lab-cycle-pattern", null);
+  const [rawAdjustments, setAdjustments] = useLocalStorage<CycleRoutineAdjustment[]>("life-lab-cycle-adjustments", []);
+  const [cycleLength, setCycleLength] = useLocalStorage<number>("life-lab-cycle-length", 28);
+  const [trackingEnabled, setTrackingEnabled] = useLocalStorage<boolean>("life-lab-cycle-tracking-enabled", false);
+
+  const entries = rawEntries.map(e => ({
+    ...e,
+    date: typeof e.date === 'string' ? new Date(e.date) : e.date,
+    createdAt: typeof e.createdAt === 'string' ? new Date(e.createdAt) : e.createdAt,
+  })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const pattern = rawPattern ? {
+    ...rawPattern,
+    lastUpdated: typeof rawPattern.lastUpdated === 'string' ? new Date(rawPattern.lastUpdated) : rawPattern.lastUpdated,
+  } : null;
+
+  const adjustments = rawAdjustments;
+
+  // Entry management
+  const addEntry = (data: Omit<CycleEntry, 'id' | 'createdAt'>) => {
+    const newEntry: CycleEntry = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setEntries([...rawEntries, newEntry]);
+    return newEntry.id;
+  };
+
+  const updateEntry = (id: string, updates: Partial<CycleEntry>) => {
+    setEntries(rawEntries.map(e =>
+      e.id === id ? { ...e, ...updates } : e
+    ));
+  };
+
+  const deleteEntry = (id: string) => {
+    setEntries(rawEntries.filter(e => e.id !== id));
+  };
+
+  // Get entry for specific date
+  const getEntryForDate = (date: Date) => {
+    const dateStr = date.toISOString().split('T')[0];
+    return entries.find(e => {
+      const entryDate = new Date(e.date).toISOString().split('T')[0];
+      return entryDate === dateStr;
+    });
+  };
+
+  // Get current phase based on last menstrual entry
+  const getCurrentPhase = (): { phase: CyclePhase; dayOfCycle: number } => {
+    const menstrualEntries = entries.filter(e => e.phase === 'menstrual');
+    if (menstrualEntries.length === 0) {
+      return { phase: 'unknown', dayOfCycle: 0 };
+    }
+
+    const lastMenstrual = menstrualEntries[0];
+    const daysSince = Math.floor(
+      (new Date().getTime() - new Date(lastMenstrual.date).getTime()) / (1000 * 60 * 60 * 24)
+    );
+
+    const dayOfCycle = (daysSince % cycleLength) + 1;
+
+    // Approximate phases based on typical 28-day cycle
+    let phase: CyclePhase;
+    if (dayOfCycle <= 5) phase = 'menstrual';
+    else if (dayOfCycle <= 13) phase = 'follicular';
+    else if (dayOfCycle <= 16) phase = 'ovulatory';
+    else phase = 'luteal';
+
+    return { phase, dayOfCycle };
+  };
+
+  // Calculate pattern from entries
+  const calculatePattern = () => {
+    if (entries.length < 7) return null;
+
+    const phaseGroups: Record<CyclePhase, CycleEntry[]> = {
+      menstrual: [],
+      follicular: [],
+      ovulatory: [],
+      luteal: [],
+      unknown: [],
+    };
+
+    entries.forEach(e => {
+      phaseGroups[e.phase].push(e);
+    });
+
+    const phasePatterns = Object.entries(phaseGroups)
+      .filter(([phase]) => phase !== 'unknown')
+      .map(([phase, phaseEntries]) => {
+        if (phaseEntries.length === 0) {
+          return {
+            phase: phase as CyclePhase,
+            avgEnergy: 3,
+            avgSensoryLoad: 3,
+            avgEmotionalRegulation: 3,
+            avgExecutiveFunction: 3,
+            commonSymptoms: [],
+          };
+        }
+        return {
+          phase: phase as CyclePhase,
+          avgEnergy: phaseEntries.reduce((sum, e) => sum + e.energy, 0) / phaseEntries.length,
+          avgSensoryLoad: phaseEntries.reduce((sum, e) => sum + e.sensoryLoad, 0) / phaseEntries.length,
+          avgEmotionalRegulation: phaseEntries.reduce((sum, e) => sum + e.emotionalRegulation, 0) / phaseEntries.length,
+          avgExecutiveFunction: phaseEntries.reduce((sum, e) => sum + e.executiveFunction, 0) / phaseEntries.length,
+          commonSymptoms: phaseEntries.flatMap(e => e.symptoms || []).filter((s, i, arr) => arr.indexOf(s) === i).slice(0, 5),
+        };
+      });
+
+    const newPattern: CyclePattern = {
+      id: 'cycle-pattern',
+      averageCycleLength: cycleLength,
+      phasePatterns,
+      lastUpdated: new Date(),
+    };
+
+    setPattern(newPattern);
+    return newPattern;
+  };
+
+  // Adjustment management
+  const addAdjustment = (data: Omit<CycleRoutineAdjustment, 'id'>) => {
+    const newAdjustment: CycleRoutineAdjustment = {
+      ...data,
+      id: nanoid(),
+    };
+    setAdjustments([...rawAdjustments, newAdjustment]);
+    return newAdjustment.id;
+  };
+
+  const updateAdjustment = (id: string, updates: Partial<CycleRoutineAdjustment>) => {
+    setAdjustments(rawAdjustments.map(a =>
+      a.id === id ? { ...a, ...updates } : a
+    ));
+  };
+
+  const deleteAdjustment = (id: string) => {
+    setAdjustments(rawAdjustments.filter(a => a.id !== id));
+  };
+
+  // Get adjustments for current phase
+  const getAdjustmentsForPhase = (phase: CyclePhase) => {
+    return adjustments.filter(a => a.phase === phase && a.isActive);
+  };
+
+  const currentPhaseInfo = getCurrentPhase();
+
+  return {
+    entries,
+    pattern,
+    adjustments,
+    cycleLength,
+    trackingEnabled,
+    currentPhaseInfo,
+    setCycleLength,
+    setTrackingEnabled,
+    addEntry,
+    updateEntry,
+    deleteEntry,
+    getEntryForDate,
+    getCurrentPhase,
+    calculatePattern,
+    addAdjustment,
+    updateAdjustment,
+    deleteAdjustment,
+    getAdjustmentsForPhase,
+  };
+}
+
+// ============================================
+// MEDICATION TRACKER HOOK (Version 16)
+// ============================================
+
+export function useMedicationTracker() {
+  const [rawMedications, setMedications] = useLocalStorage<Medication[]>("life-lab-medications", []);
+  const [rawLogs, setLogs] = useLocalStorage<MedicationLog[]>("life-lab-medication-logs", []);
+  const [rawInsights, setInsights] = useLocalStorage<MedicationInsight[]>("life-lab-medication-insights", []);
+  const [rawSummaries, setSummaries] = useLocalStorage<PrescriberSummary[]>("life-lab-prescriber-summaries", []);
+
+  const medications = rawMedications.map(m => ({
+    ...m,
+    startDate: m.startDate ? (typeof m.startDate === 'string' ? new Date(m.startDate) : m.startDate) : undefined,
+    endDate: m.endDate ? (typeof m.endDate === 'string' ? new Date(m.endDate) : m.endDate) : undefined,
+  }));
+
+  const logs = rawLogs.map(l => ({
+    ...l,
+    date: typeof l.date === 'string' ? new Date(l.date) : l.date,
+    createdAt: typeof l.createdAt === 'string' ? new Date(l.createdAt) : l.createdAt,
+  })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const insights = rawInsights.map(i => ({
+    ...i,
+    createdAt: typeof i.createdAt === 'string' ? new Date(i.createdAt) : i.createdAt,
+  }));
+
+  const summaries = rawSummaries.map(s => ({
+    ...s,
+    dateRange: {
+      start: typeof s.dateRange.start === 'string' ? new Date(s.dateRange.start) : s.dateRange.start,
+      end: typeof s.dateRange.end === 'string' ? new Date(s.dateRange.end) : s.dateRange.end,
+    },
+    generatedAt: typeof s.generatedAt === 'string' ? new Date(s.generatedAt) : s.generatedAt,
+    lastExportedAt: s.lastExportedAt ? (typeof s.lastExportedAt === 'string' ? new Date(s.lastExportedAt) : s.lastExportedAt) : undefined,
+  }));
+
+  const activeMedications = medications.filter(m => m.isActive);
+
+  // Medication management
+  const addMedication = (data: Omit<Medication, 'id'>) => {
+    const newMed: Medication = {
+      ...data,
+      id: nanoid(),
+    };
+    setMedications([...rawMedications, newMed]);
+    return newMed.id;
+  };
+
+  const updateMedication = (id: string, updates: Partial<Medication>) => {
+    setMedications(rawMedications.map(m =>
+      m.id === id ? { ...m, ...updates } : m
+    ));
+  };
+
+  const deleteMedication = (id: string) => {
+    setMedications(rawMedications.filter(m => m.id !== id));
+    // Also delete associated logs
+    setLogs(rawLogs.filter(l => l.medicationId !== id));
+  };
+
+  // Log management
+  const addLog = (data: Omit<MedicationLog, 'id' | 'createdAt'>) => {
+    const newLog: MedicationLog = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setLogs([...rawLogs, newLog]);
+    return newLog.id;
+  };
+
+  const updateLog = (id: string, updates: Partial<MedicationLog>) => {
+    setLogs(rawLogs.map(l =>
+      l.id === id ? { ...l, ...updates } : l
+    ));
+  };
+
+  const deleteLog = (id: string) => {
+    setLogs(rawLogs.filter(l => l.id !== id));
+  };
+
+  const getLogsForMedication = (medicationId: string) => {
+    return logs.filter(l => l.medicationId === medicationId);
+  };
+
+  const getLogsForDateRange = (start: Date, end: Date) => {
+    return logs.filter(l => {
+      const logDate = new Date(l.date).getTime();
+      return logDate >= start.getTime() && logDate <= end.getTime();
+    });
+  };
+
+  // Insight management
+  const addInsight = (data: Omit<MedicationInsight, 'id' | 'createdAt' | 'status'>) => {
+    const newInsight: MedicationInsight = {
+      ...data,
+      id: nanoid(),
+      status: 'new',
+      createdAt: new Date(),
+    };
+    setInsights([...rawInsights, newInsight]);
+    return newInsight.id;
+  };
+
+  const updateInsightStatus = (id: string, status: MedicationInsight['status']) => {
+    setInsights(rawInsights.map(i =>
+      i.id === id ? { ...i, status } : i
+    ));
+  };
+
+  // Summary generation
+  const generateSummary = (title: string, start: Date, end: Date, questions: string[]): string => {
+    const rangeLogs = getLogsForDateRange(start, end);
+    const medicationIds = [...new Set(rangeLogs.map(l => l.medicationId))];
+    const medicationNames = medicationIds.map(id => {
+      const med = medications.find(m => m.id === id);
+      return med?.name || 'Unknown';
+    });
+
+    // Compile side effects
+    const allSideEffects = rangeLogs.flatMap(l => l.sideEffects || []);
+    const sideEffectCounts = allSideEffects.reduce((acc, se) => {
+      acc[se.name] = (acc[se.name] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    // Compile effectiveness
+    const impacts = rangeLogs.filter(l => l.perceivedImpact);
+    const avgFocus = impacts.length > 0
+      ? impacts.reduce((sum, l) => sum + (l.perceivedImpact?.focus || 0), 0) / impacts.length
+      : 0;
+
+    const summary: PrescriberSummary = {
+      id: nanoid(),
+      title,
+      dateRange: { start, end },
+      medications: medicationNames,
+      overallPattern: `Tracked ${rangeLogs.length} medication entries over this period.`,
+      sideEffectsSummary: Object.entries(sideEffectCounts)
+        .map(([name, count]) => `${name}: ${count} occurrences`)
+        .join(', ') || 'No side effects reported',
+      effectivenessSummary: avgFocus > 0
+        ? `Average perceived focus: ${avgFocus.toFixed(1)}/5`
+        : 'No effectiveness data recorded',
+      questionsForPrescriber: questions,
+      generatedAt: new Date(),
+    };
+
+    setSummaries([...rawSummaries, summary]);
+    return summary.id;
+  };
+
+  const exportSummary = (id: string): string => {
+    const summary = summaries.find(s => s.id === id);
+    if (!summary) return '';
+
+    const text = `
+MEDICATION TRACKING SUMMARY
+Generated: ${new Date(summary.generatedAt).toLocaleDateString()}
+Period: ${new Date(summary.dateRange.start).toLocaleDateString()} - ${new Date(summary.dateRange.end).toLocaleDateString()}
+
+MEDICATIONS TRACKED:
+${summary.medications.map(m => `- ${m}`).join('\n')}
+
+OVERALL PATTERN:
+${summary.overallPattern}
+
+SIDE EFFECTS:
+${summary.sideEffectsSummary}
+
+EFFECTIVENESS:
+${summary.effectivenessSummary}
+
+QUESTIONS FOR PRESCRIBER:
+${summary.questionsForPrescriber.map((q, i) => `${i + 1}. ${q}`).join('\n')}
+
+---
+Note: This summary is based on self-reported observations and is not a medical document.
+    `.trim();
+
+    setSummaries(rawSummaries.map(s =>
+      s.id === id ? { ...s, lastExportedAt: new Date() } : s
+    ));
+
+    return text;
+  };
+
+  return {
+    medications,
+    activeMedications,
+    logs,
+    insights,
+    summaries,
+    addMedication,
+    updateMedication,
+    deleteMedication,
+    addLog,
+    updateLog,
+    deleteLog,
+    getLogsForMedication,
+    getLogsForDateRange,
+    addInsight,
+    updateInsightStatus,
+    generateSummary,
+    exportSummary,
+  };
+}
+
+// ============================================
+// WEARABLE DATA HOOK (Version 16)
+// ============================================
+
+const DEFAULT_WEARABLE_SETTINGS: WearableSettings = {
+  enabled: false,
+  connectedSources: [],
+  syncFrequency: 'manual',
+  metricsToTrack: ['sleep-duration', 'sleep-quality', 'heart-rate-variability', 'steps'],
+  patternLabIntegration: false,
+};
+
+export function useWearableData() {
+  const [rawMetrics, setMetrics] = useLocalStorage<WearableMetric[]>("life-lab-wearable-metrics", []);
+  const [rawSummaries, setSummaries] = useLocalStorage<WearableDailySummary[]>("life-lab-wearable-summaries", []);
+  const [settings, setSettings] = useLocalStorage<WearableSettings>("life-lab-wearable-settings", DEFAULT_WEARABLE_SETTINGS);
+
+  const metrics = rawMetrics.map(m => ({
+    ...m,
+    timestamp: typeof m.timestamp === 'string' ? new Date(m.timestamp) : m.timestamp,
+    createdAt: typeof m.createdAt === 'string' ? new Date(m.createdAt) : m.createdAt,
+  }));
+
+  const summaries = rawSummaries.map(s => ({
+    ...s,
+    date: typeof s.date === 'string' ? new Date(s.date) : s.date,
+    createdAt: typeof s.createdAt === 'string' ? new Date(s.createdAt) : s.createdAt,
+  }));
+
+  // Metric management
+  const addMetric = (data: Omit<WearableMetric, 'id' | 'createdAt'>) => {
+    const newMetric: WearableMetric = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setMetrics([...rawMetrics, newMetric]);
+    return newMetric.id;
+  };
+
+  const addManualMetric = (metricType: WearableMetricType, value: number, unit: string, timestamp: Date = new Date()) => {
+    return addMetric({
+      source: 'manual',
+      metricType,
+      value,
+      unit,
+      timestamp,
+      isManualEntry: true,
+    });
+  };
+
+  const deleteMetric = (id: string) => {
+    setMetrics(rawMetrics.filter(m => m.id !== id));
+  };
+
+  const getMetricsForDate = (date: Date) => {
+    const dateStr = date.toISOString().split('T')[0];
+    return metrics.filter(m => {
+      const metricDate = new Date(m.timestamp).toISOString().split('T')[0];
+      return metricDate === dateStr;
+    });
+  };
+
+  const getMetricsForRange = (start: Date, end: Date, metricType?: WearableMetricType) => {
+    return metrics.filter(m => {
+      const time = new Date(m.timestamp).getTime();
+      const inRange = time >= start.getTime() && time <= end.getTime();
+      const matchesType = !metricType || m.metricType === metricType;
+      return inRange && matchesType;
+    });
+  };
+
+  // Summary management
+  const addSummary = (data: Omit<WearableDailySummary, 'id' | 'createdAt'>) => {
+    const newSummary: WearableDailySummary = {
+      ...data,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    setSummaries([...rawSummaries, newSummary]);
+    return newSummary.id;
+  };
+
+  const getSummaryForDate = (date: Date) => {
+    const dateStr = date.toISOString().split('T')[0];
+    return summaries.find(s => {
+      const summaryDate = new Date(s.date).toISOString().split('T')[0];
+      return summaryDate === dateStr;
+    });
+  };
+
+  // Generate daily summary from metrics
+  const generateDailySummary = (date: Date): string | null => {
+    const dayMetrics = getMetricsForDate(date);
+    if (dayMetrics.length === 0) return null;
+
+    const summary: WearableDailySummary = {
+      id: nanoid(),
+      date,
+      source: dayMetrics[0].source,
+      metrics: {
+        sleepDuration: dayMetrics.find(m => m.metricType === 'sleep-duration')?.value,
+        sleepQuality: dayMetrics.find(m => m.metricType === 'sleep-quality')?.value,
+        avgHeartRate: dayMetrics.find(m => m.metricType === 'heart-rate')?.value,
+        hrvAvg: dayMetrics.find(m => m.metricType === 'heart-rate-variability')?.value,
+        activityMinutes: dayMetrics.find(m => m.metricType === 'activity-minutes')?.value,
+        steps: dayMetrics.find(m => m.metricType === 'steps')?.value,
+      },
+      patternLabMapped: false,
+      createdAt: new Date(),
+    };
+
+    setSummaries([...rawSummaries, summary]);
+    return summary.id;
+  };
+
+  // Settings management
+  const updateSettings = (updates: Partial<WearableSettings>) => {
+    setSettings({ ...settings, ...updates, lastSyncAt: new Date() });
+  };
+
+  const enableWearableTracking = () => {
+    updateSettings({ enabled: true });
+  };
+
+  const disableWearableTracking = () => {
+    updateSettings({ enabled: false });
+  };
+
+  const connectSource = (source: WearableSource) => {
+    if (!settings.connectedSources.includes(source)) {
+      updateSettings({ connectedSources: [...settings.connectedSources, source] });
+    }
+  };
+
+  const disconnectSource = (source: WearableSource) => {
+    updateSettings({
+      connectedSources: settings.connectedSources.filter(s => s !== source),
+    });
+  };
+
+  // Get recent summaries
+  const recentSummaries = summaries
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 7);
+
+  return {
+    metrics,
+    summaries,
+    recentSummaries,
+    settings,
+    addMetric,
+    addManualMetric,
+    deleteMetric,
+    getMetricsForDate,
+    getMetricsForRange,
+    addSummary,
+    getSummaryForDate,
+    generateDailySummary,
+    updateSettings,
+    enableWearableTracking,
+    disableWearableTracking,
+    connectSource,
+    disconnectSource,
   };
 }
