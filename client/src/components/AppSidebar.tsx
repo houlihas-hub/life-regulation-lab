@@ -1,0 +1,135 @@
+import { Link, useLocation } from "wouter";
+import { 
+  LayoutDashboard, 
+  BookOpen, 
+  Activity, 
+  FlaskConical, 
+  History, 
+  LineChart, 
+  Settings,
+  BrainCircuit,
+  GitBranch,
+  Calendar,
+  Inbox,
+  Library
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarFooter,
+} from "@/components/ui/sidebar";
+
+const NAV_ITEMS = [
+  { label: "Daily Check-In", icon: LayoutDashboard, href: "/" },
+  { label: "Operating Manual", icon: BookOpen, href: "/manual" },
+  { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
+  { label: "Timeline", icon: GitBranch, href: "/timeline" },
+  { label: "Experiments", icon: FlaskConical, href: "/experiments" },
+  { label: "Protocols", icon: Library, href: "/protocols" },
+];
+
+const SECONDARY_ITEMS = [
+  { label: "History", icon: History, href: "/history" },
+  { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
+  { label: "Insight Inbox", icon: Inbox, href: "/insights" },
+  { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
+];
+
+export function AppSidebar() {
+  const [location] = useLocation();
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="border-b border-border">
+        <div className="flex items-center gap-3 px-2 py-3">
+          <div className="p-2 bg-primary/10 rounded-lg shrink-0">
+            <BrainCircuit className="w-5 h-5 text-primary" />
+          </div>
+          <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
+            <h1 className="font-display font-bold text-base leading-tight truncate">Life Regulation</h1>
+            <p className="text-xs text-muted-foreground font-medium">Lab & Log</p>
+          </div>
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Main</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {NAV_ITEMS.map((item) => {
+                const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '') || 'dashboard'}`}
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Review & Analysis</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {SECONDARY_ITEMS.map((item) => {
+                const isActive = location === item.href;
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter className="border-t border-border">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton 
+              asChild 
+              isActive={location === '/settings'}
+              tooltip="Settings"
+              data-testid="nav-settings"
+            >
+              <Link href="/settings">
+                <Settings className="w-4 h-4" />
+                <span>Settings</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

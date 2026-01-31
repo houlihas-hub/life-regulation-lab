@@ -1,0 +1,160 @@
+Extend the existing React + localStorage app by adding the next major feature layer.
+Do NOT rebuild the app from scratch.
+Integrate all upgrades into the current codebase, navigation, and data model.
+Maintain ND‑friendly design, calm spacing, and predictable UI.
+Keep autosave and local‑only privacy.
+
+---
+
+1. Add a Daily Dashboard (new home screen)
+
+Create a new page called Dashboard with:
+
+• Today’s date
+• Quick‑log buttons for TRACE, RESET, CLEAR
+• Body‑factor sliders (sleep, food, hydration, sensory load, social load)
+• A simple “capacity estimate” indicator
+• A “What do I need right now?” panel that pulls from RESET actions
+• A shortcut to the Operating Manual
+• Autosave for all inputs
+
+
+Make this the default landing page.
+
+---
+
+2. Add a Shutdown Timeline
+
+Create a visual timeline showing:
+
+• each TRACE → RESET → CLEAR cycle
+• trigger
+• state
+• recovery duration
+• tags
+• colour‑coded severity
+
+
+Allow clicking entries to open full details.
+
+---
+
+3. Add a Weekly Review Page
+
+Automatically generate a weekly summary:
+
+• number of cycles
+• most common triggers
+• most common states
+• average recovery time
+• most used RESET actions
+• insights extracted from CLEAR
+• experiment results from the week
+
+
+Include an “Add to OM” button for each insight.
+
+---
+
+4. Add a Micro‑Protocol Library
+
+Create a new page called Protocols where users can:
+
+• store RESET actions
+• store grounding steps
+• store sensory strategies
+• store “If X then Y” rules
+• tag protocols
+• link protocols to TRACE entries
+
+
+Include a button on TRACE/RESET/CLEAR entries:
+“Attach a protocol”
+
+---
+
+5. Add a Body‑Factor Tracker
+
+Create a daily log for:
+
+• sleep quality
+• food intake
+• hydration
+• sensory load
+• social load
+• hormones (optional)
+• illness (optional)
+
+
+Store this in localStorage and integrate it with Pattern Analysis.
+
+---
+
+6. Enhance Pattern Analysis
+
+Add new charts:
+
+• body‑factor correlations
+• shutdown frequency by day
+• recovery time trends
+• trigger clustering
+• state frequency heatmap
+
+
+Use a lightweight chart library.
+
+---
+
+7. Add an Insight Inbox
+
+Create a page where:
+
+• insights from CLEAR
+• experiment results
+• weekly review insights
+
+
+…automatically appear.
+
+Allow users to sort insights into OM sections.
+
+---
+
+8. UI Improvements
+
+• Add a collapsible sidebar
+• Add calm/dark/high‑contrast themes
+• Improve spacing and readability
+• Add icons to navigation
+• Ensure mobile responsiveness
+
+
+---
+
+9. Architecture & Data
+
+• Add new data models for body factors, protocols, insights
+• Keep everything in localStorage
+• Add utility functions for merging and migrating data
+• Add clear comments to all new components
+
+
+---
+
+10. Navigation Updates
+
+Add new sidebar items:
+
+• Dashboard
+• Shutdown Timeline
+• Weekly Review
+• Protocols
+• Insight Inbox
+
+
+Ensure everything links correctly.
+
+---
+
+End of Prompt
+
