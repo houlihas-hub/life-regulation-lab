@@ -6,11 +6,8 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
-
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // This is a local-only app, so no API routes are needed.
+  // The frontend handles all logic via localStorage.
 
   return httpServer;
 }
