@@ -11,12 +11,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet"
+  MobileDrawer,
+  MobileDrawerHeader,
+  MobileDrawerTitle,
+  MobileDrawerDescription,
+} from "@/components/ui/mobile-drawer"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Tooltip,
@@ -182,26 +181,21 @@ function Sidebar({
 
   if (isMobile) {
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-        <SheetContent
-          data-sidebar="sidebar"
-          data-slot="sidebar"
-          data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground w-[var(--sidebar-width)] p-0 [&>button]:hidden"
-          style={
-            {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-            } as React.CSSProperties
-          }
-          side={side}
-        >
-          <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
-          </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
-        </SheetContent>
-      </Sheet>
+      <MobileDrawer
+        open={openMobile}
+        onOpenChange={setOpenMobile}
+        side={side}
+        data-sidebar="sidebar"
+        data-slot="sidebar"
+        data-mobile="true"
+        className="p-0"
+      >
+        <MobileDrawerHeader>
+          <MobileDrawerTitle>Sidebar</MobileDrawerTitle>
+          <MobileDrawerDescription>Displays the mobile sidebar.</MobileDrawerDescription>
+        </MobileDrawerHeader>
+        <div className="flex h-full w-full flex-col">{children}</div>
+      </MobileDrawer>
     )
   }
 
