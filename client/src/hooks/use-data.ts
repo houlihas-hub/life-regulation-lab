@@ -151,6 +151,73 @@ export interface CapacityEstimate {
 }
 
 // ============================================
+// CONTEXTUAL OVERLAY TYPES (Version 14)
+// ============================================
+
+// Built-in context types
+export type ContextType = 'home' | 'work' | 'travel' | 'social' | 'recovery' | 'shutdown-risk' | 'custom';
+
+// Risk level for context-specific warnings
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+
+// Context-specific overlay adjustments
+export interface ContextOverlay {
+  id: string;
+  contextId: string;
+  // Which items are emphasized/de-emphasized in this context
+  prioritizedRoutineIds: string[];
+  prioritizedProtocolIds: string[];
+  prioritizedExperimentIds: string[];
+  prioritizedOMSectionIds: string[];
+  prioritizedPackIds: string[];
+  // Items to hide/minimize in this context
+  hiddenRoutineIds: string[];
+  hiddenProtocolIds: string[];
+  hiddenExperimentIds: string[];
+  hiddenOMSectionIds: string[];
+  // Sensory adjustments for this context
+  defaultSensoryContext: 'low-stim' | 'moderate' | 'high-stim' | 'flexible';
+  sensoryWarnings: string[]; // e.g., "fluorescent lighting", "loud environment"
+  // Context-specific suggestions enabled
+  suggestionsEnabled: boolean;
+}
+
+// User context profile with customization
+export interface UserContext {
+  id: string;
+  name: string;
+  type: ContextType;
+  description: string;
+  icon: string; // Lucide icon name
+  color: string; // Tailwind color class (e.g., "blue", "green", "purple")
+  // Default settings for this context
+  defaultRoutineIds: string[]; // Routines to suggest in this context
+  defaultPackIds: string[]; // Protocol packs to prioritize
+  defaultCapacityLevel: 'low' | 'medium' | 'high';
+  // Risk monitoring
+  riskFactors: string[]; // What to watch for in this context
+  riskLevel: RiskLevel;
+  // Context-specific insights and notes
+  insights: string[];
+  notes: string;
+  // Overlay configuration
+  overlay: ContextOverlay;
+  // Metadata
+  isBuiltIn: boolean;
+  isPractitionerContext?: boolean;
+  isActive: boolean; // Currently selected context
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+// Active context state
+export interface ActiveContextState {
+  currentContextId: string | null;
+  lastContextSwitch: Date | string | null;
+  contextHistory: { contextId: string; timestamp: Date | string }[];
+}
+
+// ============================================
 // DEFAULT DATA
 // ============================================
 
@@ -448,6 +515,142 @@ const DEFAULT_ROUTINES: Routine[] = [
     capacityLevel: "medium",
     sensoryContext: "moderate",
     estimatedDuration: 48,
+    createdAt: new Date()
+  },
+];
+
+// Helper to create a default overlay for a context
+const createDefaultOverlay = (contextId: string, sensoryContext: 'low-stim' | 'moderate' | 'high-stim' | 'flexible' = 'moderate'): ContextOverlay => ({
+  id: `overlay-${contextId}`,
+  contextId,
+  prioritizedRoutineIds: [],
+  prioritizedProtocolIds: [],
+  prioritizedExperimentIds: [],
+  prioritizedOMSectionIds: [],
+  prioritizedPackIds: [],
+  hiddenRoutineIds: [],
+  hiddenProtocolIds: [],
+  hiddenExperimentIds: [],
+  hiddenOMSectionIds: [],
+  defaultSensoryContext: sensoryContext,
+  sensoryWarnings: [],
+  suggestionsEnabled: true,
+});
+
+// Default context profiles
+const DEFAULT_CONTEXTS: UserContext[] = [
+  {
+    id: "ctx-home",
+    name: "Home",
+    type: "home",
+    description: "Your safe, familiar home environment",
+    icon: "Home",
+    color: "blue",
+    defaultRoutineIds: ["routine-morning-gentle", "routine-evening-wind"],
+    defaultPackIds: ["pack-starter"],
+    defaultCapacityLevel: "medium",
+    riskFactors: ["isolation", "unstructured time", "screen overuse"],
+    riskLevel: "low",
+    insights: [],
+    notes: "",
+    overlay: createDefaultOverlay("ctx-home", "low-stim"),
+    isBuiltIn: true,
+    isActive: false,
+    createdAt: new Date()
+  },
+  {
+    id: "ctx-work",
+    name: "Work",
+    type: "work",
+    description: "Professional or focused work environment",
+    icon: "Briefcase",
+    color: "slate",
+    defaultRoutineIds: ["routine-midday-reset"],
+    defaultPackIds: ["pack-workplace"],
+    defaultCapacityLevel: "medium",
+    riskFactors: ["social demands", "sensory overload", "interruptions", "deadlines"],
+    riskLevel: "moderate",
+    insights: [],
+    notes: "",
+    overlay: createDefaultOverlay("ctx-work", "moderate"),
+    isBuiltIn: true,
+    isActive: false,
+    createdAt: new Date()
+  },
+  {
+    id: "ctx-travel",
+    name: "Travel",
+    type: "travel",
+    description: "Away from home, on the move",
+    icon: "Plane",
+    color: "amber",
+    defaultRoutineIds: [],
+    defaultPackIds: ["pack-sensory"],
+    defaultCapacityLevel: "low",
+    riskFactors: ["unpredictability", "sensory overwhelm", "disrupted routines", "fatigue"],
+    riskLevel: "moderate",
+    insights: [],
+    notes: "",
+    overlay: { ...createDefaultOverlay("ctx-travel", "high-stim"), sensoryWarnings: ["unfamiliar sounds", "crowds", "irregular schedule"] },
+    isBuiltIn: true,
+    isActive: false,
+    createdAt: new Date()
+  },
+  {
+    id: "ctx-social",
+    name: "Social",
+    type: "social",
+    description: "Social gatherings, events, or interactions",
+    icon: "Users",
+    color: "purple",
+    defaultRoutineIds: [],
+    defaultPackIds: ["pack-sensory", "pack-starter"],
+    defaultCapacityLevel: "medium",
+    riskFactors: ["masking fatigue", "social overwhelm", "sensory accumulation", "escape difficulty"],
+    riskLevel: "moderate",
+    insights: [],
+    notes: "",
+    overlay: { ...createDefaultOverlay("ctx-social", "moderate"), sensoryWarnings: ["conversation noise", "emotional demands", "unexpected interactions"] },
+    isBuiltIn: true,
+    isActive: false,
+    createdAt: new Date()
+  },
+  {
+    id: "ctx-recovery",
+    name: "Recovery",
+    type: "recovery",
+    description: "Post-event or low-capacity recovery mode",
+    icon: "Battery",
+    color: "green",
+    defaultRoutineIds: ["routine-sensory-safe", "routine-evening-wind"],
+    defaultPackIds: ["pack-sensory", "pack-starter"],
+    defaultCapacityLevel: "low",
+    riskFactors: ["pushing too soon", "guilt", "ignoring needs"],
+    riskLevel: "low",
+    insights: [],
+    notes: "",
+    overlay: createDefaultOverlay("ctx-recovery", "low-stim"),
+    isBuiltIn: true,
+    isActive: false,
+    createdAt: new Date()
+  },
+  {
+    id: "ctx-shutdown-risk",
+    name: "Shutdown Risk",
+    type: "shutdown-risk",
+    description: "High risk of or approaching shutdown state",
+    icon: "AlertTriangle",
+    color: "red",
+    defaultRoutineIds: ["routine-shutdown-safe", "routine-sensory-safe"],
+    defaultPackIds: ["pack-sensory", "pack-emergency"],
+    defaultCapacityLevel: "low",
+    riskFactors: ["immediate shutdown", "loss of speech", "freeze response", "dissociation"],
+    riskLevel: "critical",
+    insights: [],
+    notes: "",
+    overlay: { ...createDefaultOverlay("ctx-shutdown-risk", "low-stim"), sensoryWarnings: ["any additional input may be harmful"] },
+    isBuiltIn: true,
+    isActive: false,
     createdAt: new Date()
   },
 ];
@@ -827,6 +1030,156 @@ export function useCapacityEstimates() {
     getRecentEstimates,
     getAverageCapacity,
     deleteEstimate 
+  };
+}
+
+// ============================================
+// CONTEXTS HOOK (Version 14)
+// ============================================
+
+export function useContexts() {
+  const [rawContexts, setContexts] = useLocalStorage<UserContext[]>("life-lab-contexts", DEFAULT_CONTEXTS);
+  const [activeState, setActiveState] = useLocalStorage<ActiveContextState>("life-lab-active-context", {
+    currentContextId: null,
+    lastContextSwitch: null,
+    contextHistory: []
+  });
+
+  // Rehydrate dates
+  const contexts = rawContexts.map(c => ({
+    ...c,
+    createdAt: typeof c.createdAt === 'string' ? new Date(c.createdAt) : c.createdAt,
+    updatedAt: c.updatedAt ? (typeof c.updatedAt === 'string' ? new Date(c.updatedAt) : c.updatedAt) : undefined
+  }));
+
+  const activeContext = contexts.find(c => c.id === activeState.currentContextId) || null;
+
+  const setActiveContext = (contextId: string | null) => {
+    // Update contexts to reflect active state
+    setContexts(rawContexts.map(c => ({
+      ...c,
+      isActive: c.id === contextId
+    })));
+
+    // Update active state with history
+    const now = new Date();
+    setActiveState({
+      currentContextId: contextId,
+      lastContextSwitch: now,
+      contextHistory: contextId 
+        ? [{ contextId, timestamp: now }, ...activeState.contextHistory.slice(0, 19)]
+        : activeState.contextHistory
+    });
+  };
+
+  const addContext = (data: Omit<UserContext, "id" | "createdAt" | "overlay" | "isBuiltIn">) => {
+    const id = nanoid();
+    const newContext: UserContext = {
+      ...data,
+      id,
+      overlay: createDefaultOverlay(id, 'moderate'),
+      isBuiltIn: false,
+      createdAt: new Date(),
+    };
+    setContexts((prev) => [...prev, newContext]);
+    return id;
+  };
+
+  const updateContext = (id: string, updates: Partial<UserContext>) => {
+    setContexts(rawContexts.map(c => c.id === id ? { ...c, ...updates, updatedAt: new Date() } : c));
+  };
+
+  const updateOverlay = (contextId: string, overlayUpdates: Partial<ContextOverlay>) => {
+    setContexts(rawContexts.map(c => 
+      c.id === contextId 
+        ? { ...c, overlay: { ...c.overlay, ...overlayUpdates }, updatedAt: new Date() } 
+        : c
+    ));
+  };
+
+  const deleteContext = (id: string) => {
+    // Can only delete custom contexts
+    const context = rawContexts.find(c => c.id === id);
+    if (context && !context.isBuiltIn) {
+      setContexts(rawContexts.filter(c => c.id !== id));
+      if (activeState.currentContextId === id) {
+        setActiveContext(null);
+      }
+    }
+  };
+
+  const getByType = (type: ContextType) => {
+    return contexts.filter(c => c.type === type);
+  };
+
+  const getBuiltInContexts = () => {
+    return contexts.filter(c => c.isBuiltIn);
+  };
+
+  const getCustomContexts = () => {
+    return contexts.filter(c => !c.isBuiltIn);
+  };
+
+  const getPractitionerContexts = () => {
+    return contexts.filter(c => c.isPractitionerContext);
+  };
+
+  // Get context-aware filtered items based on current context overlay
+  const getContextFilteredItems = <T extends { id: string }>(
+    items: T[],
+    prioritizedIds: string[],
+    hiddenIds: string[]
+  ): { prioritized: T[]; normal: T[]; hidden: T[] } => {
+    const prioritized = items.filter(item => prioritizedIds.includes(item.id));
+    const hidden = items.filter(item => hiddenIds.includes(item.id));
+    const normal = items.filter(item => 
+      !prioritizedIds.includes(item.id) && !hiddenIds.includes(item.id)
+    );
+    return { prioritized, normal, hidden };
+  };
+
+  const addInsightToContext = (contextId: string, insight: string) => {
+    const context = rawContexts.find(c => c.id === contextId);
+    if (context) {
+      updateContext(contextId, { 
+        insights: [...context.insights, insight] 
+      });
+    }
+  };
+
+  const removeInsightFromContext = (contextId: string, insightIndex: number) => {
+    const context = rawContexts.find(c => c.id === contextId);
+    if (context) {
+      updateContext(contextId, { 
+        insights: context.insights.filter((_, i) => i !== insightIndex) 
+      });
+    }
+  };
+
+  const getContextHistory = (limit: number = 10) => {
+    return activeState.contextHistory.slice(0, limit).map(h => ({
+      context: contexts.find(c => c.id === h.contextId),
+      timestamp: typeof h.timestamp === 'string' ? new Date(h.timestamp) : h.timestamp
+    })).filter(h => h.context);
+  };
+
+  return { 
+    contexts, 
+    activeContext,
+    activeState,
+    setActiveContext,
+    addContext, 
+    updateContext,
+    updateOverlay,
+    deleteContext, 
+    getByType,
+    getBuiltInContexts,
+    getCustomContexts,
+    getPractitionerContexts,
+    getContextFilteredItems,
+    addInsightToContext,
+    removeInsightFromContext,
+    getContextHistory
   };
 }
 
