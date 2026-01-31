@@ -4,9 +4,53 @@
 A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
 
 ## Current State
-**Status:** Version 4 Complete - PWA-ready, mobile-first, enhanced security
+**Status:** Version 5 Complete - Intelligent pattern recognition and adaptive suggestions
 **Last Updated:** January 31, 2026
-**App Version:** v4.0.0
+**App Version:** v5.0.0
+
+## Version 5 New Features
+
+### Pattern Memory System
+- Local-only pattern analysis engine (pattern-memory.ts)
+- Tracks recurring triggers with frequency and recovery times
+- Monitors action effectiveness with success rates
+- Identifies body factor correlations with shutdowns
+- Results stored in localStorage for performance
+
+### Adaptive Suggestions Engine
+- Rules-based suggestions for Dashboard, TRACE, RESET contexts
+- Priority-based styling (high=amber, medium=default, low=subtle)
+- Dismissible suggestion cards limited to 3 per view
+- Contextual suggestions based on current body factors and patterns
+
+### Daily State Forecast
+- Gentle risk prediction on Dashboard (green/yellow/orange/red)
+- Contributing factors display with confidence scores
+- ND-friendly language: "steady", "gentle pace", "take care", "protect energy"
+- Weather-style icons for visual communication
+
+### OM Auto-Update Helper (/om-update)
+- Detects stable patterns from cycle data
+- Suggests additions to Operating Manual sections:
+  - Patterns: recurring triggers
+  - Early Signs: body factor correlations
+  - Working Rules: effective actions
+  - Shutdown Profile: common states
+- One-click accept to add insights to OM
+- Expandable sections grouped by target
+
+### Experiment Intelligence
+- Stats summary: active, completed, success rate, abandoned counts
+- Pattern-based experiment suggestions
+- Dismissible suggestion cards for new experiment ideas
+- Visual indicators for experiment status
+
+### Enhanced UI/UX (v5)
+- Subtle fade-in animations (respects reduced motion)
+- Improved focus states for accessibility
+- Smoother slider interactions
+- Card hover lift effects
+- Calm loading skeleton animations
 
 ## Version 4 New Features
 
@@ -202,11 +246,11 @@ All data stored in localStorage with these keys:
 - `life-lab-sidebar-collapsed` - Sidebar state
 
 ## Routes
-- `/` - Daily Dashboard (home)
+- `/` - Daily Dashboard (home) - with State Forecast and Suggestions (v5)
 - `/manual` - Operating Manual
 - `/cycle/new` - New Cycle Log (3-step form)
 - `/timeline` - Shutdown Timeline
-- `/experiments` - Experiment Tracker
+- `/experiments` - Experiment Tracker - with Intelligence features (v5)
 - `/protocols` - Protocol Library
 - `/history` - Cycle History
 - `/weekly-review` - Weekly Review
@@ -214,9 +258,11 @@ All data stored in localStorage with these keys:
 - `/calendar` - Shutdown Calendar (v3)
 - `/capacity-map` - Capacity Map (v3)
 - `/insight-generator` - Insight Generator (v3)
+- `/om-update` - OM Auto-Update Helper (v5)
 - `/insights` - Insight Inbox (legacy)
 - `/analysis` - Pattern Analysis
 - `/settings` - Settings
+- `/contact` - Contact & Support
 
 ## Design Philosophy
 - **ND-friendly**: Calm, predictable, low-clutter interface
@@ -256,8 +302,11 @@ client/src/
 │   ├── CycleForm.tsx      # TRACE/RESET/CLEAR wizard with protocol suggestions
 │   └── ui/                # Shadcn components
 ├── hooks/
-│   ├── use-data.ts        # All data hooks including v3 utilities
+│   ├── use-data.ts        # All data hooks including v3/v5 utilities
 │   └── use-local-storage.ts
+├── lib/
+│   ├── pattern-memory.ts      # Pattern analysis engine (v5)
+│   └── adaptive-suggestions.ts # Suggestions generator (v5)
 ├── pages/
 │   ├── DailyDashboard.tsx
 │   ├── Manual.tsx
@@ -270,6 +319,7 @@ client/src/
 │   ├── ShutdownCalendar.tsx   (v3)
 │   ├── CapacityMap.tsx        (v3)
 │   ├── InsightGenerator.tsx   (v3)
+│   ├── OMAutoUpdate.tsx       (v5)
 │   ├── InsightInbox.tsx
 │   ├── Analysis.tsx
 │   └── Settings.tsx
