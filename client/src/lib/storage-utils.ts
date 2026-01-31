@@ -1,6 +1,6 @@
 import { nanoid } from "nanoid";
 
-export const APP_VERSION = "10.0.0";
+export const APP_VERSION = "30.0.0";
 export const STORAGE_VERSION = 2;
 
 interface StorageMetadata {

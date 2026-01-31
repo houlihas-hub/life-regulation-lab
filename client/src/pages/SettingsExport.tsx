@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { useEcosystem, ThemeConfig, UserProfileExport } from '@/hooks/use-data';
 import { format } from 'date-fns';
+import { CompactBrandFooter } from '@/components/BrandFooter';
 
 export default function SettingsExport() {
   const {
@@ -688,6 +689,8 @@ export default function SettingsExport() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      <CompactBrandFooter />
     </div>
   );
 }
