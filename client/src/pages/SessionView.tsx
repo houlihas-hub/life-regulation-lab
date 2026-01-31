@@ -10,6 +10,7 @@ import {
   useProfileExperiments,
   useProtocolPacks,
   useRoutines,
+  useContexts,
 } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +42,8 @@ import {
   Package,
   Sunrise,
   Play,
+  MapPin,
+  Shield,
 } from "lucide-react";
 
 export default function SessionView() {
@@ -63,6 +66,8 @@ export default function SessionView() {
   const { experiments } = useProfileExperiments(profileId || null);
   const { getPractitionerRoutines, toggleActive } = useRoutines();
   const practitionerRoutines = getPractitionerRoutines();
+  const { contexts, activeContext, setActiveContext, getPractitionerContexts } = useContexts();
+  const practitionerContexts = getPractitionerContexts();
   const sessionNotes = profileId ? getSessionNotes(profileId) : [];
   
   const [newNote, setNewNote] = useState("");
@@ -716,6 +721,96 @@ export default function SessionView() {
               </CardContent>
             </Card>
           )}
+
+          {/* Context Overview Panel */}
+          <Card className="border-purple-200 dark:border-purple-800">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <MapPin className="w-4 h-4 text-purple-600" />
+                Context Overview
+              </CardTitle>
+              <CardDescription className="text-xs">
+                Client's current environment and risks
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {activeContext ? (
+                <>
+                  <div className={`p-2 rounded flex items-center gap-2 bg-purple-50 dark:bg-purple-950/30`}>
+                    <MapPin className="w-4 h-4 text-purple-600" />
+                    <div className="flex-1">
+                      <span className="text-sm font-medium">{activeContext.name}</span>
+                      <p className="text-xs text-muted-foreground">{activeContext.description}</p>
+                    </div>
+                    <Badge 
+                      variant="outline" 
+                      className={`text-xs ${
+                        activeContext.riskLevel === 'critical' ? 'text-red-600 border-red-300' :
+                        activeContext.riskLevel === 'high' ? 'text-orange-600 border-orange-300' :
+                        activeContext.riskLevel === 'moderate' ? 'text-amber-600 border-amber-300' :
+                        'text-green-600 border-green-300'
+                      }`}
+                    >
+                      <Shield className="w-3 h-3 mr-1" />
+                      {activeContext.riskLevel}
+                    </Badge>
+                  </div>
+                  
+                  {activeContext.riskFactors.length > 0 && (
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground mb-1">Risk Factors</p>
+                      <div className="flex flex-wrap gap-1">
+                        {activeContext.riskFactors.slice(0, 4).map((factor, i) => (
+                          <Badge key={i} variant="secondary" className="text-xs">
+                            {factor}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeContext.overlay.sensoryWarnings.length > 0 && (
+                    <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/30">
+                      <p className="text-xs font-medium text-amber-700 dark:text-amber-300 mb-1">Sensory Alerts</p>
+                      <ul className="text-xs text-amber-600 dark:text-amber-400 space-y-0.5">
+                        {activeContext.overlay.sensoryWarnings.map((warning, i) => (
+                          <li key={i}>• {warning}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="text-center py-2 text-muted-foreground">
+                  <p className="text-xs">No context selected</p>
+                  <p className="text-xs mt-1">Select a context to see environment-specific risks</p>
+                </div>
+              )}
+
+              <div className="pt-2 border-t space-y-1">
+                <p className="text-xs font-medium text-muted-foreground">Quick Switch</p>
+                <div className="flex flex-wrap gap-1">
+                  {contexts.slice(0, 4).map(ctx => (
+                    <Badge
+                      key={ctx.id}
+                      variant={activeContext?.id === ctx.id ? "default" : "outline"}
+                      className="text-xs cursor-pointer"
+                      onClick={() => setActiveContext(ctx.id)}
+                      data-testid={`badge-context-switch-${ctx.id}`}
+                    >
+                      {ctx.name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              <Link href="/context" className="block">
+                <Button variant="ghost" size="sm" className="w-full mt-1 text-xs">
+                  Context Dashboard
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
 
           <Card className="border-muted bg-muted/30">
             <CardContent className="p-4 text-center">

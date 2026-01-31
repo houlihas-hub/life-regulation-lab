@@ -3,15 +3,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { useRoutines, useCapacityEstimates, Routine, RhythmPhase } from "@/hooks/use-data";
+import { useRoutines, useCapacityEstimates, useContexts, Routine, RhythmPhase } from "@/hooks/use-data";
 import { useBodyFactors } from "@/hooks/use-data";
 import { CapacityEstimator } from "@/components/CapacityEstimator";
 import { 
   Sun, Sunset, Moon, Shield, Waves, 
   Clock, Play, CheckCircle2, Battery, 
   ChevronRight, Sparkles, AlertTriangle,
-  Timer, Link2
+  Timer, Link2, MapPin
 } from "lucide-react";
+import { ContextSelector, ContextBadge } from "@/components/ContextSelector";
 import { Link } from "wouter";
 
 const PHASE_CONFIG: Record<RhythmPhase, { icon: typeof Sun; label: string; color: string }> = {
@@ -41,6 +42,7 @@ export default function RhythmDashboard() {
   const { routines, getSuggestedRoutines, toggleActive, getActiveRoutines } = useRoutines();
   const { getLatestEstimate, getAverageCapacity } = useCapacityEstimates();
   const { getTodayEntry } = useBodyFactors();
+  const { activeContext } = useContexts();
   
   const [selectedRoutine, setSelectedRoutine] = useState<Routine | null>(null);
   const [activeStep, setActiveStep] = useState(0);
@@ -55,6 +57,14 @@ export default function RhythmDashboard() {
   const todayBodyFactors = getTodayEntry();
   const suggestedRoutines = getSuggestedRoutines(latestCapacity?.overallCapacity);
   const activeRoutines = getActiveRoutines();
+
+  // Context-aware routine filtering
+  const contextRoutines = activeContext
+    ? routines.filter(r => 
+        activeContext.defaultRoutineIds.includes(r.id) || 
+        activeContext.overlay.prioritizedRoutineIds.includes(r.id)
+      ).filter(r => !suggestedRoutines.find(sr => sr.id === r.id)) // Exclude already suggested
+    : [];
 
   const getSensoryContext = () => {
     if (!todayBodyFactors) return null;
@@ -84,9 +94,13 @@ export default function RhythmDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold" data-testid="text-page-title">Rhythm Dashboard</h1>
-          <p className="text-muted-foreground">Your daily rhythm, capacity, and suggested routines</p>
+          <div className="flex items-center gap-2 mt-1">
+            <p className="text-muted-foreground">Your daily rhythm, capacity, and suggested routines</p>
+            <ContextBadge />
+          </div>
         </div>
         <div className="flex items-center gap-2">
+          <ContextSelector compact />
           <Button variant="outline" onClick={() => setShowEstimator(true)} data-testid="button-capacity-check">
             <Battery className="w-4 h-4 mr-2" />
             Capacity Check-in
@@ -231,6 +245,45 @@ export default function RhythmDashboard() {
             )}
           </CardContent>
         </Card>
+
+        {/* Context-Specific Routines */}
+        {activeContext && contextRoutines.length > 0 && (
+          <Card className="border-purple-200 dark:border-purple-800">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-purple-600" />
+                {activeContext.name} Routines
+              </CardTitle>
+              <CardDescription>
+                Routines suited for your {activeContext.name.toLowerCase()} context
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {contextRoutines.map(routine => {
+                const RoutinePhaseIcon = PHASE_CONFIG[routine.phase].icon;
+                return (
+                  <div 
+                    key={routine.id}
+                    className="p-3 rounded-lg border border-purple-100 dark:border-purple-900 hover-elevate cursor-pointer bg-purple-50/50 dark:bg-purple-950/20"
+                    onClick={() => handleStartRoutine(routine)}
+                    data-testid={`card-context-routine-${routine.id}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <RoutinePhaseIcon className="w-4 h-4 text-purple-600" />
+                        <h4 className="font-medium">{routine.name}</h4>
+                      </div>
+                      <Button size="sm" variant="ghost">
+                        <Play className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-1">{routine.description}</p>
+                  </div>
+                );
+              })}
+            </CardContent>
+          </Card>
+        )}
 
         <Card>
           <CardHeader>
