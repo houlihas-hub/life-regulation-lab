@@ -4,7 +4,7 @@
 A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
 
 ## Current State
-**Status:** Feature-complete with major upgrades
+**Status:** Version 3 Complete - All features implemented
 **Last Updated:** January 31, 2026
 
 ## Core Features
@@ -21,13 +21,14 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 - Pre-populated with 6 default sections: Patterns, Early Signs, Shutdown Profile, Aftermath Needs, Re-Entry Plan, Working Rules
 - Add custom sections
 - Edit/delete sections (custom sections only)
-- Insights can be added from Weekly Review and Insight Inbox
+- Insights can be added from Weekly Review, Monthly Reflection, and Insight Generator
 - Auto-saves to localStorage
 
 ### 3. TRACE → RESET → CLEAR Cycle Logging
 A 3-step wizard for tracking dysregulation events:
 - **TRACE**: Trigger, State, Early Signs, Body Factors, Tags
 - **RESET**: Stabilising Action, What Helped, What Didn't, Recovery Duration
+  - **Protocol Suggestions**: Suggests relevant protocols based on trigger, state, past success, and body-factor context
 - **CLEAR**: Re-entry Conditions, Returned To, Key Insights
 
 ### 4. Shutdown Timeline
@@ -48,7 +49,7 @@ A 3-step wizard for tracking dysregulation events:
 - Store sensory strategies
 - Store "If X then Y" rules
 - Tag protocols for easy filtering
-- Link protocols to cycle entries
+- Link protocols to cycle entries (tracks usage)
 - Tabs for category filtering
 
 ### 7. History Page
@@ -67,13 +68,62 @@ A 3-step wizard for tracking dysregulation events:
 - Completed experiments
 - "Add to OM" button for each insight
 
-### 9. Insight Inbox
-- Collects insights from cycle logs and experiments
-- Shows pending and processed insights
-- Sort insights into Operating Manual sections
-- Tracks which insights have been added to the Manual
+### 9. Monthly Reflection (NEW - v3)
+- Auto-generated monthly summary
+- Shutdown count, average recovery time
+- Common triggers (top 5)
+- Top RESET actions
+- Key insights from cycles
+- Experiment outcomes
+- OM changes tracking
+- "Send to OM" buttons for each section
 
-### 10. Pattern Analysis
+### 10. Shutdown Calendar (NEW - v3)
+- Full calendar view showing shutdown days
+- Color-coded by severity (1, 2, 3+ shutdowns)
+- Body-factor overlay toggle (shows capacity %)
+- Click any day to view full cycle details
+- Month navigation
+- Monthly summary stats
+
+### 11. Capacity Map (NEW - v3)
+- Visual capacity dashboard showing:
+  - Baseline capacity (7-day average)
+  - Current capacity (today)
+  - Available capacity (after load)
+  - Active load indicator
+  - Recovery status (Recovering, Stable, Rested)
+- 14-day trend chart with shutdowns overlay
+- Correlation insights section
+
+### 12. Correlation Analysis (NEW - v3)
+- Automatic pattern detection:
+  - Sleep vs shutdowns correlation
+  - Sensory load vs recovery time
+  - Social load vs shutdown frequency
+  - Hydration vs shutdown correlation
+- Strength indicators (Strong, Moderate, Weak)
+- Displayed in Capacity Map page
+
+### 13. Insight Generator (NEW - v3)
+- Central hub for all insights
+- Collects from: CLEAR entries, experiments, weekly/monthly reviews
+- Auto-generates review insights from current period stats
+- Four filter tabs: All, Cycles, Experiments, Reviews
+- Route insights to specific OM sections with one click
+- Tracks pending vs processed insights
+- Stable sourceId conventions: weekly-YYYY-Wxx-*, monthly-YYYY-MM-*
+
+### 14. Protocol Suggestions (NEW - v3)
+- During RESET step, suggests relevant protocols based on:
+  - Past success (linked cycles)
+  - Trigger/state matching
+  - Body-factor context (high sensory → sensory protocols)
+  - Category priority
+- One-click "Use" to add to What Helped
+- Tracks which protocols were used per cycle
+
+### 15. Pattern Analysis
 Enhanced with multiple visualizations:
 - Shutdown frequency over last 14 days (area chart)
 - Top triggers (horizontal bar chart)
@@ -82,12 +132,13 @@ Enhanced with multiple visualizations:
 - Most effective RESET actions (bar chart)
 - Body factor trends (multi-line chart)
 
-### 11. Body Factor Tracker
+### 16. Body Factor Tracker
 - Daily logging of: sleep, food, hydration, sensory load, social load
-- Integrates with Daily Dashboard
+- Integrates with Daily Dashboard (autosaves)
 - Trends visible in Pattern Analysis
+- Overlays on Shutdown Calendar
 
-### 12. Settings
+### 17. Settings
 - Three theme options: Calm Light, Dark Mode, High Contrast
 - Export all data (JSON)
 - Import data from backup
@@ -99,6 +150,7 @@ Enhanced with multiple visualizations:
 - TailwindCSS for styling
 - Recharts for data visualization
 - Framer Motion for animations
+- date-fns for date handling
 - localStorage for all data persistence
 
 ## Data Storage
@@ -121,7 +173,11 @@ All data stored in localStorage with these keys:
 - `/protocols` - Protocol Library
 - `/history` - Cycle History
 - `/weekly-review` - Weekly Review
-- `/insights` - Insight Inbox
+- `/monthly-reflection` - Monthly Reflection (v3)
+- `/calendar` - Shutdown Calendar (v3)
+- `/capacity-map` - Capacity Map (v3)
+- `/insight-generator` - Insight Generator (v3)
+- `/insights` - Insight Inbox (legacy)
 - `/analysis` - Pattern Analysis
 - `/settings` - Settings
 
@@ -136,20 +192,34 @@ All data stored in localStorage with these keys:
 
 ## Sidebar Navigation
 Collapsible sidebar with icons and labels:
-- Daily Check-In, Operating Manual, Cycle Log
-- Timeline, Experiments, Protocols
-- History, Weekly Review, Insight Inbox
-- Pattern Analysis, Settings
+- **Main**: Daily Check-In, Operating Manual, Cycle Log, Timeline, Experiments, Protocols
+- **Review & Analysis**: History, Weekly Review, Monthly Reflection, Insight Generator, Pattern Analysis
+- **Visualizations**: Shutdown Calendar, Capacity Map
+- **Footer**: Settings
+
+## Data Hooks (use-data.ts)
+- `useManual()` - Operating manual sections CRUD
+- `useCycles()` - Cycle logs CRUD
+- `useExperiments()` - Experiments CRUD
+- `useBodyFactors()` - Body factor entries with getOrCreateTodayEntry
+- `useProtocols()` - Protocol library with category filtering
+- `useInsights()` - Insight tracking with source processing
+- `useSettings()` - Theme and preferences
+- `useWeeklyReview()` - Weekly stats aggregation
+- `useMonthlyReview()` - Monthly stats aggregation (v3)
+- `useCorrelationAnalysis()` - Pattern correlations (v3)
+- `useCapacityMap()` - Capacity calculations (v3)
+- `useProtocolSuggestions()` - Smart protocol recommendations (v3)
 
 ## Project Structure
 ```
 client/src/
 ├── components/
-│   ├── Sidebar.tsx         # Main sidebar + mobile nav
-│   ├── CycleForm.tsx       # TRACE/RESET/CLEAR wizard
-│   └── ui/                 # Shadcn components
+│   ├── AppSidebar.tsx     # Shadcn sidebar with navigation
+│   ├── CycleForm.tsx      # TRACE/RESET/CLEAR wizard with protocol suggestions
+│   └── ui/                # Shadcn components
 ├── hooks/
-│   ├── use-data.ts         # All data hooks (manual, cycles, experiments, body factors, protocols, insights, settings, weekly review)
+│   ├── use-data.ts        # All data hooks including v3 utilities
 │   └── use-local-storage.ts
 ├── pages/
 │   ├── DailyDashboard.tsx
@@ -159,6 +229,10 @@ client/src/
 │   ├── Protocols.tsx
 │   ├── History.tsx
 │   ├── WeeklyReview.tsx
+│   ├── MonthlyReflection.tsx  (v3)
+│   ├── ShutdownCalendar.tsx   (v3)
+│   ├── CapacityMap.tsx        (v3)
+│   ├── InsightGenerator.tsx   (v3)
 │   ├── InsightInbox.tsx
 │   ├── Analysis.tsx
 │   └── Settings.tsx

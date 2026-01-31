@@ -11,7 +11,11 @@ import {
   GitBranch,
   Calendar,
   Inbox,
-  Library
+  Library,
+  CalendarDays,
+  Battery,
+  Sparkles,
+  FileText
 } from "lucide-react";
 import {
   Sidebar,
@@ -38,8 +42,14 @@ const NAV_ITEMS = [
 const SECONDARY_ITEMS = [
   { label: "History", icon: History, href: "/history" },
   { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
-  { label: "Insight Inbox", icon: Inbox, href: "/insights" },
+  { label: "Monthly Reflection", icon: FileText, href: "/monthly-reflection" },
+  { label: "Insight Generator", icon: Sparkles, href: "/insight-generator" },
   { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
+];
+
+const TERTIARY_ITEMS = [
+  { label: "Shutdown Calendar", icon: CalendarDays, href: "/calendar" },
+  { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
 ];
 
 export function AppSidebar() {
@@ -91,6 +101,32 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {SECONDARY_ITEMS.map((item) => {
+                const isActive = location === item.href;
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Visualizations</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {TERTIARY_ITEMS.map((item) => {
                 const isActive = location === item.href;
                 return (
                   <SidebarMenuItem key={item.href}>

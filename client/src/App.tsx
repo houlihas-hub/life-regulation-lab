@@ -17,6 +17,10 @@ import Timeline from "@/pages/Timeline";
 import WeeklyReview from "@/pages/WeeklyReview";
 import Protocols from "@/pages/Protocols";
 import InsightInbox from "@/pages/InsightInbox";
+import MonthlyReflection from "@/pages/MonthlyReflection";
+import ShutdownCalendar from "@/pages/ShutdownCalendar";
+import CapacityMap from "@/pages/CapacityMap";
+import InsightGenerator from "@/pages/InsightGenerator";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -33,6 +37,10 @@ function Router() {
       <Route path="/protocols" component={Protocols} />
       <Route path="/weekly-review" component={WeeklyReview} />
       <Route path="/insights" component={InsightInbox} />
+      <Route path="/monthly-reflection" component={MonthlyReflection} />
+      <Route path="/calendar" component={ShutdownCalendar} />
+      <Route path="/capacity-map" component={CapacityMap} />
+      <Route path="/insight-generator" component={InsightGenerator} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>

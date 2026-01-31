@@ -35,7 +35,7 @@ export interface Protocol {
 export interface Insight {
   id: string;
   content: string;
-  source: 'cycle' | 'experiment' | 'weekly_review';
+  source: 'cycle' | 'experiment' | 'weekly_review' | 'monthly_review';
   sourceId?: string;
   date: Date | string;
   addedToOM: boolean;
@@ -443,4 +443,416 @@ function calculateAverageRecovery(cycles: Cycle[]): string {
   
   if (hours > 0) return `${hours}h ${mins}m`;
   return `${mins}m`;
+}
+
+// ============================================
+// MONTHLY REVIEW UTILITIES
+// ============================================
+
+export function useMonthlyReview() {
+  const { cycles } = useCycles();
+  const { experiments } = useExperiments();
+  const { entries: bodyFactors } = useBodyFactors();
+  const { sections } = useManual();
+
+  const getMonthlyStats = (year: number, month: number) => {
+    const startOfMonth = new Date(year, month, 1);
+    const endOfMonth = new Date(year, month + 1, 0, 23, 59, 59);
+
+    const monthlyCycles = cycles.filter(c => {
+      const d = new Date(c.date);
+      return d >= startOfMonth && d <= endOfMonth;
+    });
+
+    const monthlyExperiments = experiments.filter(e => {
+      if (!e.startDate) return false;
+      const d = new Date(e.startDate);
+      return d >= startOfMonth && d <= endOfMonth;
+    });
+
+    const monthlyBodyFactors = bodyFactors.filter(e => {
+      const d = new Date(e.date);
+      return d >= startOfMonth && d <= endOfMonth;
+    });
+
+    // Most common triggers
+    const triggerCounts: Record<string, number> = {};
+    monthlyCycles.forEach(c => {
+      const t = c.trigger || 'Unknown';
+      triggerCounts[t] = (triggerCounts[t] || 0) + 1;
+    });
+    const topTriggers = Object.entries(triggerCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+
+    // Most common states
+    const stateCounts: Record<string, number> = {};
+    monthlyCycles.forEach(c => {
+      const s = c.state || 'Unknown';
+      stateCounts[s] = (stateCounts[s] || 0) + 1;
+    });
+    const topStates = Object.entries(stateCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+
+    // Most used RESET actions
+    const resetCounts: Record<string, number> = {};
+    monthlyCycles.forEach(c => {
+      const r = c.whatHelped || '';
+      if (r) {
+        resetCounts[r] = (resetCounts[r] || 0) + 1;
+      }
+    });
+    const topResets = Object.entries(resetCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+
+    // Insights from CLEAR entries
+    const monthlyInsights = monthlyCycles
+      .filter(c => c.insights)
+      .map(c => ({ id: c.id, content: c.insights!, date: c.date }));
+
+    // Completed experiments
+    const completedExperiments = monthlyExperiments.filter(e => e.status === 'completed');
+    const experimentOutcomes = completedExperiments.map(e => ({
+      id: e.id,
+      hypothesis: e.hypothesis,
+      results: e.results || '',
+      insights: e.insights || '',
+    }));
+
+    return {
+      cycleCount: monthlyCycles.length,
+      topTriggers,
+      topStates,
+      topResets,
+      monthlyInsights,
+      completedExperiments: experimentOutcomes,
+      averageRecoveryTime: calculateAverageRecovery(monthlyCycles),
+      bodyFactorDays: monthlyBodyFactors.length,
+    };
+  };
+
+  return { getMonthlyStats };
+}
+
+// ============================================
+// CORRELATION ANALYSIS UTILITIES
+// ============================================
+
+export function useCorrelationAnalysis() {
+  const { cycles } = useCycles();
+  const { entries: bodyFactors } = useBodyFactors();
+
+  const getCorrelations = () => {
+    const insights: { type: string; description: string; strength: 'strong' | 'moderate' | 'weak' }[] = [];
+
+    // Group cycles by date for correlation analysis
+    const cyclesByDate: Record<string, Cycle[]> = {};
+    cycles.forEach(c => {
+      const dateStr = new Date(c.date).toDateString();
+      if (!cyclesByDate[dateStr]) cyclesByDate[dateStr] = [];
+      cyclesByDate[dateStr].push(c);
+    });
+
+    // Body factors by date
+    const bodyFactorsByDate: Record<string, BodyFactorEntry> = {};
+    bodyFactors.forEach(e => {
+      const dateStr = new Date(e.date).toDateString();
+      bodyFactorsByDate[dateStr] = e;
+    });
+
+    // Analyze sleep vs shutdowns
+    let lowSleepShutdowns = 0;
+    let highSleepShutdowns = 0;
+    let lowSleepDays = 0;
+    let highSleepDays = 0;
+
+    Object.entries(bodyFactorsByDate).forEach(([dateStr, bf]) => {
+      const shutdownCount = cyclesByDate[dateStr]?.length || 0;
+      if (bf.sleep <= 2) {
+        lowSleepDays++;
+        lowSleepShutdowns += shutdownCount;
+      } else if (bf.sleep >= 4) {
+        highSleepDays++;
+        highSleepShutdowns += shutdownCount;
+      }
+    });
+
+    if (lowSleepDays > 0 && highSleepDays > 0) {
+      const lowSleepRate = lowSleepShutdowns / lowSleepDays;
+      const highSleepRate = highSleepShutdowns / highSleepDays;
+      if (lowSleepRate > highSleepRate * 1.5) {
+        insights.push({
+          type: 'sleep',
+          description: `Poor sleep days have ${Math.round(lowSleepRate / Math.max(highSleepRate, 0.1))}x more shutdowns than good sleep days`,
+          strength: lowSleepRate > highSleepRate * 2 ? 'strong' : 'moderate',
+        });
+      }
+    }
+
+    // Analyze sensory load vs recovery time
+    const highSensoryRecoveryTimes: number[] = [];
+    const lowSensoryRecoveryTimes: number[] = [];
+
+    cycles.forEach(c => {
+      if (!c.recoveryDuration) return;
+      const dateStr = new Date(c.date).toDateString();
+      const bf = bodyFactorsByDate[dateStr];
+      if (!bf) return;
+
+      const recoveryMins = parseRecoveryToMinutes(c.recoveryDuration);
+      if (recoveryMins === 0) return;
+
+      if (bf.sensoryLoad >= 4) {
+        highSensoryRecoveryTimes.push(recoveryMins);
+      } else if (bf.sensoryLoad <= 2) {
+        lowSensoryRecoveryTimes.push(recoveryMins);
+      }
+    });
+
+    if (highSensoryRecoveryTimes.length > 0 && lowSensoryRecoveryTimes.length > 0) {
+      const avgHighSensory = highSensoryRecoveryTimes.reduce((a, b) => a + b, 0) / highSensoryRecoveryTimes.length;
+      const avgLowSensory = lowSensoryRecoveryTimes.reduce((a, b) => a + b, 0) / lowSensoryRecoveryTimes.length;
+      if (avgHighSensory > avgLowSensory * 1.3) {
+        insights.push({
+          type: 'sensory',
+          description: `High sensory load days have ${Math.round((avgHighSensory / avgLowSensory - 1) * 100)}% longer recovery times`,
+          strength: avgHighSensory > avgLowSensory * 1.5 ? 'strong' : 'moderate',
+        });
+      }
+    }
+
+    // Analyze social load vs shutdown frequency
+    let highSocialShutdowns = 0;
+    let lowSocialShutdowns = 0;
+    let highSocialDays = 0;
+    let lowSocialDays = 0;
+
+    Object.entries(bodyFactorsByDate).forEach(([dateStr, bf]) => {
+      const shutdownCount = cyclesByDate[dateStr]?.length || 0;
+      if (bf.socialLoad >= 4) {
+        highSocialDays++;
+        highSocialShutdowns += shutdownCount;
+      } else if (bf.socialLoad <= 2) {
+        lowSocialDays++;
+        lowSocialShutdowns += shutdownCount;
+      }
+    });
+
+    if (highSocialDays > 0 && lowSocialDays > 0) {
+      const highSocialRate = highSocialShutdowns / highSocialDays;
+      const lowSocialRate = lowSocialShutdowns / lowSocialDays;
+      if (highSocialRate > lowSocialRate * 1.3) {
+        insights.push({
+          type: 'social',
+          description: `High social load days correlate with ${Math.round((highSocialRate / Math.max(lowSocialRate, 0.1) - 1) * 100)}% more shutdowns`,
+          strength: highSocialRate > lowSocialRate * 1.5 ? 'strong' : 'moderate',
+        });
+      }
+    }
+
+    // Analyze hydration vs shutdowns
+    let lowHydrationShutdowns = 0;
+    let goodHydrationShutdowns = 0;
+    let lowHydrationDays = 0;
+    let goodHydrationDays = 0;
+
+    Object.entries(bodyFactorsByDate).forEach(([dateStr, bf]) => {
+      const shutdownCount = cyclesByDate[dateStr]?.length || 0;
+      if (bf.hydration <= 2) {
+        lowHydrationDays++;
+        lowHydrationShutdowns += shutdownCount;
+      } else if (bf.hydration >= 4) {
+        goodHydrationDays++;
+        goodHydrationShutdowns += shutdownCount;
+      }
+    });
+
+    if (lowHydrationDays > 0 && goodHydrationDays > 0) {
+      const lowRate = lowHydrationShutdowns / lowHydrationDays;
+      const goodRate = goodHydrationShutdowns / goodHydrationDays;
+      if (lowRate > goodRate * 1.3) {
+        insights.push({
+          type: 'hydration',
+          description: `Low hydration days have more shutdowns than well-hydrated days`,
+          strength: lowRate > goodRate * 1.5 ? 'moderate' : 'weak',
+        });
+      }
+    }
+
+    return insights;
+  };
+
+  return { getCorrelations };
+}
+
+function parseRecoveryToMinutes(duration: string): number {
+  const hours = duration.match(/(\d+)\s*h/i);
+  const mins = duration.match(/(\d+)\s*m/i);
+  let total = 0;
+  if (hours) total += parseInt(hours[1]) * 60;
+  if (mins) total += parseInt(mins[1]);
+  return total;
+}
+
+// ============================================
+// CAPACITY MAP UTILITIES
+// ============================================
+
+export function useCapacityMap() {
+  const { cycles } = useCycles();
+  const { entries: bodyFactors, getTodayEntry } = useBodyFactors();
+
+  const getCapacityData = () => {
+    const today = getTodayEntry();
+    
+    // Calculate baseline from last 7 days average
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    const recentFactors = bodyFactors.filter(e => new Date(e.date) >= weekAgo);
+    
+    let baselineCapacity = 60; // Default baseline
+    if (recentFactors.length > 0) {
+      const avgScores = recentFactors.map(bf => 
+        ((bf.sleep + bf.food + bf.hydration + (6 - bf.sensoryLoad) + (6 - bf.socialLoad)) / 25) * 100
+      );
+      baselineCapacity = Math.round(avgScores.reduce((a, b) => a + b, 0) / avgScores.length);
+    }
+
+    // Current capacity from today
+    let currentCapacity = baselineCapacity;
+    if (today) {
+      currentCapacity = Math.round(
+        ((today.sleep + today.food + today.hydration + (6 - today.sensoryLoad) + (6 - today.socialLoad)) / 25) * 100
+      );
+    }
+
+    // Recent shutdowns affect load
+    const todayStr = new Date().toDateString();
+    const recentCycles = cycles.filter(c => {
+      const daysDiff = (new Date().getTime() - new Date(c.date).getTime()) / (1000 * 60 * 60 * 24);
+      return daysDiff <= 3;
+    });
+    const activeLoad = Math.min(recentCycles.length * 15, 45); // Each recent shutdown adds 15% load, max 45%
+
+    // Recovery status based on time since last shutdown
+    let recoveryStatus: 'recovering' | 'stable' | 'rested' = 'stable';
+    if (cycles.length > 0) {
+      const lastShutdown = cycles[0];
+      const hoursSinceShutdown = (new Date().getTime() - new Date(lastShutdown.date).getTime()) / (1000 * 60 * 60);
+      if (hoursSinceShutdown < 24) {
+        recoveryStatus = 'recovering';
+      } else if (hoursSinceShutdown > 72) {
+        recoveryStatus = 'rested';
+      }
+    } else {
+      recoveryStatus = 'rested';
+    }
+
+    // Get trend data for the last 14 days
+    const trendData: { date: string; capacity: number; shutdowns: number }[] = [];
+    for (let i = 13; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      const dateStr = date.toDateString();
+      
+      const bf = bodyFactors.find(e => new Date(e.date).toDateString() === dateStr);
+      const dayShutdowns = cycles.filter(c => new Date(c.date).toDateString() === dateStr).length;
+      
+      let capacity = baselineCapacity;
+      if (bf) {
+        capacity = Math.round(
+          ((bf.sleep + bf.food + bf.hydration + (6 - bf.sensoryLoad) + (6 - bf.socialLoad)) / 25) * 100
+        );
+      }
+      
+      trendData.push({
+        date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        capacity,
+        shutdowns: dayShutdowns,
+      });
+    }
+
+    return {
+      baseline: baselineCapacity,
+      current: currentCapacity,
+      activeLoad,
+      available: Math.max(currentCapacity - activeLoad, 0),
+      recoveryStatus,
+      trendData,
+    };
+  };
+
+  return { getCapacityData };
+}
+
+// ============================================
+// PROTOCOL SUGGESTIONS UTILITIES
+// ============================================
+
+export function useProtocolSuggestions() {
+  const { protocols } = useProtocols();
+  const { cycles } = useCycles();
+  const { getTodayEntry } = useBodyFactors();
+
+  const getSuggestions = (trigger?: string, state?: string): Protocol[] => {
+    const todayFactors = getTodayEntry();
+    const suggestions: { protocol: Protocol; score: number }[] = [];
+
+    protocols.forEach(protocol => {
+      let score = 0;
+
+      // Score based on past success (linked cycles)
+      const linkedCount = protocol.linkedCycleIds?.length || 0;
+      score += linkedCount * 2;
+
+      // Score based on matching tags with trigger/state
+      if (trigger) {
+        const triggerLower = trigger.toLowerCase();
+        if (protocol.tags.some(t => triggerLower.includes(t.toLowerCase()))) {
+          score += 3;
+        }
+        if (protocol.title.toLowerCase().includes(triggerLower) || 
+            protocol.content.toLowerCase().includes(triggerLower)) {
+          score += 2;
+        }
+      }
+
+      if (state) {
+        const stateLower = state.toLowerCase();
+        if (protocol.tags.some(t => stateLower.includes(t.toLowerCase()))) {
+          score += 3;
+        }
+      }
+
+      // Score based on body-factor context
+      if (todayFactors) {
+        // High sensory load -> suggest sensory protocols
+        if (todayFactors.sensoryLoad >= 4 && protocol.category === 'sensory') {
+          score += 2;
+        }
+        // Low sleep/hydration -> suggest grounding
+        if ((todayFactors.sleep <= 2 || todayFactors.hydration <= 2) && protocol.category === 'grounding') {
+          score += 2;
+        }
+      }
+
+      // Category-based scoring for RESET context
+      if (protocol.category === 'reset') {
+        score += 1;
+      }
+
+      if (score > 0) {
+        suggestions.push({ protocol, score });
+      }
+    });
+
+    return suggestions
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map(s => s.protocol);
+  };
+
+  return { getSuggestions };
 }

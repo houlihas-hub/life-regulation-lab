@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCycles } from "@/hooks/use-data";
+import { useCycles, useProtocolSuggestions, useProtocols } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, ArrowRight, ArrowLeft, Save } from "lucide-react";
+import { Check, ArrowRight, ArrowLeft, Save, Lightbulb, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Step = 'trace' | 'reset' | 'clear';
@@ -16,6 +16,8 @@ type Step = 'trace' | 'reset' | 'clear';
 export function CycleForm() {
   const [_, setLocation] = useLocation();
   const { addCycle } = useCycles();
+  const { getSuggestions } = useProtocolSuggestions();
+  const { linkProtocolToCycle } = useProtocols();
   const [currentStep, setCurrentStep] = useState<Step>('trace');
   const [formData, setFormData] = useState({
     trigger: "",
@@ -34,6 +36,13 @@ export function CycleForm() {
     tags: [] as string[]
   });
   const [tagInput, setTagInput] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(true);
+  const [usedProtocols, setUsedProtocols] = useState<string[]>([]);
+
+  // Get protocol suggestions based on current trigger/state
+  const suggestions = useMemo(() => {
+    return getSuggestions(formData.trigger, formData.state);
+  }, [formData.trigger, formData.state, getSuggestions]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -53,8 +62,22 @@ export function CycleForm() {
     setFormData(prev => ({ ...prev, tags: prev.tags.filter(t => t !== tag) }));
   };
 
+  const handleUseSuggestion = (protocolId: string, content: string) => {
+    // Add protocol content to what helped
+    const currentHelped = formData.whatHelped;
+    const newHelped = currentHelped 
+      ? `${currentHelped}\n• ${content}` 
+      : `• ${content}`;
+    handleInputChange("whatHelped", newHelped);
+    setUsedProtocols(prev => [...prev, protocolId]);
+  };
+
   const handleSubmit = () => {
-    addCycle(formData);
+    const cycleId = addCycle(formData);
+    // Link used protocols to this cycle
+    usedProtocols.forEach(protocolId => {
+      linkProtocolToCycle(protocolId, cycleId);
+    });
     setLocation("/history");
   };
 
@@ -104,7 +127,7 @@ export function CycleForm() {
               {currentStep === 'trace' && (
                 <div className="space-y-6">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-display font-bold text-primary">Trace the Trigger</h2>
+                    <h2 className="text-2xl font-display font-bold text-primary" data-testid="text-step-title">Trace the Trigger</h2>
                     <p className="text-muted-foreground">Identify what initiated the dysregulation.</p>
                   </div>
                   
@@ -117,6 +140,7 @@ export function CycleForm() {
                         value={formData.trigger}
                         onChange={(e) => handleInputChange("trigger", e.target.value)}
                         className="bg-background/50"
+                        data-testid="input-trigger"
                       />
                     </div>
                     <div className="space-y-2">
@@ -127,6 +151,7 @@ export function CycleForm() {
                         value={formData.state}
                         onChange={(e) => handleInputChange("state", e.target.value)}
                         className="bg-background/50"
+                        data-testid="input-state"
                       />
                     </div>
                   </div>
@@ -139,6 +164,7 @@ export function CycleForm() {
                       value={formData.earlySigns}
                       onChange={(e) => handleInputChange("earlySigns", e.target.value)}
                       className="bg-background/50"
+                      data-testid="input-early-signs"
                     />
                   </div>
 
@@ -150,6 +176,7 @@ export function CycleForm() {
                       value={formData.bodyFactors}
                       onChange={(e) => handleInputChange("bodyFactors", e.target.value)}
                       className="bg-background/50 resize-none h-20"
+                      data-testid="textarea-body-factors"
                     />
                   </div>
                   
@@ -162,10 +189,11 @@ export function CycleForm() {
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={handleAddTag}
                       className="bg-background/50"
+                      data-testid="input-tags"
                     />
                     <div className="flex flex-wrap gap-2 mt-2">
                       {formData.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="px-3 py-1 cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors" onClick={() => removeTag(tag)}>
+                        <Badge key={tag} variant="secondary" className="px-3 py-1 cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors" onClick={() => removeTag(tag)} data-testid={`tag-${tag}`}>
                           {tag} ×
                         </Badge>
                       ))}
@@ -177,9 +205,58 @@ export function CycleForm() {
               {currentStep === 'reset' && (
                 <div className="space-y-6">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-display font-bold text-primary">Reset & Recover</h2>
+                    <h2 className="text-2xl font-display font-bold text-primary" data-testid="text-step-title">Reset & Recover</h2>
                     <p className="text-muted-foreground">Document what helped you stabilize.</p>
                   </div>
+
+                  {/* Protocol Suggestions */}
+                  {showSuggestions && suggestions.length > 0 && (
+                    <div className="p-4 bg-amber-50 dark:bg-amber-950/20 rounded-lg border border-amber-200 dark:border-amber-800">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <Lightbulb className="w-4 h-4 text-amber-500" />
+                          <span className="font-medium text-sm">Suggested Protocols</span>
+                        </div>
+                        <Button 
+                          variant="ghost" 
+                          size="icon"
+                          onClick={() => setShowSuggestions(false)}
+                          data-testid="button-dismiss-suggestions"
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      <div className="space-y-2">
+                        {suggestions.slice(0, 3).map(protocol => (
+                          <div 
+                            key={protocol.id} 
+                            className="flex items-center justify-between p-2 bg-background/80 rounded"
+                            data-testid={`suggestion-${protocol.id}`}
+                          >
+                            <div className="flex-1 min-w-0">
+                              <span className="text-sm font-medium">{protocol.title}</span>
+                              <p className="text-xs text-muted-foreground truncate">{protocol.content}</p>
+                            </div>
+                            {usedProtocols.includes(protocol.id) ? (
+                              <Badge variant="secondary" className="shrink-0 ml-2">
+                                <Check className="w-3 h-3 mr-1" /> Used
+                              </Badge>
+                            ) : (
+                              <Button 
+                                size="sm" 
+                                variant="outline" 
+                                className="shrink-0 ml-2"
+                                onClick={() => handleUseSuggestion(protocol.id, protocol.content)}
+                                data-testid={`button-use-${protocol.id}`}
+                              >
+                                Use
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     <Label htmlFor="stabilisingAction">Immediate Action</Label>
@@ -189,6 +266,7 @@ export function CycleForm() {
                       value={formData.stabilisingAction}
                       onChange={(e) => handleInputChange("stabilisingAction", e.target.value)}
                       className="bg-background/50"
+                      data-testid="input-stabilising-action"
                     />
                   </div>
 
@@ -201,6 +279,7 @@ export function CycleForm() {
                         value={formData.whatHelped}
                         onChange={(e) => handleInputChange("whatHelped", e.target.value)}
                         className="bg-green-50/50 dark:bg-green-950/10 border-green-100 dark:border-green-900 resize-none h-32"
+                        data-testid="textarea-what-helped"
                       />
                     </div>
                     <div className="space-y-2">
@@ -211,6 +290,7 @@ export function CycleForm() {
                         value={formData.whatDidnt}
                         onChange={(e) => handleInputChange("whatDidnt", e.target.value)}
                         className="bg-red-50/50 dark:bg-red-950/10 border-red-100 dark:border-red-900 resize-none h-32"
+                        data-testid="textarea-what-didnt"
                       />
                     </div>
                   </div>
@@ -223,6 +303,7 @@ export function CycleForm() {
                       value={formData.recoveryDuration}
                       onChange={(e) => handleInputChange("recoveryDuration", e.target.value)}
                       className="bg-background/50"
+                      data-testid="input-recovery-duration"
                     />
                   </div>
                 </div>
@@ -231,7 +312,7 @@ export function CycleForm() {
               {currentStep === 'clear' && (
                 <div className="space-y-6">
                    <div className="space-y-4">
-                    <h2 className="text-2xl font-display font-bold text-primary">Clear & Proceed</h2>
+                    <h2 className="text-2xl font-display font-bold text-primary" data-testid="text-step-title">Clear & Proceed</h2>
                     <p className="text-muted-foreground">Define your conditions for re-entry.</p>
                   </div>
 
@@ -243,6 +324,7 @@ export function CycleForm() {
                       value={formData.reEntryConditions}
                       onChange={(e) => handleInputChange("reEntryConditions", e.target.value)}
                       className="bg-background/50"
+                      data-testid="input-reentry-conditions"
                     />
                   </div>
 
@@ -254,6 +336,7 @@ export function CycleForm() {
                       value={formData.returnedTo}
                       onChange={(e) => handleInputChange("returnedTo", e.target.value)}
                       className="bg-background/50"
+                      data-testid="input-returned-to"
                     />
                   </div>
 
@@ -265,6 +348,7 @@ export function CycleForm() {
                       value={formData.insights}
                       onChange={(e) => handleInputChange("insights", e.target.value)}
                       className="bg-background/50 resize-none h-32 font-medium"
+                      data-testid="textarea-insights"
                     />
                   </div>
                 </div>
@@ -283,6 +367,7 @@ export function CycleForm() {
           }}
           disabled={currentStep === 'trace'}
           className="w-32"
+          data-testid="button-back"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back
         </Button>
@@ -294,6 +379,7 @@ export function CycleForm() {
               if (currentStep === 'reset') setCurrentStep('clear');
             }}
             className="w-32"
+            data-testid="button-next"
           >
             Next <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
@@ -301,6 +387,7 @@ export function CycleForm() {
           <Button 
             onClick={handleSubmit}
             className="w-32"
+            data-testid="button-save"
           >
             Save Log <Save className="w-4 h-4 ml-2" />
           </Button>
