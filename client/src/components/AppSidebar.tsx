@@ -15,7 +15,9 @@ import {
   Battery,
   Sparkles,
   FileText,
-  Mail
+  Mail,
+  Users,
+  UserCircle,
 } from "lucide-react";
 import {
   Sidebar,
@@ -29,6 +31,7 @@ import {
   SidebarMenuItem,
   SidebarFooter,
 } from "@/components/ui/sidebar";
+import { usePractitionerMode } from "@/hooks/use-data";
 
 const NAV_ITEMS = [
   { label: "Dashboard", icon: LayoutGrid, href: "/" },
@@ -54,8 +57,13 @@ const TERTIARY_ITEMS = [
   { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
 ];
 
+const PRACTITIONER_ITEMS = [
+  { label: "Client Profiles", icon: Users, href: "/profiles" },
+];
+
 export function AppSidebar() {
   const [location] = useLocation();
+  const { isPractitionerMode } = usePractitionerMode();
 
   return (
     <Sidebar collapsible="icon">
@@ -147,6 +155,34 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {isPractitionerMode && (
+          <SidebarGroup>
+            <SidebarGroupLabel className="text-primary">Practitioner Tools</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {PRACTITIONER_ITEMS.map((item) => {
+                  const isActive = location === item.href || location.startsWith('/session/');
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton 
+                        asChild 
+                        isActive={isActive}
+                        tooltip={item.label}
+                        data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                      >
+                        <Link href={item.href}>
+                          <item.icon className="w-4 h-4" />
+                          <span>{item.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border">

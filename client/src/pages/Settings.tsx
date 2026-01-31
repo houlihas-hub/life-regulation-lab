@@ -1,16 +1,17 @@
-import { useSettings } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "7.0.0";
 
 export default function Settings() {
   const { theme, setTheme, resetAllData } = useSettings();
+  const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [passwordEnabled, setPasswordEnabled] = useState(() => {
@@ -236,6 +237,51 @@ export default function Settings() {
                 <p className="text-sm text-green-700 dark:text-green-300">Password protection is enabled</p>
               </div>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Practitioner Mode */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="w-5 h-5 text-primary" />
+              Practitioner Mode
+            </CardTitle>
+            <CardDescription>
+              Enable tools for coaches, therapists, and support workers who work with multiple people.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <h4 className="font-medium">Enable Practitioner Tools</h4>
+                  <p className="text-xs text-muted-foreground">Access client profiles, session views, and export features</p>
+                </div>
+              </div>
+              <Switch 
+                checked={isPractitionerMode}
+                onCheckedChange={setIsPractitionerMode}
+                data-testid="switch-practitioner-mode"
+              />
+            </div>
+
+            {isPractitionerMode && (
+              <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+                <p className="text-sm text-blue-700 dark:text-blue-300">
+                  Practitioner tools are now available in the sidebar. You can create client profiles, 
+                  view session summaries, and export reports for collaborative work.
+                </p>
+              </div>
+            )}
+
+            <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-800">
+              <p className="text-xs text-amber-700 dark:text-amber-300">
+                <strong>Note:</strong> This tool is designed for self-coaching and collaborative support. 
+                It is not a diagnostic or treatment system. All data remains local and private.
+              </p>
+            </div>
           </CardContent>
         </Card>
 

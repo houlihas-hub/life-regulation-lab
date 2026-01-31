@@ -427,6 +427,12 @@ export default function DailyDashboard() {
           </div>
         </CardContent>
       </Card>
+
+      <div className="text-center text-xs text-muted-foreground pt-4 pb-8">
+        <p>
+          This is a self-coaching and awareness tool. It is not intended for diagnosis or clinical treatment.
+        </p>
+      </div>
     </div>
   );
 }

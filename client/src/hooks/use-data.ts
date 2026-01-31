@@ -928,3 +928,219 @@ export function useAdaptiveSuggestions() {
     getExperimentSuggestions,
   };
 }
+
+// ============================================
+// PRACTITIONER MODE HOOK (v7)
+// ============================================
+
+export function usePractitionerMode() {
+  const [isPractitionerMode, setIsPractitionerMode] = useLocalStorage<boolean>(
+    "life-lab-practitioner-mode", 
+    false
+  );
+  
+  const togglePractitionerMode = () => {
+    setIsPractitionerMode(!isPractitionerMode);
+  };
+
+  return { isPractitionerMode, setIsPractitionerMode, togglePractitionerMode };
+}
+
+// ============================================
+// CLIENT PROFILES SYSTEM (v7)
+// ============================================
+
+export interface ClientProfile {
+  id: string;
+  name: string;
+  createdAt: string;
+  lastAccessed: string;
+  notes?: string;
+  color?: string;
+}
+
+export interface SessionNote {
+  id: string;
+  profileId: string;
+  date: string;
+  content: string;
+}
+
+const PROFILE_COLORS = [
+  "#3B82F6", // blue
+  "#10B981", // emerald
+  "#8B5CF6", // violet
+  "#F59E0B", // amber
+  "#EC4899", // pink
+  "#06B6D4", // cyan
+  "#84CC16", // lime
+  "#F97316", // orange
+];
+
+export function useClientProfiles() {
+  const [profiles, setProfiles] = useLocalStorage<ClientProfile[]>("life-lab-profiles", []);
+  const [activeProfileId, setActiveProfileId] = useLocalStorage<string | null>("life-lab-active-profile", null);
+  const [sessionNotes, setSessionNotes] = useLocalStorage<SessionNote[]>("life-lab-session-notes", []);
+
+  const addProfile = (name: string, notes?: string) => {
+    const colorIndex = profiles.length % PROFILE_COLORS.length;
+    const newProfile: ClientProfile = {
+      id: nanoid(),
+      name,
+      createdAt: new Date().toISOString(),
+      lastAccessed: new Date().toISOString(),
+      notes,
+      color: PROFILE_COLORS[colorIndex],
+    };
+    setProfiles([...profiles, newProfile]);
+    return newProfile.id;
+  };
+
+  const updateProfile = (id: string, updates: Partial<ClientProfile>) => {
+    setProfiles(profiles.map(p => 
+      p.id === id ? { ...p, ...updates, lastAccessed: new Date().toISOString() } : p
+    ));
+  };
+
+  const deleteProfile = (id: string) => {
+    setProfiles(profiles.filter(p => p.id !== id));
+    // Also delete associated data
+    deleteProfileData(id);
+    if (activeProfileId === id) {
+      setActiveProfileId(null);
+    }
+  };
+
+  const selectProfile = (id: string | null) => {
+    if (id) {
+      updateProfile(id, { lastAccessed: new Date().toISOString() });
+    }
+    setActiveProfileId(id);
+  };
+
+  const getActiveProfile = () => {
+    return profiles.find(p => p.id === activeProfileId) || null;
+  };
+
+  // Session notes for profiles
+  const addSessionNote = (profileId: string, content: string) => {
+    const note: SessionNote = {
+      id: nanoid(),
+      profileId,
+      date: new Date().toISOString(),
+      content,
+    };
+    setSessionNotes([note, ...sessionNotes]);
+    return note.id;
+  };
+
+  const getSessionNotes = (profileId: string) => {
+    return sessionNotes.filter(n => n.profileId === profileId);
+  };
+
+  const updateSessionNote = (noteId: string, content: string) => {
+    setSessionNotes(sessionNotes.map(n =>
+      n.id === noteId ? { ...n, content } : n
+    ));
+  };
+
+  const deleteSessionNote = (noteId: string) => {
+    setSessionNotes(sessionNotes.filter(n => n.id !== noteId));
+  };
+
+  // Delete all data associated with a profile
+  const deleteProfileData = (profileId: string) => {
+    // Remove session notes
+    setSessionNotes(sessionNotes.filter(n => n.profileId !== profileId));
+    
+    // Remove profile-specific localStorage data
+    const profileKeys = [
+      `life-lab-profile-${profileId}-manual`,
+      `life-lab-profile-${profileId}-cycles`,
+      `life-lab-profile-${profileId}-experiments`,
+      `life-lab-profile-${profileId}-body-factors`,
+      `life-lab-profile-${profileId}-protocols`,
+      `life-lab-profile-${profileId}-insights`,
+    ];
+    profileKeys.forEach(key => localStorage.removeItem(key));
+  };
+
+  return {
+    profiles,
+    activeProfileId,
+    addProfile,
+    updateProfile,
+    deleteProfile,
+    selectProfile,
+    getActiveProfile,
+    addSessionNote,
+    getSessionNotes,
+    updateSessionNote,
+    deleteSessionNote,
+  };
+}
+
+// Profile-scoped data hooks (v7)
+// These allow storing data per-profile instead of globally
+
+export function useProfileManual(profileId: string | null) {
+  const storageKey = profileId ? `life-lab-profile-${profileId}-manual` : 'life-lab-manual';
+  const [sections, setSections] = useLocalStorage<ManualSection[]>(storageKey, DEFAULT_MANUAL_SECTIONS);
+
+  const addSection = (title: string, content: string) => {
+    const newSection: ManualSection = {
+      id: nanoid(),
+      title,
+      content,
+      order: sections.length,
+      isCustom: true,
+    };
+    setSections([...sections, newSection]);
+  };
+
+  const updateSection = (id: string, updates: Partial<ManualSection>) => {
+    setSections(sections.map(s => s.id === id ? { ...s, ...updates } : s));
+  };
+
+  const deleteSection = (id: string) => {
+    setSections(sections.filter(s => s.id !== id));
+  };
+
+  return { sections, addSection, updateSection, deleteSection };
+}
+
+export function useProfileCycles(profileId: string | null) {
+  const storageKey = profileId ? `life-lab-profile-${profileId}-cycles` : 'life-lab-cycles';
+  const [rawCycles, setCycles] = useLocalStorage<Cycle[]>(storageKey, []);
+  
+  const cycles = rawCycles.map(c => ({
+    ...c,
+    date: typeof c.date === 'string' ? new Date(c.date) : c.date
+  }));
+
+  const addCycle = (cycleData: Omit<Cycle, "id" | "date">) => {
+    const newCycle: Cycle = {
+      ...cycleData,
+      id: nanoid(),
+      date: new Date(),
+    };
+    setCycles((prev) => [newCycle, ...prev]);
+    return newCycle.id;
+  };
+
+  return { cycles, addCycle };
+}
+
+export function useProfileProtocols(profileId: string | null) {
+  const storageKey = profileId ? `life-lab-profile-${profileId}-protocols` : 'life-lab-protocols';
+  const [protocols, setProtocols] = useLocalStorage<Protocol[]>(storageKey, DEFAULT_PROTOCOLS);
+  
+  return { protocols, setProtocols };
+}
+
+export function useProfileExperiments(profileId: string | null) {
+  const storageKey = profileId ? `life-lab-profile-${profileId}-experiments` : 'life-lab-experiments';
+  const [experiments, setExperiments] = useLocalStorage<Experiment[]>(storageKey, []);
+  
+  return { experiments, setExperiments };
+}

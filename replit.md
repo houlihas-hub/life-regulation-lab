@@ -1,368 +1,122 @@
 # Life Regulation Lab – Operating Manual Companion
 
 ## Overview
-A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
+A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
+
+**Important:** This tool is designed for self-coaching and awareness support. It is not intended for diagnosis or clinical treatment. All data remains local and private.
 
 ## Current State
-**Status:** Version 6 Complete - Customizable widget dashboard with plugin architecture
+**Status:** Version 7 Complete - Practitioner Mode with client profiles and session views
 **Last Updated:** January 31, 2026
-**App Version:** v6.0.0
+**App Version:** v7.0.0
 
-## Version 6 New Features
+## User Preferences
+- I prefer simple language.
+- I want iterative development.
+- Ask before making major changes.
+- I prefer detailed explanations.
+- Do not make changes to the folder `Z`.
+- Do not make changes to the file `Y`.
 
-### Custom Dashboard with Widgets
-- Fully customizable dashboard at `/` (replaces fixed layout)
-- Add, remove, and reorder widgets via simple controls
-- Widget grid with responsive sizing (small/medium/large/full-width)
-- Classic view still available at `/classic` route
+## Version 7 Features
 
-### Widget System (Plugin Architecture)
-- Widget registry pattern for extensibility
-- New widgets can be added without modifying core code
-- Built-in widgets:
-  - State Forecast: daily prediction with weather-style icons
-  - Body Factors: trackable sliders for sleep, food, hydration, etc.
-  - Capacity Meter: visual capacity percentage
-  - Quick Actions: TRACE/RESET/CLEAR shortcuts
-  - Suggestions: pattern-based gentle suggestions
-  - What Might Help: protocols and recent RESET actions
-  - Recent Shutdowns: latest cycle entries
-  - Experiments: active experiment stats
-  - Weekly Trends: shutdown count and recovery times
-  - Protocol Library: category counts and quick access
+### Practitioner Mode
+- Toggle in Settings to reveal extra tools for coaches, therapists, and support workers
+- When enabled, "Practitioner Tools" section appears in the sidebar
+- Enable/disable access to practitioner-specific views
+- Stored in localStorage for persistence
 
-### Performance Improvements
-- In-memory cache for localStorage reads
-- Debounced localStorage writes (300ms)
-- Optimized memo dependencies for pattern detection
-- Lazy widget rendering in grid
+### Client Profiles System
+- Create and manage multiple profiles, each with their own isolated data
+- Each profile has its own:
+  - Operating Manual (profile-scoped localStorage key)
+  - Cycle logs (TRACE/RESET/CLEAR)
+  - Experiments
+  - Protocols
+  - Body factor entries
+- Color-coded profile cards with creation/access dates
+- Delete profiles with confirmation (removes all associated data)
+- Note: User's own data remains in global keys; profiles are for client management
 
-### UI Polish (v6)
-- Consistent widget card styling with subtle borders
-- Mobile-first responsive grid layout
-- Clean spacing with 4-column grid on desktop
-- Widget controls appear on hover (non-intrusive)
-- Smooth fade-in animations for widget loading
+### Session View (/session/:profileId)
+- Dedicated view for working with one profile at a time
+- Key patterns summary: common triggers, internal states, what has helped
+- Recent entries (last 2 weeks of cycle activity)
+- Session notes system for practitioner observations
+- Add, edit, delete session notes with timestamps
+- Sidebar: Operating Manual preview, experiments status, protocol counts
 
-### Navigation Updates
-- New "Dashboard" nav item for customizable view
-- "Classic View" option for traditional layout
-- Updated sidebar with LayoutGrid icon
+### Export Summaries
+- Export session summary as Markdown text file from Session View
+- Includes: overview stats, key patterns, recent entries, session notes
+- Filename includes profile name and date
+- Contains disclaimer about tool purpose
 
-## Version 5 New Features
+### Self-Coaching Language
+- Clear messaging throughout UI that this is a self-coaching/collaboration tool
+- Disclaimer in Settings (Practitioner Mode card), Profiles page, Session View, and Dashboard
+- Not for diagnosis or clinical treatment
 
-### Pattern Memory System
-- Local-only pattern analysis engine (pattern-memory.ts)
-- Tracks recurring triggers with frequency and recovery times
-- Monitors action effectiveness with success rates
-- Identifies body factor correlations with shutdowns
-- Results stored in localStorage for performance
+## System Architecture
 
-### Adaptive Suggestions Engine
-- Rules-based suggestions for Dashboard, TRACE, RESET contexts
-- Priority-based styling (high=amber, medium=default, low=subtle)
-- Dismissible suggestion cards limited to 3 per view
-- Contextual suggestions based on current body factors and patterns
+### Core Functionality
+The application revolves around a **TRACE → RESET → CLEAR** cycle logging system for tracking dysregulation events. This core feature feeds into various analytical and self-management tools, including an **Operating Manual Builder**, **Experiment Tracker**, and **Protocol Library**.
 
-### Daily State Forecast
-- Gentle risk prediction on Dashboard (green/yellow/orange/red)
-- Contributing factors display with confidence scores
-- ND-friendly language: "steady", "gentle pace", "take care", "protect energy"
-- Weather-style icons for visual communication
+### Practitioner Mode Architecture
+A toggleable mode for coaches/therapists, enabling client profile management, dedicated session views, and exportable session summaries. Each client profile maintains its own isolated data (Operating Manual, cycle logs, experiments, protocols, body factors) stored with profile-scoped localStorage keys (`life-lab-profile-{id}-*`).
 
-### OM Auto-Update Helper (/om-update)
-- Detects stable patterns from cycle data
-- Suggests additions to Operating Manual sections:
-  - Patterns: recurring triggers
-  - Early Signs: body factor correlations
-  - Working Rules: effective actions
-  - Shutdown Profile: common states
-- One-click accept to add insights to OM
-- Expandable sections grouped by target
+### Customizable Dashboard
+Users can personalize their home screen with a grid-based widget system. Widgets provide quick access to features like **State Forecast**, **Body Factors**, **Capacity Meter**, and **Quick Actions**. This system is extensible, allowing for the addition of new widgets without altering core code.
 
-### Experiment Intelligence
-- Stats summary: active, completed, success rate, abandoned counts
-- Pattern-based experiment suggestions
-- Dismissible suggestion cards for new experiment ideas
-- Visual indicators for experiment status
+### Pattern Analysis & Adaptive Suggestions
+An in-browser pattern memory system analyzes recurring triggers, action effectiveness, and body factor correlations. This data powers an adaptive suggestions engine for contextual advice and an **OM Auto-Update Helper** that suggests insights to add to the Operating Manual.
 
-### Enhanced UI/UX (v5)
-- Subtle fade-in animations (respects reduced motion)
-- Improved focus states for accessibility
-- Smoother slider interactions
-- Card hover lift effects
-- Calm loading skeleton animations
+### Data Visualization & Insights
+The application includes rich visualization tools such as a **Shutdown Timeline**, **Shutdown Calendar**, and **Capacity Map**. It also features **Weekly Reviews**, **Monthly Reflections**, and an **Insight Generator** to consolidate and apply learnings.
 
-## Version 4 New Features
-
-### PWA Support (Installable App)
-- Full Progressive Web App with manifest.json
-- Service worker with cache-first strategy for offline use
-- Installable on iOS/Android devices
-- App icons in multiple sizes (192x192, 512x512)
-- Standalone display mode
-
-### Mobile-First Design
-- Touch-friendly tap targets (44px minimum)
-- Responsive layout with mobile breakpoints
-- Safe area padding for notched devices
-- Smooth scrolling with -webkit-overflow-scrolling
-- Dynamic viewport height (dvh) support
-
-### Enhanced Security
-- Optional password lock (session-based)
-- Password stored in localStorage, unlock state in sessionStorage
-- Lock screen with simple password entry
-
-### Stability & Error Handling
-- ErrorBoundary wrapping entire app
-- PageErrorBoundary for graceful page errors
-- LoadingSpinner component for async states
-
-### Contact & Support
-- Contact page with email/website links
-- Report issue functionality with message saving
-- Version number displayed in Settings
-
-### Accessibility Improvements
-- Reduced motion support (@prefers-reduced-motion)
-- High contrast theme option
-- Touch-friendly slider controls
-
-## Core Features
-
-### 1. Daily Dashboard (Home)
-- Today's date display
-- Quick-log buttons for TRACE, RESET, CLEAR
-- Body-factor sliders (sleep, food, hydration, sensory load, social load)
-- Real-time capacity estimate indicator (percentage)
-- "What Might Help Right Now" panel with quick protocols and recent RESET actions
-- All inputs autosave automatically
-
-### 2. Operating Manual Builder
-- Pre-populated with 6 default sections: Patterns, Early Signs, Shutdown Profile, Aftermath Needs, Re-Entry Plan, Working Rules
-- Add custom sections
-- Edit/delete sections (custom sections only)
-- Insights can be added from Weekly Review, Monthly Reflection, and Insight Generator
-- Auto-saves to localStorage
-
-### 3. TRACE → RESET → CLEAR Cycle Logging
-A 3-step wizard for tracking dysregulation events:
-- **TRACE**: Trigger, State, Early Signs, Body Factors, Tags
-- **RESET**: Stabilising Action, What Helped, What Didn't, Recovery Duration
-  - **Protocol Suggestions**: Suggests relevant protocols based on trigger, state, past success, and body-factor context
-- **CLEAR**: Re-entry Conditions, Returned To, Key Insights
-
-### 4. Shutdown Timeline
-- Visual timeline of all TRACE → RESET → CLEAR cycles
-- Color-coded severity indicators (high/moderate/low impact)
-- Shows trigger, state, recovery duration, and tags
-- Click entries to open full detail modal
-
-### 5. Experiment Tracker
-- Create experiments with hypothesis, steps, duration
-- Track status: active, completed, abandoned
-- Record results and insights
-- Completed experiments show in Weekly Review
-
-### 6. Protocol Library
-- Store and organize RESET actions
-- Store grounding steps
-- Store sensory strategies
-- Store "If X then Y" rules
-- Tag protocols for easy filtering
-- Link protocols to cycle entries (tracks usage)
-- Tabs for category filtering
-
-### 7. History Page
-- View all cycle logs
-- Search by trigger, state, or tags
-- Expandable entries
-
-### 8. Weekly Review
-- Auto-generated weekly summary
-- Number of cycles this week
-- Most common triggers (top 3)
-- Most common states (top 3)
-- Average recovery time
-- Most used RESET actions
-- Insights extracted from CLEAR entries
-- Completed experiments
-- "Add to OM" button for each insight
-
-### 9. Monthly Reflection (NEW - v3)
-- Auto-generated monthly summary
-- Shutdown count, average recovery time
-- Common triggers (top 5)
-- Top RESET actions
-- Key insights from cycles
-- Experiment outcomes
-- OM changes tracking
-- "Send to OM" buttons for each section
-
-### 10. Shutdown Calendar (NEW - v3)
-- Full calendar view showing shutdown days
-- Color-coded by severity (1, 2, 3+ shutdowns)
-- Body-factor overlay toggle (shows capacity %)
-- Click any day to view full cycle details
-- Month navigation
-- Monthly summary stats
-
-### 11. Capacity Map (NEW - v3)
-- Visual capacity dashboard showing:
-  - Baseline capacity (7-day average)
-  - Current capacity (today)
-  - Available capacity (after load)
-  - Active load indicator
-  - Recovery status (Recovering, Stable, Rested)
-- 14-day trend chart with shutdowns overlay
-- Correlation insights section
-
-### 12. Correlation Analysis (NEW - v3)
-- Automatic pattern detection:
-  - Sleep vs shutdowns correlation
-  - Sensory load vs recovery time
-  - Social load vs shutdown frequency
-  - Hydration vs shutdown correlation
-- Strength indicators (Strong, Moderate, Weak)
-- Displayed in Capacity Map page
-
-### 13. Insight Generator (NEW - v3)
-- Central hub for all insights
-- Collects from: CLEAR entries, experiments, weekly/monthly reviews
-- Auto-generates review insights from current period stats
-- Four filter tabs: All, Cycles, Experiments, Reviews
-- Route insights to specific OM sections with one click
-- Tracks pending vs processed insights
-- Stable sourceId conventions: weekly-YYYY-Wxx-*, monthly-YYYY-MM-*
-
-### 14. Protocol Suggestions (NEW - v3)
-- During RESET step, suggests relevant protocols based on:
-  - Past success (linked cycles)
-  - Trigger/state matching
-  - Body-factor context (high sensory → sensory protocols)
-  - Category priority
-- One-click "Use" to add to What Helped
-- Tracks which protocols were used per cycle
-
-### 15. Pattern Analysis
-Enhanced with multiple visualizations:
-- Shutdown frequency over last 14 days (area chart)
-- Top triggers (horizontal bar chart)
-- Internal states distribution (pie chart)
-- Recovery time trends (line chart)
-- Most effective RESET actions (bar chart)
-- Body factor trends (multi-line chart)
-
-### 16. Body Factor Tracker
-- Daily logging of: sleep, food, hydration, sensory load, social load
-- Integrates with Daily Dashboard (autosaves)
-- Trends visible in Pattern Analysis
-- Overlays on Shutdown Calendar
-
-### 17. Settings
-- Three theme options: Calm Light, Dark Mode, High Contrast
-- Export all data (JSON)
-- Import data from backup
-- Reset all data (with confirmation)
-
-## Tech Stack
-- React + TypeScript
-- Wouter for routing
-- TailwindCSS for styling
-- Recharts for data visualization
-- Framer Motion for animations
-- date-fns for date handling
-- localStorage for all data persistence
-
-## Data Storage
-All data stored in localStorage with these keys:
-- `life-lab-manual` - Operating manual sections
-- `life-lab-cycles` - TRACE/RESET/CLEAR cycle logs
-- `life-lab-experiments` - Experiments
-- `life-lab-body-factors` - Body factor daily entries
-- `life-lab-protocols` - Protocol library
-- `life-lab-insights` - Insight inbox entries
-- `life-lab-theme` - Theme preference
-- `life-lab-sidebar-collapsed` - Sidebar state
+### Technical Implementation
+- **PWA Support**: The application is a Progressive Web App (PWA), enabling offline use and installation on mobile devices.
+- **Mobile-First Design**: Responsive layouts and touch-friendly interfaces ensure usability across devices.
+- **Enhanced Security**: Optional session-based password lock for data privacy.
+- **UI/UX**: Emphasizes an ND-friendly design with calm, low-clutter interfaces, three theme options (Calm Light, Dark Mode, High Contrast), large spacing, and minimal, subtle animations. Accessibility features include reduced motion support and improved focus states.
+- **Performance**: Utilizes in-memory caching for localStorage reads, debounced writes, and optimized memo dependencies.
+- **Error Handling**: Implements `ErrorBoundary` and `PageErrorBoundary` for robust error management.
 
 ## Routes
-- `/` - Daily Dashboard (home) - with State Forecast and Suggestions (v5)
+
+### Main Routes
+- `/` - Custom Dashboard (widget-based)
+- `/classic` - Classic Dashboard (fixed layout)
 - `/manual` - Operating Manual
-- `/cycle/new` - New Cycle Log (3-step form)
+- `/cycle/new` - New Cycle Entry (TRACE/RESET/CLEAR)
 - `/timeline` - Shutdown Timeline
-- `/experiments` - Experiment Tracker - with Intelligence features (v5)
-- `/protocols` - Protocol Library
 - `/history` - Cycle History
-- `/weekly-review` - Weekly Review
-- `/monthly-reflection` - Monthly Reflection (v3)
-- `/calendar` - Shutdown Calendar (v3)
-- `/capacity-map` - Capacity Map (v3)
-- `/insight-generator` - Insight Generator (v3)
-- `/om-update` - OM Auto-Update Helper (v5)
-- `/insights` - Insight Inbox (legacy)
+- `/experiments` - Experiments Tracker
+- `/protocols` - Protocol Library
+- `/settings` - Settings & Preferences
+- `/contact` - Contact Page
+
+### Analysis Routes
 - `/analysis` - Pattern Analysis
-- `/settings` - Settings
-- `/contact` - Contact & Support
+- `/weekly-review` - Weekly Review
+- `/monthly-reflection` - Monthly Reflection
+- `/insight-generator` - Insight Generator
+- `/om-update` - OM Auto-Update Helper
 
-## Design Philosophy
-- **ND-friendly**: Calm, predictable, low-clutter interface
-- **Three theme options**: Light (calm), Dark, High Contrast
-- **High contrast**: Readable text with clear hierarchy
-- **Large spacing**: Generous padding and margins
-- **Minimal animations**: Subtle transitions that don't distract
-- **Collapsible sidebar**: Maximize space when needed
-- **Mobile responsive**: Works on all screen sizes
+### Visualization Routes
+- `/calendar` - Shutdown Calendar
+- `/capacity-map` - Capacity Map
 
-## Sidebar Navigation
-Collapsible sidebar with icons and labels:
-- **Main**: Daily Check-In, Operating Manual, Cycle Log, Timeline, Experiments, Protocols
-- **Review & Analysis**: History, Weekly Review, Monthly Reflection, Insight Generator, Pattern Analysis
-- **Visualizations**: Shutdown Calendar, Capacity Map
-- **Footer**: Settings
+### Practitioner Routes (v7)
+- `/profiles` - Client Profiles Management (Practitioner Mode only)
+- `/session/:profileId` - Individual Session View
 
-## Data Hooks (use-data.ts)
-- `useManual()` - Operating manual sections CRUD
-- `useCycles()` - Cycle logs CRUD
-- `useExperiments()` - Experiments CRUD
-- `useBodyFactors()` - Body factor entries with getOrCreateTodayEntry
-- `useProtocols()` - Protocol library with category filtering
-- `useInsights()` - Insight tracking with source processing
-- `useSettings()` - Theme and preferences
-- `useWeeklyReview()` - Weekly stats aggregation
-- `useMonthlyReview()` - Monthly stats aggregation (v3)
-- `useCorrelationAnalysis()` - Pattern correlations (v3)
-- `useCapacityMap()` - Capacity calculations (v3)
-- `useProtocolSuggestions()` - Smart protocol recommendations (v3)
-
-## Project Structure
-```
-client/src/
-├── components/
-│   ├── AppSidebar.tsx     # Shadcn sidebar with navigation
-│   ├── CycleForm.tsx      # TRACE/RESET/CLEAR wizard with protocol suggestions
-│   └── ui/                # Shadcn components
-├── hooks/
-│   ├── use-data.ts        # All data hooks including v3/v5 utilities
-│   └── use-local-storage.ts
-├── lib/
-│   ├── pattern-memory.ts      # Pattern analysis engine (v5)
-│   └── adaptive-suggestions.ts # Suggestions generator (v5)
-├── pages/
-│   ├── DailyDashboard.tsx
-│   ├── Manual.tsx
-│   ├── Timeline.tsx
-│   ├── Experiments.tsx
-│   ├── Protocols.tsx
-│   ├── History.tsx
-│   ├── WeeklyReview.tsx
-│   ├── MonthlyReflection.tsx  (v3)
-│   ├── ShutdownCalendar.tsx   (v3)
-│   ├── CapacityMap.tsx        (v3)
-│   ├── InsightGenerator.tsx   (v3)
-│   ├── OMAutoUpdate.tsx       (v5)
-│   ├── InsightInbox.tsx
-│   ├── Analysis.tsx
-│   └── Settings.tsx
-└── App.tsx
-```
+## External Dependencies
+- **React**: Frontend JavaScript library.
+- **TypeScript**: Typed superset of JavaScript.
+- **Wouter**: Small routing library.
+- **TailwindCSS**: Utility-first CSS framework for styling.
+- **Recharts**: Charting library for data visualization.
+- **Framer Motion**: Animation library.
+- **date-fns**: JavaScript date utility library.
+- **localStorage**: Browser API for all client-side data persistence.

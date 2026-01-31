@@ -33,6 +33,8 @@ import ShutdownCalendar from "@/pages/ShutdownCalendar";
 import CapacityMap from "@/pages/CapacityMap";
 import InsightGenerator from "@/pages/InsightGenerator";
 import OMAutoUpdate from "@/pages/OMAutoUpdate";
+import ClientProfiles from "@/pages/ClientProfiles";
+import SessionView from "@/pages/SessionView";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -55,6 +57,8 @@ function Router() {
       <Route path="/capacity-map" component={CapacityMap} />
       <Route path="/insight-generator" component={InsightGenerator} />
       <Route path="/om-update" component={OMAutoUpdate} />
+      <Route path="/profiles" component={ClientProfiles} />
+      <Route path="/session/:profileId" component={SessionView} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
