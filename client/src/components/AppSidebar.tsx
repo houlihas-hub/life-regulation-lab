@@ -50,6 +50,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { usePractitionerMode } from "@/hooks/use-data";
 
@@ -112,6 +113,14 @@ const PRACTITIONER_ITEMS = [
 export function AppSidebar() {
   const [location] = useLocation();
   const { isPractitionerMode } = usePractitionerMode();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  // Close mobile drawer when navigating
+  const handleNavClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -140,7 +149,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '') || 'dashboard'}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -166,7 +175,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '')}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -192,7 +201,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '')}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -218,7 +227,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '')}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -244,7 +253,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '')}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -270,7 +279,7 @@ export function AppSidebar() {
                       tooltip={item.label}
                       data-testid={`nav-${item.href.replace(/\//g, '')}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleNavClick}>
                         <item.icon className="w-4 h-4" />
                         <span>{item.label}</span>
                       </Link>
@@ -297,7 +306,7 @@ export function AppSidebar() {
                         tooltip={item.label}
                         data-testid={`nav-${item.href.replace(/\//g, '')}`}
                       >
-                        <Link href={item.href}>
+                        <Link href={item.href} onClick={handleNavClick}>
                           <item.icon className="w-4 h-4" />
                           <span>{item.label}</span>
                         </Link>
@@ -320,7 +329,7 @@ export function AppSidebar() {
               tooltip="Subscription"
               data-testid="nav-subscription"
             >
-              <Link href="/subscription">
+              <Link href="/subscription" onClick={handleNavClick}>
                 <Crown className="w-4 h-4" />
                 <span>Subscription</span>
               </Link>
@@ -333,7 +342,7 @@ export function AppSidebar() {
               tooltip="Contact"
               data-testid="nav-contact"
             >
-              <Link href="/contact">
+              <Link href="/contact" onClick={handleNavClick}>
                 <Mail className="w-4 h-4" />
                 <span>Contact</span>
               </Link>
@@ -346,7 +355,7 @@ export function AppSidebar() {
               tooltip="Settings"
               data-testid="nav-settings"
             >
-              <Link href="/settings">
+              <Link href="/settings" onClick={handleNavClick}>
                 <Settings className="w-4 h-4" />
                 <span>Settings</span>
               </Link>
