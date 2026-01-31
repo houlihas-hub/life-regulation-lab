@@ -55,6 +55,41 @@ export interface Insight {
   omSectionId?: string;
 }
 
+// Template - reusable layouts for protocols, experiments, reflections, dashboards
+export type TemplateType = 'protocol' | 'experiment' | 'reflection' | 'dashboard';
+
+export interface Template {
+  id: string;
+  name: string;
+  description: string;
+  type: TemplateType;
+  content: Record<string, unknown>; // Flexible JSON structure for template data
+  tags: string[];
+  isBuiltIn: boolean; // True for default templates, false for user-created
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+// Protocol Pack - bundled set of protocols that can be enabled/disabled
+export interface ProtocolPack {
+  id: string;
+  name: string;
+  description: string;
+  author: string;
+  version: string;
+  protocols: Protocol[];
+  tags: string[];
+  isEnabled: boolean;
+  isBuiltIn: boolean; // True for default packs
+  isEditable: boolean; // False for built-in, true for cloned/user packs
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+  // Future fields for selling/licensing
+  license?: 'free' | 'personal' | 'commercial';
+  price?: number;
+  sourcePackId?: string; // Reference to original pack if cloned
+}
+
 // ============================================
 // DEFAULT DATA
 // ============================================
@@ -73,6 +108,107 @@ const DEFAULT_PROTOCOLS: Protocol[] = [
   { id: "p2", title: "Cold Water Reset", category: "reset", content: "Splash cold water on face or hold ice cubes. Activates dive reflex.", tags: ["physical", "quick"], linkedCycleIds: [], createdAt: new Date() },
   { id: "p3", title: "Noise Reduction", category: "sensory", content: "Put on noise-cancelling headphones or earplugs. Move to quiet space.", tags: ["auditory", "overload"], linkedCycleIds: [], createdAt: new Date() },
   { id: "p4", title: "If Overwhelmed -> Weighted Blanket", category: "rule", content: "When feeling overwhelmed, immediately use weighted blanket for 10 minutes.", tags: ["shutdown", "pressure"], linkedCycleIds: [], createdAt: new Date() },
+];
+
+const DEFAULT_TEMPLATES: Template[] = [
+  {
+    id: "tpl-1",
+    name: "Quick Reset Protocol",
+    description: "A simple template for creating fast regulation protocols",
+    type: "protocol",
+    content: {
+      category: "reset",
+      structure: ["What triggers this?", "First step", "Recovery check"],
+      estimatedTime: "2-5 minutes"
+    },
+    tags: ["quick", "reset"],
+    isBuiltIn: true,
+    createdAt: new Date()
+  },
+  {
+    id: "tpl-2",
+    name: "Weekly Experiment",
+    description: "Template for testing new strategies over a week",
+    type: "experiment",
+    content: {
+      duration: "7 days",
+      checkpoints: ["Day 1", "Day 3", "Day 7"],
+      questions: ["What am I testing?", "How will I measure success?", "What's my backup plan?"]
+    },
+    tags: ["experiment", "weekly"],
+    isBuiltIn: true,
+    createdAt: new Date()
+  },
+  {
+    id: "tpl-3",
+    name: "Daily Reflection",
+    description: "Simple daily check-in template",
+    type: "reflection",
+    content: {
+      prompts: ["How do I feel right now?", "What helped today?", "What was hard?", "One thing I learned"],
+      timeEstimate: "5-10 minutes"
+    },
+    tags: ["daily", "reflection"],
+    isBuiltIn: true,
+    createdAt: new Date()
+  },
+];
+
+const DEFAULT_PROTOCOL_PACKS: ProtocolPack[] = [
+  {
+    id: "pack-starter",
+    name: "Starter Pack",
+    description: "Essential regulation strategies for getting started",
+    author: "Life Lab",
+    version: "1.0",
+    protocols: [
+      { id: "sp-1", title: "Deep Breathing 4-7-8", category: "grounding", content: "Breathe in for 4 counts, hold for 7, exhale for 8. Repeat 3 times.", tags: ["breathing", "calm"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "sp-2", title: "Body Scan Check", category: "grounding", content: "Close eyes. Notice tension in head, shoulders, stomach, hands. Breathe into each area.", tags: ["body", "awareness"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "sp-3", title: "Safe Place Visualization", category: "reset", content: "Picture your safest, calmest place. Notice colors, sounds, textures. Stay there 2 minutes.", tags: ["visual", "calm"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["beginner", "essential"],
+    isEnabled: true,
+    isBuiltIn: true,
+    isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
+  {
+    id: "pack-sensory",
+    name: "Sensory Toolkit",
+    description: "Strategies for managing sensory overload and seeking regulation",
+    author: "Life Lab",
+    version: "1.0",
+    protocols: [
+      { id: "st-1", title: "Dim the Lights", category: "sensory", content: "Reduce visual input: dim lights, close blinds, or use sunglasses indoors.", tags: ["visual", "overload"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "st-2", title: "Pressure Input", category: "sensory", content: "Apply deep pressure: weighted blanket, tight hug, or press hands together hard.", tags: ["proprioceptive", "calming"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "st-3", title: "White Noise Shield", category: "sensory", content: "Use white noise, brown noise, or familiar music to block unpredictable sounds.", tags: ["auditory", "masking"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["sensory", "overload"],
+    isEnabled: false,
+    isBuiltIn: true,
+    isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
+  {
+    id: "pack-work",
+    name: "Workplace Survival",
+    description: "Discreet strategies for managing dysregulation at work",
+    author: "Life Lab",
+    version: "1.0",
+    protocols: [
+      { id: "wp-1", title: "Bathroom Break Reset", category: "reset", content: "Excuse yourself. Cold water on wrists. 5 slow breaths. Return when ready.", tags: ["discreet", "quick"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "wp-2", title: "Meeting Buffer", category: "rule", content: "Block 10 minutes before and after meetings for transition time.", tags: ["scheduling", "prevention"], linkedCycleIds: [], createdAt: new Date() },
+      { id: "wp-3", title: "Desk Grounding", category: "grounding", content: "Feel feet on floor, hands on desk. Name 3 objects you see. Slow exhale.", tags: ["discreet", "grounding"], linkedCycleIds: [], createdAt: new Date() },
+    ],
+    tags: ["work", "discreet"],
+    isEnabled: false,
+    isBuiltIn: true,
+    isEditable: false,
+    license: "free",
+    createdAt: new Date()
+  },
 ];
 
 // ============================================
@@ -1485,5 +1621,194 @@ export function useSubscription() {
     getNextTier,
     setSubscription,
     tierInfo: TIER_INFO,
+  };
+}
+
+// ============================================
+// TEMPLATES HOOK
+// ============================================
+
+export function useTemplates() {
+  const [rawTemplates, setTemplates] = useLocalStorage<Template[]>("life-lab-templates", DEFAULT_TEMPLATES);
+
+  const templates = rawTemplates.map(t => ({
+    ...t,
+    createdAt: typeof t.createdAt === 'string' ? new Date(t.createdAt) : t.createdAt,
+    updatedAt: t.updatedAt ? (typeof t.updatedAt === 'string' ? new Date(t.updatedAt) : t.updatedAt) : undefined,
+  }));
+
+  const addTemplate = (data: Omit<Template, 'id' | 'createdAt' | 'isBuiltIn'>) => {
+    const newTemplate: Template = {
+      ...data,
+      id: nanoid(),
+      isBuiltIn: false,
+      createdAt: new Date(),
+    };
+    setTemplates([...rawTemplates, newTemplate]);
+    return newTemplate.id;
+  };
+
+  const updateTemplate = (id: string, updates: Partial<Template>) => {
+    setTemplates(rawTemplates.map(t => 
+      t.id === id ? { ...t, ...updates, updatedAt: new Date() } : t
+    ));
+  };
+
+  const deleteTemplate = (id: string) => {
+    const template = rawTemplates.find(t => t.id === id);
+    if (template?.isBuiltIn) return; // Don't delete built-in templates
+    setTemplates(rawTemplates.filter(t => t.id !== id));
+  };
+
+  const cloneTemplate = (id: string, newName: string) => {
+    const original = rawTemplates.find(t => t.id === id);
+    if (!original) return null;
+    
+    const cloned: Template = {
+      ...original,
+      id: nanoid(),
+      name: newName,
+      isBuiltIn: false,
+      createdAt: new Date(),
+    };
+    setTemplates([...rawTemplates, cloned]);
+    return cloned.id;
+  };
+
+  const getTemplatesByType = (type: TemplateType) => {
+    return templates.filter(t => t.type === type);
+  };
+
+  return {
+    templates,
+    addTemplate,
+    updateTemplate,
+    deleteTemplate,
+    cloneTemplate,
+    getTemplatesByType,
+  };
+}
+
+// ============================================
+// PROTOCOL PACKS HOOK
+// ============================================
+
+export function useProtocolPacks() {
+  const [rawPacks, setPacks] = useLocalStorage<ProtocolPack[]>("life-lab-protocol-packs", DEFAULT_PROTOCOL_PACKS);
+
+  const packs = rawPacks.map(p => ({
+    ...p,
+    createdAt: typeof p.createdAt === 'string' ? new Date(p.createdAt) : p.createdAt,
+    updatedAt: p.updatedAt ? (typeof p.updatedAt === 'string' ? new Date(p.updatedAt) : p.updatedAt) : undefined,
+    protocols: p.protocols.map(proto => ({
+      ...proto,
+      createdAt: typeof proto.createdAt === 'string' ? new Date(proto.createdAt) : proto.createdAt,
+    })),
+  }));
+
+  const enabledPacks = packs.filter(p => p.isEnabled);
+  
+  // Get all protocols from enabled packs (for use in Protocol Library)
+  const enabledPackProtocols = enabledPacks.flatMap(p => p.protocols);
+
+  const addPack = (data: Omit<ProtocolPack, 'id' | 'createdAt' | 'isBuiltIn' | 'isEditable'>) => {
+    const newPack: ProtocolPack = {
+      ...data,
+      id: nanoid(),
+      isBuiltIn: false,
+      isEditable: true,
+      createdAt: new Date(),
+    };
+    setPacks([...rawPacks, newPack]);
+    return newPack.id;
+  };
+
+  const updatePack = (id: string, updates: Partial<ProtocolPack>) => {
+    setPacks(rawPacks.map(p => 
+      p.id === id ? { ...p, ...updates, updatedAt: new Date() } : p
+    ));
+  };
+
+  const deletePack = (id: string) => {
+    const pack = rawPacks.find(p => p.id === id);
+    if (pack?.isBuiltIn) return; // Don't delete built-in packs
+    setPacks(rawPacks.filter(p => p.id !== id));
+  };
+
+  const togglePack = (id: string) => {
+    setPacks(rawPacks.map(p => 
+      p.id === id ? { ...p, isEnabled: !p.isEnabled } : p
+    ));
+  };
+
+  const clonePack = (id: string, newName: string) => {
+    const original = rawPacks.find(p => p.id === id);
+    if (!original) return null;
+    
+    const cloned: ProtocolPack = {
+      ...original,
+      id: nanoid(),
+      name: newName,
+      isBuiltIn: false,
+      isEditable: true,
+      sourcePackId: original.id,
+      protocols: original.protocols.map(proto => ({
+        ...proto,
+        id: nanoid(), // Give each protocol a new ID
+      })),
+      createdAt: new Date(),
+    };
+    setPacks([...rawPacks, cloned]);
+    return cloned.id;
+  };
+
+  const addProtocolToPack = (packId: string, protocol: Omit<Protocol, 'id' | 'createdAt'>) => {
+    const pack = rawPacks.find(p => p.id === packId);
+    if (!pack || !pack.isEditable) return;
+    
+    const newProtocol: Protocol = {
+      ...protocol,
+      id: nanoid(),
+      createdAt: new Date(),
+    };
+    
+    updatePack(packId, {
+      protocols: [...pack.protocols, newProtocol],
+    });
+    return newProtocol.id;
+  };
+
+  const removeProtocolFromPack = (packId: string, protocolId: string) => {
+    const pack = rawPacks.find(p => p.id === packId);
+    if (!pack || !pack.isEditable) return;
+    
+    updatePack(packId, {
+      protocols: pack.protocols.filter(p => p.id !== protocolId),
+    });
+  };
+
+  const updateProtocolInPack = (packId: string, protocolId: string, updates: Partial<Protocol>) => {
+    const pack = rawPacks.find(p => p.id === packId);
+    if (!pack || !pack.isEditable) return;
+    
+    updatePack(packId, {
+      protocols: pack.protocols.map(p => 
+        p.id === protocolId ? { ...p, ...updates } : p
+      ),
+    });
+  };
+
+  return {
+    packs,
+    enabledPacks,
+    enabledPackProtocols,
+    addPack,
+    updatePack,
+    deletePack,
+    togglePack,
+    clonePack,
+    addProtocolToPack,
+    removeProtocolFromPack,
+    updateProtocolInPack,
   };
 }
