@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useMonthlyReview, useManual, useInsights } from "@/hooks/use-data";
+import { useMonthlyReview, useManual, useInsights, useSubscription } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { PaywallGate } from "@/components/PaywallGate";
 import { format } from "date-fns";
 import { 
   Calendar, 
@@ -21,6 +22,11 @@ import {
 } from "lucide-react";
 
 export default function MonthlyReflection() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('monthly_reflection')) {
+    return <PaywallGate featureId="monthly_reflection"><div /></PaywallGate>;
+  }
   const { getMonthlyStats } = useMonthlyReview();
   const { sections, appendToSection } = useManual();
   const { addInsight } = useInsights();

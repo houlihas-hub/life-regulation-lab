@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
-import { useInsights, useCycles, useExperiments, useManual, useMonthlyReview, useWeeklyReview } from "@/hooks/use-data";
+import { useInsights, useCycles, useExperiments, useManual, useMonthlyReview, useWeeklyReview, useSubscription } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PaywallGate } from "@/components/PaywallGate";
 import { format, startOfWeek, getWeek, getYear } from "date-fns";
 import { 
   Lightbulb, 
@@ -44,6 +45,12 @@ function getMonthId(date: Date): string {
 }
 
 export default function InsightGenerator() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('insight_generator')) {
+    return <PaywallGate featureId="insight_generator"><div /></PaywallGate>;
+  }
+  
   const { insights, addInsight, isSourceProcessed } = useInsights();
   const { cycles } = useCycles();
   const { experiments } = useExperiments();

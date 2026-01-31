@@ -1,6 +1,7 @@
-import { useCapacityMap, useCorrelationAnalysis } from "@/hooks/use-data";
+import { useCapacityMap, useCorrelationAnalysis, useSubscription } from "@/hooks/use-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PaywallGate } from "@/components/PaywallGate";
 import { 
   Battery, 
   BatteryLow, 
@@ -28,6 +29,11 @@ import {
 } from "recharts";
 
 export default function CapacityMap() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('capacity_map')) {
+    return <PaywallGate featureId="capacity_map"><div /></PaywallGate>;
+  }
   const { getCapacityData } = useCapacityMap();
   const { getCorrelations } = useCorrelationAnalysis();
 

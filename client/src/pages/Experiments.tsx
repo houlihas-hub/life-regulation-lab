@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useExperiments, useAdaptiveSuggestions } from "@/hooks/use-data";
+import { useExperiments, useAdaptiveSuggestions, useSubscription } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,10 +7,16 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { PaywallGate } from "@/components/PaywallGate";
 import { Plus, CheckCircle2, XCircle, FlaskConical, Clock, Lightbulb, TrendingUp, X, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
 export default function Experiments() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('experiments')) {
+    return <PaywallGate featureId="experiments"><div /></PaywallGate>;
+  }
   const { experiments, addExperiment, updateExperiment } = useExperiments();
   const { getExperimentSuggestions } = useAdaptiveSuggestions();
   const [isOpen, setIsOpen] = useState(false);

@@ -1,5 +1,6 @@
-import { useCycles, useBodyFactors } from "@/hooks/use-data";
+import { useCycles, useBodyFactors, useSubscription } from "@/hooks/use-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PaywallGate } from "@/components/PaywallGate";
 import { 
   BarChart, 
   Bar, 
@@ -19,6 +20,11 @@ import {
 import { format, subDays, startOfDay } from "date-fns";
 
 export default function Analysis() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('pattern_analysis')) {
+    return <PaywallGate featureId="pattern_analysis"><div /></PaywallGate>;
+  }
   const { cycles } = useCycles();
   const { entries: bodyFactors } = useBodyFactors();
 

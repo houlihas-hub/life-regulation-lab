@@ -1144,3 +1144,346 @@ export function useProfileExperiments(profileId: string | null) {
   
   return { experiments, setExperiments };
 }
+
+// ============================================
+// SUBSCRIPTION TIER SYSTEM (v8)
+// ============================================
+
+export type SubscriptionTier = 'free' | 'core' | 'premium' | 'practitioner';
+
+export interface SubscriptionInfo {
+  tier: SubscriptionTier;
+  startedAt: string;
+  expiresAt?: string;
+  isTrialing?: boolean;
+  trialEndsAt?: string;
+}
+
+// Feature definitions with tier requirements
+export type FeatureId = 
+  | 'operating_manual'
+  | 'cycle_logging'
+  | 'basic_protocols'
+  | 'body_factors'
+  | 'timeline'
+  | 'history'
+  | 'experiments'
+  | 'pattern_analysis'
+  | 'weekly_review'
+  | 'monthly_reflection'
+  | 'insight_generator'
+  | 'om_auto_update'
+  | 'shutdown_calendar'
+  | 'capacity_map'
+  | 'custom_dashboard'
+  | 'advanced_protocols'
+  | 'data_export'
+  | 'practitioner_mode'
+  | 'client_profiles'
+  | 'session_views'
+  | 'unlimited_profiles';
+
+// Tier information for display
+export const TIER_INFO: Record<SubscriptionTier, {
+  name: string;
+  description: string;
+  color: string;
+  features: string[];
+  price?: string;
+}> = {
+  free: {
+    name: 'Free',
+    description: 'Basic self-regulation tools',
+    color: '#6B7280',
+    features: [
+      'Operating Manual (3 sections)',
+      'Cycle logging (TRACE/RESET/CLEAR)',
+      'Basic protocols (5 included)',
+      'Body factors tracking',
+      'Timeline view',
+      'History view',
+    ],
+  },
+  core: {
+    name: 'Core',
+    description: 'Enhanced insights and tracking',
+    color: '#3B82F6',
+    price: '$5/month',
+    features: [
+      'Everything in Free',
+      'Unlimited Operating Manual sections',
+      'Experiments tracker',
+      'Pattern analysis',
+      'Weekly review',
+      'Shutdown calendar',
+      'Unlimited protocols',
+    ],
+  },
+  premium: {
+    name: 'Premium',
+    description: 'Full toolkit for deep self-work',
+    color: '#8B5CF6',
+    price: '$12/month',
+    features: [
+      'Everything in Core',
+      'Monthly reflection',
+      'Insight generator',
+      'OM auto-update suggestions',
+      'Capacity map',
+      'Custom dashboard widgets',
+      'Data export',
+    ],
+  },
+  practitioner: {
+    name: 'Practitioner',
+    description: 'For coaches, therapists, and support workers',
+    color: '#10B981',
+    price: '$25/month',
+    features: [
+      'Everything in Premium',
+      'Practitioner mode',
+      'Client profiles (unlimited)',
+      'Session views',
+      'Session notes',
+      'Export session summaries',
+    ],
+  },
+};
+
+// Feature to minimum tier mapping
+const FEATURE_TIERS: Record<FeatureId, SubscriptionTier> = {
+  operating_manual: 'free',
+  cycle_logging: 'free',
+  basic_protocols: 'free',
+  body_factors: 'free',
+  timeline: 'free',
+  history: 'free',
+  experiments: 'core',
+  pattern_analysis: 'core',
+  weekly_review: 'core',
+  shutdown_calendar: 'core',
+  advanced_protocols: 'core',
+  monthly_reflection: 'premium',
+  insight_generator: 'premium',
+  om_auto_update: 'premium',
+  capacity_map: 'premium',
+  custom_dashboard: 'premium',
+  data_export: 'premium',
+  practitioner_mode: 'practitioner',
+  client_profiles: 'practitioner',
+  session_views: 'practitioner',
+  unlimited_profiles: 'practitioner',
+};
+
+// Tier hierarchy for comparison
+const TIER_ORDER: SubscriptionTier[] = ['free', 'core', 'premium', 'practitioner'];
+
+export function getTierLevel(tier: SubscriptionTier): number {
+  return TIER_ORDER.indexOf(tier);
+}
+
+export function hasAccess(userTier: SubscriptionTier, requiredTier: SubscriptionTier): boolean {
+  return getTierLevel(userTier) >= getTierLevel(requiredTier);
+}
+
+export function canAccessFeature(userTier: SubscriptionTier, featureId: FeatureId): boolean {
+  const requiredTier = FEATURE_TIERS[featureId];
+  return hasAccess(userTier, requiredTier);
+}
+
+export function getRequiredTier(featureId: FeatureId): SubscriptionTier {
+  return FEATURE_TIERS[featureId];
+}
+
+// Unlock messages for gated features (calm, ND-friendly)
+export const UNLOCK_MESSAGES: Record<FeatureId, {
+  title: string;
+  description: string;
+  benefit: string;
+}> = {
+  operating_manual: {
+    title: 'Operating Manual',
+    description: 'Your personal guidebook for self-regulation',
+    benefit: 'Build a reference for what works for you',
+  },
+  cycle_logging: {
+    title: 'Cycle Logging',
+    description: 'Track your TRACE → RESET → CLEAR cycles',
+    benefit: 'Understand your patterns over time',
+  },
+  basic_protocols: {
+    title: 'Basic Protocols',
+    description: 'A starter library of reset strategies',
+    benefit: 'Quick access to grounding techniques',
+  },
+  body_factors: {
+    title: 'Body Factors',
+    description: 'Track sleep, food, and sensory load',
+    benefit: 'Spot physical contributors to dysregulation',
+  },
+  timeline: {
+    title: 'Timeline',
+    description: 'Visual history of your cycles',
+    benefit: 'See your journey at a glance',
+  },
+  history: {
+    title: 'History',
+    description: 'Searchable log of past entries',
+    benefit: 'Learn from what you\'ve captured',
+  },
+  experiments: {
+    title: 'Experiments',
+    description: 'Test new strategies systematically',
+    benefit: 'Find what really works through structured trials',
+  },
+  pattern_analysis: {
+    title: 'Pattern Analysis',
+    description: 'Automatic detection of recurring triggers',
+    benefit: 'Let the app find patterns you might miss',
+  },
+  weekly_review: {
+    title: 'Weekly Review',
+    description: 'Guided reflection on the past week',
+    benefit: 'Build a regular practice of learning',
+  },
+  shutdown_calendar: {
+    title: 'Shutdown Calendar',
+    description: 'Calendar view of your cycles',
+    benefit: 'Spot weekly and seasonal patterns',
+  },
+  advanced_protocols: {
+    title: 'Advanced Protocols',
+    description: 'Unlimited custom protocols',
+    benefit: 'Build your personal toolkit without limits',
+  },
+  monthly_reflection: {
+    title: 'Monthly Reflection',
+    description: 'Deeper monthly insights and trends',
+    benefit: 'See the bigger picture of your progress',
+  },
+  insight_generator: {
+    title: 'Insight Generator',
+    description: 'AI-style pattern insights',
+    benefit: 'Surface hidden connections in your data',
+  },
+  om_auto_update: {
+    title: 'OM Auto-Update',
+    description: 'Suggested additions to your Operating Manual',
+    benefit: 'Keep your manual fresh with new learnings',
+  },
+  capacity_map: {
+    title: 'Capacity Map',
+    description: 'Visual overview of energy patterns',
+    benefit: 'Plan around your natural rhythms',
+  },
+  custom_dashboard: {
+    title: 'Custom Dashboard',
+    description: 'Personalize your home screen with widgets',
+    benefit: 'See exactly what matters to you',
+  },
+  data_export: {
+    title: 'Data Export',
+    description: 'Download your data as files',
+    benefit: 'Keep backups and share with supporters',
+  },
+  practitioner_mode: {
+    title: 'Practitioner Mode',
+    description: 'Tools for supporting others',
+    benefit: 'Manage multiple profiles professionally',
+  },
+  client_profiles: {
+    title: 'Client Profiles',
+    description: 'Create isolated profiles for each person',
+    benefit: 'Keep everyone\'s data separate and private',
+  },
+  session_views: {
+    title: 'Session Views',
+    description: 'Focused view for working with one person',
+    benefit: 'See patterns and notes for each session',
+  },
+  unlimited_profiles: {
+    title: 'Unlimited Profiles',
+    description: 'No limit on the number of profiles',
+    benefit: 'Scale your practice without constraints',
+  },
+};
+
+// Default subscription for new users
+const DEFAULT_SUBSCRIPTION: SubscriptionInfo = {
+  tier: 'free',
+  startedAt: new Date().toISOString(),
+};
+
+export function useSubscription() {
+  const [subscription, setSubscription] = useLocalStorage<SubscriptionInfo>(
+    'life-lab-subscription',
+    DEFAULT_SUBSCRIPTION
+  );
+
+  const currentTier = subscription.tier;
+  
+  const isTrialing = subscription.isTrialing && 
+    subscription.trialEndsAt && 
+    new Date(subscription.trialEndsAt) > new Date();
+
+  const canAccess = (featureId: FeatureId): boolean => {
+    return canAccessFeature(currentTier, featureId);
+  };
+
+  const getRequiredTierForFeature = (featureId: FeatureId): SubscriptionTier => {
+    return getRequiredTier(featureId);
+  };
+
+  const upgradeTier = (newTier: SubscriptionTier) => {
+    setSubscription({
+      ...subscription,
+      tier: newTier,
+      startedAt: new Date().toISOString(),
+      isTrialing: false,
+      trialEndsAt: undefined,
+    });
+  };
+
+  const startTrial = (tier: SubscriptionTier, daysLength: number = 14) => {
+    const trialEnd = new Date();
+    trialEnd.setDate(trialEnd.getDate() + daysLength);
+    setSubscription({
+      tier,
+      startedAt: new Date().toISOString(),
+      isTrialing: true,
+      trialEndsAt: trialEnd.toISOString(),
+    });
+  };
+
+  const cancelSubscription = () => {
+    setSubscription({
+      tier: 'free',
+      startedAt: new Date().toISOString(),
+    });
+  };
+
+  const getTierInfo = () => TIER_INFO[currentTier];
+
+  const getNextTier = (): SubscriptionTier | null => {
+    const currentIndex = TIER_ORDER.indexOf(currentTier);
+    if (currentIndex < TIER_ORDER.length - 1) {
+      return TIER_ORDER[currentIndex + 1];
+    }
+    return null;
+  };
+
+  return {
+    subscription,
+    currentTier,
+    isTrialing,
+    canAccess,
+    getRequiredTierForFeature,
+    upgradeTier,
+    startTrial,
+    cancelSubscription,
+    getTierInfo,
+    getNextTier,
+    setSubscription,
+    tierInfo: TIER_INFO,
+  };
+}

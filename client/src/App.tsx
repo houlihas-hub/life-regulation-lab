@@ -35,6 +35,7 @@ import InsightGenerator from "@/pages/InsightGenerator";
 import OMAutoUpdate from "@/pages/OMAutoUpdate";
 import ClientProfiles from "@/pages/ClientProfiles";
 import SessionView from "@/pages/SessionView";
+import SubscriptionSettings from "@/pages/SubscriptionSettings";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -59,6 +60,7 @@ function Router() {
       <Route path="/om-update" component={OMAutoUpdate} />
       <Route path="/profiles" component={ClientProfiles} />
       <Route path="/session/:profileId" component={SessionView} />
+      <Route path="/subscription" component={SubscriptionSettings} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

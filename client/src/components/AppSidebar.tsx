@@ -18,6 +18,7 @@ import {
   Mail,
   Users,
   UserCircle,
+  Crown,
 } from "lucide-react";
 import {
   Sidebar,
@@ -187,6 +188,19 @@ export function AppSidebar() {
 
       <SidebarFooter className="border-t border-border">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton 
+              asChild 
+              isActive={location === '/subscription'}
+              tooltip="Subscription"
+              data-testid="nav-subscription"
+            >
+              <Link href="/subscription">
+                <Crown className="w-4 h-4" />
+                <span>Subscription</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton 
               asChild 

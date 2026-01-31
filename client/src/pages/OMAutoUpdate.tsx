@@ -1,9 +1,10 @@
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
-import { useManual, useCycles, useAdaptiveSuggestions } from "@/hooks/use-data";
+import { useManual, useCycles, useAdaptiveSuggestions, useSubscription } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PaywallGate } from "@/components/PaywallGate";
 import { 
   BookOpen, 
   ArrowRight, 
@@ -28,6 +29,12 @@ interface OMSuggestion {
 }
 
 export default function OMAutoUpdate() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('om_auto_update')) {
+    return <PaywallGate featureId="om_auto_update"><div /></PaywallGate>;
+  }
+  
   const { sections, updateSection } = useManual();
   const { cycles } = useCycles();
   const { getOMUpdateSuggestions } = useAdaptiveSuggestions();

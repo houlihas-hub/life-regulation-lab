@@ -6,9 +6,9 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 **Important:** This tool is designed for self-coaching and awareness support. It is not intended for diagnosis or clinical treatment. All data remains local and private.
 
 ## Current State
-**Status:** Version 7 Complete - Practitioner Mode with client profiles and session views
+**Status:** Version 8 Complete - Subscription tier scaffolding with feature gating
 **Last Updated:** January 31, 2026
-**App Version:** v7.0.0
+**App Version:** v8.0.0
 
 ## User Preferences
 - I prefer simple language.
@@ -56,6 +56,41 @@ A private, local-only companion tool designed for neurodivergent-friendly (ND) s
 - Clear messaging throughout UI that this is a self-coaching/collaboration tool
 - Disclaimer in Settings (Practitioner Mode card), Profiles page, Session View, and Dashboard
 - Not for diagnosis or clinical treatment
+
+## Version 8 Features
+
+### Subscription Tier System
+- Four tiers: Free, Core ($5/mo), Premium ($12/mo), Practitioner ($25/mo)
+- Tier information stored in localStorage with persistence
+- Gentle, ND-friendly design with no pressure messaging
+- Trial system scaffolding (14-day trials)
+- Payment processing placeholder (coming soon)
+
+### Feature Gating by Tier
+- **Free:** Operating Manual (3 sections), Cycle logging, Basic protocols (5), Body factors, Timeline, History
+- **Core:** Everything in Free + Unlimited OM sections, Experiments, Pattern Analysis, Weekly Review, Shutdown Calendar, Unlimited protocols
+- **Premium:** Everything in Core + Monthly Reflection, Insight Generator, OM Auto-Update, Capacity Map, Custom Dashboard, Data Export
+- **Practitioner:** Everything in Premium + Practitioner Mode, Unlimited Client Profiles, Session Views, Export Summaries
+
+### PaywallGate Component
+- Reusable component for gating premium features
+- Calm, informative lock screen explaining feature benefits
+- Gentle upgrade prompts with "View Plans" button
+- Subtle upgrade banners for in-page prompts
+- TierBadge component for displaying current tier
+
+### Subscription Settings Page (/subscription)
+- View current plan with tier badge
+- Browse all available plans with feature lists
+- Upgrade/downgrade between tiers
+- Start 14-day free trials
+- Cancel subscription (reverts to Free)
+- Privacy messaging (all data stays local)
+
+### Navigation Updates
+- Subscription link in sidebar footer (Crown icon)
+- Subscription card in Settings page
+- Tier badge displays current plan
 
 ## System Architecture
 
@@ -110,6 +145,9 @@ The application includes rich visualization tools such as a **Shutdown Timeline*
 ### Practitioner Routes (v7)
 - `/profiles` - Client Profiles Management (Practitioner Mode only)
 - `/session/:profileId` - Individual Session View
+
+### Subscription Routes (v8)
+- `/subscription` - Subscription Settings and Plan Management
 
 ## External Dependencies
 - **React**: Frontend JavaScript library.

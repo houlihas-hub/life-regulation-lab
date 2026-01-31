@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useCycles, useBodyFactors } from "@/hooks/use-data";
+import { useCycles, useBodyFactors, useSubscription, BodyFactorEntry } from "@/hooks/use-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
+import { PaywallGate } from "@/components/PaywallGate";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { 
   CalendarDays, 
@@ -14,9 +15,13 @@ import {
   X
 } from "lucide-react";
 import { Cycle } from "@shared/schema";
-import { BodyFactorEntry } from "@/hooks/use-data";
 
 export default function ShutdownCalendar() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('shutdown_calendar')) {
+    return <PaywallGate featureId="shutdown_calendar"><div /></PaywallGate>;
+  }
   const { cycles } = useCycles();
   const { entries: bodyFactors } = useBodyFactors();
   

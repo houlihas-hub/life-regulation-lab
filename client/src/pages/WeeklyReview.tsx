@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useWeeklyReview, useManual, useInsights } from "@/hooks/use-data";
+import { useWeeklyReview, useManual, useInsights, useSubscription } from "@/hooks/use-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PaywallGate } from "@/components/PaywallGate";
 import { format, subDays } from "date-fns";
 import { 
   Calendar, 
@@ -19,6 +20,11 @@ import {
 } from "lucide-react";
 
 export default function WeeklyReview() {
+  const { canAccess } = useSubscription();
+  
+  if (!canAccess('weekly_review')) {
+    return <PaywallGate featureId="weekly_review"><div /></PaywallGate>;
+  }
   const { getWeeklyStats } = useWeeklyReview();
   const { sections, appendToSection } = useManual();
   const { addInsight } = useInsights();

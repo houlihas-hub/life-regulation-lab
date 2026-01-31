@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { useClientProfiles, usePractitionerMode } from "@/hooks/use-data";
+import { useClientProfiles, usePractitionerMode, useSubscription } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -27,12 +27,18 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { PaywallGate } from "@/components/PaywallGate";
 import { Plus, User, Trash2, Eye, Clock, Heart, Info } from "lucide-react";
 import { Link } from "wouter";
 
 export default function ClientProfiles() {
   const { isPractitionerMode } = usePractitionerMode();
+  const { canAccess } = useSubscription();
   const { profiles, addProfile, deleteProfile, selectProfile, activeProfileId } = useClientProfiles();
+  
+  if (!canAccess('practitioner_mode')) {
+    return <PaywallGate featureId="practitioner_mode"><div /></PaywallGate>;
+  }
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [newNotes, setNewNotes] = useState("");

@@ -1,18 +1,22 @@
-import { useSettings, usePractitionerMode } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart } from "lucide-react";
+import { TierBadge } from "@/components/PaywallGate";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 
-const APP_VERSION = "7.0.0";
+const APP_VERSION = "8.0.0";
 
 export default function Settings() {
   const { theme, setTheme, resetAllData } = useSettings();
   const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
+  const { currentTier, getTierInfo, canAccess } = useSubscription();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const tierInfo = getTierInfo();
   
   const [passwordEnabled, setPasswordEnabled] = useState(() => {
     return localStorage.getItem('life-lab-password-enabled') === 'true';
@@ -152,6 +156,36 @@ export default function Settings() {
           </CardContent>
         </Card>
 
+        {/* Subscription */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div className="space-y-1">
+                <CardTitle className="flex items-center gap-2">
+                  <Crown className="w-5 h-5 text-primary" />
+                  Subscription
+                </CardTitle>
+                <CardDescription>Manage your plan and access more features.</CardDescription>
+              </div>
+              <TierBadge tier={currentTier} />
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h4 className="font-medium">{tierInfo.name} Plan</h4>
+                <p className="text-xs text-muted-foreground">{tierInfo.description}</p>
+              </div>
+              <Link href="/subscription">
+                <Button variant="outline" className="gap-2" data-testid="button-manage-subscription">
+                  Manage
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Security */}
         <Card>
           <CardHeader>
@@ -252,27 +286,49 @@ export default function Settings() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Heart className="w-5 h-5 text-muted-foreground" />
-                <div>
-                  <h4 className="font-medium">Enable Practitioner Tools</h4>
-                  <p className="text-xs text-muted-foreground">Access client profiles, session views, and export features</p>
+            {canAccess('practitioner_mode') ? (
+              <>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Heart className="w-5 h-5 text-muted-foreground" />
+                    <div>
+                      <h4 className="font-medium">Enable Practitioner Tools</h4>
+                      <p className="text-xs text-muted-foreground">Access client profiles, session views, and export features</p>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={isPractitionerMode}
+                    onCheckedChange={setIsPractitionerMode}
+                    data-testid="switch-practitioner-mode"
+                  />
                 </div>
-              </div>
-              <Switch 
-                checked={isPractitionerMode}
-                onCheckedChange={setIsPractitionerMode}
-                data-testid="switch-practitioner-mode"
-              />
-            </div>
 
-            {isPractitionerMode && (
-              <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
-                <p className="text-sm text-blue-700 dark:text-blue-300">
-                  Practitioner tools are now available in the sidebar. You can create client profiles, 
-                  view session summaries, and export reports for collaborative work.
-                </p>
+                {isPractitionerMode && (
+                  <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+                    <p className="text-sm text-blue-700 dark:text-blue-300">
+                      Practitioner tools are now available in the sidebar. You can create client profiles, 
+                      view session summaries, and export reports for collaborative work.
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
+                <div className="flex items-center gap-3">
+                  <Heart className="w-5 h-5 text-muted-foreground" />
+                  <div>
+                    <h4 className="font-medium">Enable Practitioner Tools</h4>
+                    <p className="text-xs text-muted-foreground">
+                      Available with <TierBadge tier="practitioner" size="sm" />
+                    </p>
+                  </div>
+                </div>
+                <Link href="/subscription">
+                  <Button variant="outline" size="sm" className="gap-2" data-testid="button-upgrade-practitioner">
+                    Upgrade
+                    <ArrowRight className="w-3 h-3" />
+                  </Button>
+                </Link>
               </div>
             )}
 
