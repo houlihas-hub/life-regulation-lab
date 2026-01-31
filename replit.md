@@ -4,8 +4,45 @@
 A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation. All data is stored in the browser using localStorage - no backend, no login, no authentication required.
 
 ## Current State
-**Status:** Version 3 Complete - All features implemented
+**Status:** Version 4 Complete - PWA-ready, mobile-first, enhanced security
 **Last Updated:** January 31, 2026
+**App Version:** v4.0.0
+
+## Version 4 New Features
+
+### PWA Support (Installable App)
+- Full Progressive Web App with manifest.json
+- Service worker with cache-first strategy for offline use
+- Installable on iOS/Android devices
+- App icons in multiple sizes (192x192, 512x512)
+- Standalone display mode
+
+### Mobile-First Design
+- Touch-friendly tap targets (44px minimum)
+- Responsive layout with mobile breakpoints
+- Safe area padding for notched devices
+- Smooth scrolling with -webkit-overflow-scrolling
+- Dynamic viewport height (dvh) support
+
+### Enhanced Security
+- Optional password lock (session-based)
+- Password stored in localStorage, unlock state in sessionStorage
+- Lock screen with simple password entry
+
+### Stability & Error Handling
+- ErrorBoundary wrapping entire app
+- PageErrorBoundary for graceful page errors
+- LoadingSpinner component for async states
+
+### Contact & Support
+- Contact page with email/website links
+- Report issue functionality with message saving
+- Version number displayed in Settings
+
+### Accessibility Improvements
+- Reduced motion support (@prefers-reduced-motion)
+- High contrast theme option
+- Touch-friendly slider controls
 
 ## Core Features
 

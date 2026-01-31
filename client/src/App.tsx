@@ -143,8 +143,15 @@ function AppContent() {
 function App() {
   const [isLocked, setIsLocked] = useState(() => {
     const passwordEnabled = localStorage.getItem('life-lab-password-enabled') === 'true';
+    const hasPassword = !!localStorage.getItem('life-lab-password');
     const isUnlocked = sessionStorage.getItem('life-lab-unlocked') === 'true';
-    return passwordEnabled && !isUnlocked;
+    // Guard against lockout: only lock if password exists AND is enabled
+    if (passwordEnabled && !hasPassword) {
+      // Corrupted state - disable password lock to prevent lockout
+      localStorage.setItem('life-lab-password-enabled', 'false');
+      return false;
+    }
+    return passwordEnabled && hasPassword && !isUnlocked;
   });
 
   // Apply saved theme on mount
