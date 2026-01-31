@@ -38,14 +38,12 @@ import {
   Map,
   Download,
 } from "lucide-react";
-import lrlLogo from "@/assets/lrl-logo.jpeg";
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -124,16 +122,6 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b border-border">
-        <div className="flex items-center gap-2 px-2 py-3">
-          <img 
-            src={lrlLogo} 
-            alt="Life Regulation Lab" 
-            className="h-12 w-auto object-contain shrink-0 group-data-[collapsible=icon]:h-8"
-          />
-        </div>
-      </SidebarHeader>
-
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>

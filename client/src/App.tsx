@@ -170,12 +170,12 @@ function AppContent() {
         <AppSidebar />
         <SidebarInset className="flex flex-col min-w-0">
           <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
-            <SidebarTrigger className="touch-target" data-testid="button-sidebar-toggle" />
-            <div className="flex items-center flex-1 min-w-0">
+            <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
+            <div className="flex items-center flex-1 min-w-0 z-0">
               <img 
                 src="/logo.png" 
                 alt="Life Regulation Lab" 
-                className="h-8 w-auto object-contain"
+                className="h-8 max-h-8 w-auto max-w-[180px] object-contain"
               />
             </div>
             <Link href="/emergency">
