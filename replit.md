@@ -1,12 +1,66 @@
 # Life Regulation Lab – Operating Manual Companion
 
 ## Current State
-**Status:** Version 20 Complete - Long-Range Insights, Emergency Support, Women's ADHD, Medication Tracking, Wearable Foundations
+**Status:** Version 30 Complete - Automation & Workflow, Collaboration & Shared Packs, Workspace & Project, Environment & Sensory Mapping, Ecosystem & Extensibility
 **Last Updated:** January 31, 2026
-**App Version:** v20.0.0
+**App Version:** v30.0.0
 
 ## Overview
-A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, Contextual Overlay System, Long-Range Insights, Emergency Support Layer, Women's ADHD Cycle Tracking, Medication Tracker, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+A private, local-only companion tool designed for neurodivergent-friendly (ND) self-regulation and collaborative self-coaching. The tool aids in self-coaching and awareness support, not diagnosis or clinical treatment. All data is stored in the browser using localStorage, ensuring no backend, login, or authentication is required. Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Operating Manual Builder, Experiment Tracker, Protocol Library, Routine & Rhythm Layer, Contextual Overlay System, Long-Range Insights, Emergency Support Layer, Women's ADHD Cycle Tracking, Medication Tracker, Automation Builder, Shared Packs, Project Workspace, Environment Mapper, and advanced pattern analysis. It supports a practitioner mode for coaches to manage client profiles and offers a subscription tier system for feature gating. The project also focuses on enabling users to create and manage custom templates and protocol packs.
+
+## Version 26-30 Features - Automation, Collaboration & Ecosystem
+
+### Automation Builder (/automations) - V26
+- Create automations that trigger suggestions based on patterns
+- Trigger types: context change, low/high capacity, cycle phase, time of day, wearable metrics, persona active, shutdown risk, high sensory, manual
+- Action types: suggest routine, protocol, grounding, break, sensory pacing, show notification, log reminder
+- All automations are optional suggestions only - never automatic actions
+- Cooldown settings to prevent suggestion fatigue
+- Pre-built templates: Morning Capacity Check, Low Capacity Grounding, Shutdown Prevention, Sensory Pacing
+- Automation history log with user responses
+
+### Shared Packs (/shared-packs) - V27
+- Create shareable packs (protocol packs, routines, templates, insight collections)
+- Collaborator management with roles (owner, editor, viewer)
+- Version history with ability to revert to previous versions
+- Invite system for sharing with trusted people
+- Local-only by default - no external servers required
+- Pending invites UI for accepting/declining
+
+### Project Workspace (/projects) - V28
+- ND-friendly project management for goals and life transitions
+- Task management with priority levels (low, medium, high, urgent)
+- Energy and sensory load ratings per task (1-5 scale)
+- Project status tracking (planning, active, paused, completed, archived)
+- Milestones for tracking progress
+- Built-in templates: Moving House, Job Change, Burnout Recovery
+- Progress visualization with percentage complete
+
+### Environment Mapper (/environments) - V29
+- Map physical environments with sensory profiles
+- 8 sensory factors rated 1-5: noise, lighting, temperature, crowding, smells, movement, predictability, escape routes
+- Overall sensory load calculation
+- Environment warnings (e.g., fluorescent lighting, crowding)
+- Calming features tracking
+- Visit logging with energy before/after ratings
+- Active environment tracking ("I'm Here" button)
+- Default environments: Home, Work, Commute, Supermarket
+- Environment insights based on visit patterns
+
+### Settings & Export (/settings-export) - V30
+- Visual theme system with customizable colors
+- Built-in themes: Calm Default, Forest, Sunset
+- Create custom themes with color picker
+- Plugin architecture foundation (coming soon)
+- Advanced settings: developer mode, experimental features, data retention
+- Full profile export to JSON
+- Profile import from backup files
+- Data management: archive old data, clear all data
+- Privacy-first design with local-only storage
+
+### Navigation Updates
+- New "Advanced" sidebar section
+- Automations, Shared Packs, Projects, Environments, Settings & Export links
 
 ## Version 15-20 Features - Long-Range Insights & Health Support
 
