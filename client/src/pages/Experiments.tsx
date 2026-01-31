@@ -32,7 +32,7 @@ export default function Experiments() {
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
-            <Button className="shadow-lg shadow-amber-500/20 bg-amber-600 hover:bg-amber-700 text-white">
+            <Button>
               <Plus className="w-4 h-4 mr-2" /> New Experiment
             </Button>
           </DialogTrigger>
@@ -104,7 +104,7 @@ export default function Experiments() {
                 </Button>
                 <Dialog>
                   <DialogTrigger asChild>
-                     <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                     <Button size="sm">
                       <CheckCircle2 className="w-4 h-4 mr-2" /> Conclude
                     </Button>
                   </DialogTrigger>

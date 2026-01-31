@@ -42,30 +42,42 @@ export function useManual() {
 }
 
 export function useCycles() {
-  const [cycles, setCycles] = useLocalStorage<Cycle[]>("life-lab-cycles", []);
+  const [rawCycles, setCycles] = useLocalStorage<Cycle[]>("life-lab-cycles", []);
+  
+  // Rehydrate dates from localStorage (stored as ISO strings)
+  const cycles = rawCycles.map(c => ({
+    ...c,
+    date: typeof c.date === 'string' ? new Date(c.date) : c.date
+  }));
 
   const addCycle = (cycleData: Omit<Cycle, "id" | "date">) => {
     const newCycle: Cycle = {
       ...cycleData,
       id: nanoid(),
-      date: new Date(), // Always store as Date object in memory, serialized to string in LS
+      date: new Date(),
     };
     setCycles((prev) => [newCycle, ...prev]);
   };
   
   const updateCycle = (id: string, updates: Partial<Cycle>) => {
-    setCycles(cycles.map(c => c.id === id ? { ...c, ...updates } : c));
+    setCycles(rawCycles.map(c => c.id === id ? { ...c, ...updates } : c));
   };
 
   const deleteCycle = (id: string) => {
-    setCycles(cycles.filter(c => c.id !== id));
+    setCycles(rawCycles.filter(c => c.id !== id));
   };
 
   return { cycles, addCycle, updateCycle, deleteCycle };
 }
 
 export function useExperiments() {
-  const [experiments, setExperiments] = useLocalStorage<Experiment[]>("life-lab-experiments", []);
+  const [rawExperiments, setExperiments] = useLocalStorage<Experiment[]>("life-lab-experiments", []);
+
+  // Rehydrate dates from localStorage (stored as ISO strings)
+  const experiments = rawExperiments.map(e => ({
+    ...e,
+    startDate: e.startDate ? (typeof e.startDate === 'string' ? new Date(e.startDate) : e.startDate) : null
+  }));
 
   const addExperiment = (data: Omit<Experiment, "id" | "startDate" | "status">) => {
     const newExp: Experiment = {
@@ -80,11 +92,11 @@ export function useExperiments() {
   };
 
   const updateExperiment = (id: string, updates: Partial<Experiment>) => {
-    setExperiments(experiments.map(e => e.id === id ? { ...e, ...updates } : e));
+    setExperiments(rawExperiments.map(e => e.id === id ? { ...e, ...updates } : e));
   };
 
   const deleteExperiment = (id: string) => {
-    setExperiments(experiments.filter(e => e.id !== id));
+    setExperiments(rawExperiments.filter(e => e.id !== id));
   };
 
   return { experiments, addExperiment, updateExperiment, deleteExperiment };

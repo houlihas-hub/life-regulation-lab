@@ -293,14 +293,14 @@ export function CycleForm() {
               if (currentStep === 'trace') setCurrentStep('reset');
               if (currentStep === 'reset') setCurrentStep('clear');
             }}
-            className="w-32 bg-primary text-primary-foreground hover:bg-primary/90"
+            className="w-32"
           >
             Next <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         ) : (
           <Button 
             onClick={handleSubmit}
-            className="w-32 bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-600/20"
+            className="w-32"
           >
             Save Log <Save className="w-4 h-4 ml-2" />
           </Button>
