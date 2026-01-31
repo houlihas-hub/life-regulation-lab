@@ -43,6 +43,7 @@ const SECONDARY_ITEMS = [
   { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
   { label: "Monthly Reflection", icon: FileText, href: "/monthly-reflection" },
   { label: "Insight Generator", icon: Sparkles, href: "/insight-generator" },
+  { label: "OM Auto-Update", icon: Sparkles, href: "/om-update" },
   { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
 ];
 

@@ -1,23 +1,48 @@
-import { useState } from "react";
-import { useExperiments } from "@/hooks/use-data";
+import { useState, useMemo } from "react";
+import { useExperiments, useAdaptiveSuggestions } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Plus, CheckCircle2, XCircle, FlaskConical, Clock } from "lucide-react";
+import { Plus, CheckCircle2, XCircle, FlaskConical, Clock, Lightbulb, TrendingUp, X, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
 export default function Experiments() {
   const { experiments, addExperiment, updateExperiment } = useExperiments();
+  const { getExperimentSuggestions } = useAdaptiveSuggestions();
   const [isOpen, setIsOpen] = useState(false);
   const [newExp, setNewExp] = useState({ name: "", hypothesis: "", steps: "", duration: "" });
+  const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
+
+  const suggestions = useMemo(() => 
+    getExperimentSuggestions().filter(s => !dismissedSuggestions.includes(s.id)),
+    [experiments.length, dismissedSuggestions]
+  );
+
+  const stats = useMemo(() => {
+    const active = experiments.filter(e => e.status === 'active').length;
+    const completed = experiments.filter(e => e.status === 'completed').length;
+    const abandoned = experiments.filter(e => e.status === 'abandoned').length;
+    const successful = experiments.filter(e => 
+      e.status === 'completed' && 
+      (e.results?.toLowerCase().includes('success') || 
+       e.results?.toLowerCase().includes('worked') ||
+       e.results?.toLowerCase().includes('helped'))
+    ).length;
+    const successRate = completed > 0 ? Math.round((successful / completed) * 100) : 0;
+    return { active, completed, abandoned, successful, successRate };
+  }, [experiments]);
 
   const handleCreate = () => {
     if (newExp.name && newExp.hypothesis) {
-      addExperiment(newExp);
+      addExperiment({
+        ...newExp,
+        results: null,
+        insights: null,
+      });
       setIsOpen(false);
       setNewExp({ name: "", hypothesis: "", steps: "", duration: "" });
     }
@@ -25,9 +50,12 @@ export default function Experiments() {
 
   return (
     <div className="p-8 max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Experiments</h1>
+          <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3" data-testid="text-page-title">
+            <FlaskConical className="w-8 h-8 text-primary" />
+            Experiments
+          </h1>
           <p className="text-muted-foreground mt-2">Test new strategies in a controlled manner.</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -62,6 +90,74 @@ export default function Experiments() {
           </DialogContent>
         </Dialog>
       </div>
+
+      {/* Stats Summary */}
+      {experiments.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card className="bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800">
+            <CardContent className="pt-4 pb-3 text-center">
+              <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{stats.active}</p>
+              <p className="text-xs text-muted-foreground">Active</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-green-50/50 dark:bg-green-950/20 border-green-200 dark:border-green-800">
+            <CardContent className="pt-4 pb-3 text-center">
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.completed}</p>
+              <p className="text-xs text-muted-foreground">Completed</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-4 pb-3 text-center">
+              <p className="text-2xl font-bold">{stats.successRate}%</p>
+              <p className="text-xs text-muted-foreground">Success Rate</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-muted/30">
+            <CardContent className="pt-4 pb-3 text-center">
+              <p className="text-2xl font-bold text-muted-foreground">{stats.abandoned}</p>
+              <p className="text-xs text-muted-foreground">Abandoned</p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Experiment Suggestions */}
+      {suggestions.length > 0 && (
+        <Card className="border-primary/20 bg-primary/5">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              Experiment Ideas
+            </CardTitle>
+            <CardDescription>Based on patterns in your data</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {suggestions.map(suggestion => (
+              <div 
+                key={suggestion.id}
+                className="flex items-start justify-between gap-3 p-3 rounded-lg bg-background border"
+              >
+                <div className="flex items-start gap-3 flex-1">
+                  <Lightbulb className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium">{suggestion.title}</p>
+                    <p className="text-xs text-muted-foreground">{suggestion.description}</p>
+                  </div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 shrink-0 opacity-50 hover:opacity-100"
+                  onClick={() => setDismissedSuggestions(prev => [...prev, suggestion.id])}
+                  data-testid={`button-dismiss-${suggestion.id}`}
+                >
+                  <X className="w-3 h-3" />
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {experiments.map((exp) => (

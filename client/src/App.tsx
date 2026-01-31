@@ -28,6 +28,7 @@ import MonthlyReflection from "@/pages/MonthlyReflection";
 import ShutdownCalendar from "@/pages/ShutdownCalendar";
 import CapacityMap from "@/pages/CapacityMap";
 import InsightGenerator from "@/pages/InsightGenerator";
+import OMAutoUpdate from "@/pages/OMAutoUpdate";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -48,6 +49,7 @@ function Router() {
       <Route path="/calendar" component={ShutdownCalendar} />
       <Route path="/capacity-map" component={CapacityMap} />
       <Route path="/insight-generator" component={InsightGenerator} />
+      <Route path="/om-update" component={OMAutoUpdate} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

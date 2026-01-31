@@ -11,6 +11,8 @@ export interface Suggestion {
   actionLabel?: string;
   actionData?: Record<string, unknown>;
   dismissible: boolean;
+  targetSection?: string;
+  reason?: string;
 }
 
 export interface StateForecast {
@@ -345,15 +347,17 @@ export function generateOMUpdateSuggestions(
   const suggestions: Suggestion[] = [];
 
   // Suggest adding recurring triggers to Operating Manual
-  const topTriggers = getTopTriggers(memory, 2);
+  const topTriggers = getTopTriggers(memory, 3);
   topTriggers.forEach(trigger => {
-    if (trigger.count >= 3) {
+    if (trigger.count >= 2) {
       suggestions.push({
-        id: `om-trigger-${trigger.trigger}`,
+        id: `om-trigger-${trigger.trigger.toLowerCase().replace(/\s+/g, '-')}`,
         type: 'om_update',
-        priority: 'medium',
-        title: 'Update Patterns?',
-        description: `"${trigger.trigger}" appears frequently. Add to your Operating Manual?`,
+        priority: trigger.count >= 4 ? 'high' : 'medium',
+        title: 'Recurring Trigger',
+        description: `"${trigger.trigger}" - ${trigger.count} occurrences, avg ${trigger.avgRecoveryMinutes} min recovery`,
+        targetSection: 'Patterns',
+        reason: `This trigger has appeared ${trigger.count} times in your cycles. Recording it may help you anticipate and prepare.`,
         actionLabel: 'Add to OM',
         actionData: { 
           section: 'Patterns', 
@@ -364,17 +368,19 @@ export function generateOMUpdateSuggestions(
     }
   });
 
-  // Suggest effective actions as protocols
-  const bestActions = getBestActions(memory, 2);
+  // Suggest effective actions for Working Rules
+  const bestActions = getBestActions(memory, 3);
   bestActions.forEach(action => {
-    if (action.useCount >= 3 && action.successRate >= 0.7) {
+    if (action.useCount >= 2 && action.successRate >= 0.6) {
       suggestions.push({
-        id: `om-action-${action.action}`,
-        type: 'om_update',
-        priority: 'low',
-        title: 'Create Protocol?',
-        description: `"${action.action}" has ${Math.round(action.successRate * 100)}% success rate. Create a protocol?`,
-        actionLabel: 'Create Protocol',
+        id: `om-action-${action.action.toLowerCase().replace(/\s+/g, '-')}`,
+        type: 'action',
+        priority: action.successRate >= 0.8 ? 'high' : 'medium',
+        title: `"${action.action}" works well`,
+        description: `${Math.round(action.successRate * 100)}% success rate across ${action.useCount} uses`,
+        targetSection: 'Working Rules',
+        reason: `This action has proven effective for you. Adding it as a working rule can help during future resets.`,
+        actionLabel: 'Add to Working Rules',
         actionData: { 
           action: action.action,
           triggers: action.associatedTriggers,
@@ -384,7 +390,55 @@ export function generateOMUpdateSuggestions(
     }
   });
 
-  return suggestions.slice(0, 2);
+  // Check for correlations to add to Early Signs
+  const correlations = getStrongCorrelations(memory);
+  correlations.forEach(corr => {
+    if (corr.strength >= 0.5) {
+      const factorLabel = corr.factor === 'sleep' ? 'poor sleep' 
+        : corr.factor === 'hydration' ? 'low hydration'
+        : corr.factor === 'sensoryLoad' ? 'high sensory load'
+        : corr.factor === 'socialLoad' ? 'high social load'
+        : 'body factor changes';
+      
+      suggestions.push({
+        id: `om-corr-${corr.factor}`,
+        type: 'warning',
+        priority: corr.strength >= 0.7 ? 'high' : 'medium',
+        title: `${factorLabel} linked to shutdowns`,
+        description: `Strong correlation (${Math.round(corr.strength * 100)}%) between ${factorLabel} and shutdown risk`,
+        targetSection: 'Early Signs',
+        reason: `Your data shows a clear pattern. Recording this as an early warning sign may help you intervene earlier.`,
+        dismissible: true,
+      });
+    }
+  });
+
+  // Check for common states to add to Shutdown Profile
+  const stateFreq: Record<string, number> = {};
+  cycles.forEach(c => {
+    if (c.state) {
+      stateFreq[c.state] = (stateFreq[c.state] || 0) + 1;
+    }
+  });
+  
+  Object.entries(stateFreq)
+    .filter(([_, count]) => count >= 3)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 2)
+    .forEach(([state, count]) => {
+      suggestions.push({
+        id: `om-state-${state.toLowerCase().replace(/\s+/g, '-')}`,
+        type: 'insight',
+        priority: 'medium',
+        title: `"${state}" is a common state`,
+        description: `This internal state appears in ${count} of your cycles`,
+        targetSection: 'Shutdown Profile',
+        reason: `Recognizing your common shutdown states helps you identify when you're approaching one.`,
+        dismissible: true,
+      });
+    });
+
+  return suggestions.slice(0, 8);
 }
 
 export function generateExperimentSuggestions(
