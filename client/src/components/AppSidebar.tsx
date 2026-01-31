@@ -57,21 +57,12 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-border">
-        <div className="flex items-center gap-3 px-2 py-3">
-          <div className="shrink-0 w-9 h-9 rounded-lg overflow-hidden bg-primary/10 flex items-center justify-center">
-            <img 
-              src="/logo.png" 
-              alt="Life Lab" 
-              className="w-7 h-7 object-contain"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-          </div>
-          <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
-            <h1 className="font-display font-bold text-base leading-tight truncate">Life Regulation</h1>
-            <p className="text-xs text-muted-foreground font-medium">Lab & Log</p>
-          </div>
+        <div className="flex items-center gap-2 px-2 py-3">
+          <img 
+            src="/logo.png" 
+            alt="Life Regulation Lab" 
+            className="h-10 w-auto object-contain shrink-0 group-data-[collapsible=icon]:h-8"
+          />
         </div>
       </SidebarHeader>
 

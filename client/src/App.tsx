@@ -119,14 +119,12 @@ function AppContent() {
         <SidebarInset className="flex flex-col min-w-0">
           <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
             <SidebarTrigger className="touch-target" data-testid="button-sidebar-toggle" />
-            <div className="flex items-center gap-2 flex-1 min-w-0">
+            <div className="flex items-center flex-1 min-w-0">
               <img 
                 src="/logo.png" 
-                alt="Life Lab" 
-                className="w-6 h-6 rounded shrink-0 hidden sm:block"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                alt="Life Regulation Lab" 
+                className="h-8 w-auto object-contain"
               />
-              <span className="text-sm font-medium text-muted-foreground truncate">Life Regulation Lab</span>
             </div>
           </header>
           <main className="flex-1 overflow-y-auto smooth-scroll safe-area-bottom">
