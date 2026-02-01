@@ -1,0 +1,45 @@
+Create a folder called `docs` and generate the following Markdown files inside it. 
+Each file must contain a full, well‑structured manual based on its title, written clearly and professionally, using headings, subheadings, bullet points, and clean formatting.
+
+1. docs/founder-handbook.md  
+   Include the complete Founder’s Handbook with sections on stewardship, operational philosophy, emotional architecture, long‑arc vision, and the principles guiding the system.
+
+2. docs/support-mode-manual.md  
+   Include the full Support Mode manual describing purpose, activation flow, UI behaviour, safety principles, and user experience guidelines.
+
+3. docs/developer-mode-conditional-layer.md  
+   Include documentation describing Developer Mode: what it is for, how it is activated, what it reveals, and how it behaves during development.
+
+4. docs/architecture-notes.md  
+   Include system architecture notes: module structure, navigation logic, state management, data flow, and ND‑friendly design principles.
+
+5. docs/troubleshooting-framework.md  
+   Include the troubleshooting framework: UI audits, platform pivots, fallback drawer logic, and real‑world validation steps.
+
+6. docs/emotional-architecture.md  
+   Include the emotional architecture document: tone, companion presence, attunement rules, safety boundaries, and user‑state modelling.
+
+7. docs/long-arc-modules.md  
+   Include the long‑arc module map: phases, progression logic, rituals, and transformation pathways.
+
+8. docs/companion-presence.md  
+   Include the companion presence guidelines: voice, stance, boundaries, attunement, and conversational scaffolding.
+
+9. docs/nd-design-principles.md  
+   Include the ND‑friendly design principles: literal communication, low‑cognitive‑load patterns, trauma‑informed structure, and operational clarity.
+
+10. docs/index.md  
+    Create an index file that serves as a documentation hub.  
+    Include a title, a short introduction, and a clean list of links to all manuals in this folder, using relative Markdown links.  
+    The index should link to:
+      - founder-handbook.md
+      - support-mode-manual.md
+      - developer-mode-conditional-layer.md
+      - architecture-notes.md
+      - troubleshooting-framework.md
+      - emotional-architecture.md
+      - long-arc-modules.md
+      - companion-presence.md
+      - nd-design-principles.md
+
+Ensure all files are created and fully populated.
