@@ -59,6 +59,7 @@ import ProjectWorkspace from "@/pages/ProjectWorkspace";
 import EnvironmentMapper from "@/pages/EnvironmentMapper";
 import SettingsExport from "@/pages/SettingsExport";
 import RegulationLoop from "@/pages/RegulationLoop";
+import PractitionerDashboard from "@/pages/PractitionerDashboard";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -104,6 +105,7 @@ function Router() {
       <Route path="/projects" component={ProjectWorkspace} />
       <Route path="/environments" component={EnvironmentMapper} />
       <Route path="/settings-export" component={SettingsExport} />
+      <Route path="/practitioner" component={PractitionerDashboard} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

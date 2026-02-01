@@ -107,6 +107,7 @@ const ADVANCED_ITEMS = [
 ];
 
 const PRACTITIONER_ITEMS = [
+  { label: "Practitioner", icon: UserCircle, href: "/practitioner" },
   { label: "Client Profiles", icon: Users, href: "/profiles" },
 ];
 
