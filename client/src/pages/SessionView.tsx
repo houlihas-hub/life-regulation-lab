@@ -632,13 +632,13 @@ export default function SessionView() {
             </CardContent>
           </Card>
 
-          {/* Practitioner Packs */}
+          {/* Support Packs */}
           {practitionerPacks.length > 0 && (
             <Card className="border-teal-200 dark:border-teal-800">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Package className="w-4 h-4 text-teal-600" />
-                  Practitioner Packs
+                  Support Packs
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Professional assessment and intervention tools
@@ -671,13 +671,13 @@ export default function SessionView() {
             </Card>
           )}
 
-          {/* Practitioner Routines */}
+          {/* Support Routines */}
           {practitionerRoutines.length > 0 && (
             <Card className="border-amber-200 dark:border-amber-800">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Sunrise className="w-4 h-4 text-amber-600" />
-                  Practitioner Routines
+                  Support Routines
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Session structure and client routines

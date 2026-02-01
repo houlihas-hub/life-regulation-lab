@@ -2248,7 +2248,7 @@ export default function Settings() {
                 <div className="flex items-center gap-3">
                   <Heart className="w-5 h-5 text-muted-foreground" />
                   <div>
-                    <h4 className="font-medium">Enable Practitioner Tools</h4>
+                    <h4 className="font-medium">Enable Support Tools</h4>
                     <p className="text-xs text-muted-foreground">
                       Available with <TierBadge tier="practitioner" size="sm" />
                     </p>

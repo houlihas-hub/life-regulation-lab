@@ -103,7 +103,7 @@ export default function AboutApp() {
           <div className="flex gap-3">
             <Users className="w-5 h-5 text-primary shrink-0" />
             <div>
-              <p className="font-medium text-sm">Practitioner Dashboard</p>
+              <p className="font-medium text-sm">Support Dashboard</p>
               <p className="text-xs text-muted-foreground">Tools for coaches to support collaborative self-coaching</p>
             </div>
           </div>

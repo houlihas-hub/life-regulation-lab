@@ -464,7 +464,7 @@ export default function RoutineBuilder() {
                 checked={isPractitioner}
                 onCheckedChange={setIsPractitioner}
               />
-              <span className="text-sm">Practitioner Routine</span>
+              <span className="text-sm">Support Routine</span>
             </div>
 
             <div className="flex gap-2">
@@ -559,7 +559,7 @@ export default function RoutineBuilder() {
         <div className="space-y-4">
           <h2 className="text-lg font-semibold flex items-center gap-2">
             <Shield className="w-5 h-5 text-teal-600" />
-            Practitioner Routines ({practitionerRoutines.length})
+            Support Routines ({practitionerRoutines.length})
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
             {practitionerRoutines.map(routine => {
@@ -575,7 +575,7 @@ export default function RoutineBuilder() {
                           <p className="text-sm text-muted-foreground line-clamp-1">{routine.description}</p>
                         </div>
                       </div>
-                      <Badge className="bg-teal-600">Practitioner</Badge>
+                      <Badge className="bg-teal-600">Support</Badge>
                     </div>
                     
                     <div className="flex flex-wrap gap-1 mt-3">

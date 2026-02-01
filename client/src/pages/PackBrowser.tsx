@@ -44,7 +44,7 @@ const CATEGORY_CONFIG: Record<PackCategory, { label: string; icon: typeof Packag
   movement: { label: 'Movement', icon: Activity, color: 'text-green-500', description: 'Physical regulation tools' },
   mindfulness: { label: 'Mindfulness', icon: Heart, color: 'text-rose-500', description: 'Mindfulness practices' },
   emergency: { label: 'Emergency', icon: Shield, color: 'text-red-500', description: 'Crisis intervention tools' },
-  practitioner: { label: 'Practitioner', icon: BookOpen, color: 'text-teal-500', description: 'Professional assessment tools' },
+  practitioner: { label: 'Support', icon: BookOpen, color: 'text-teal-500', description: 'Professional assessment tools' },
   custom: { label: 'Custom', icon: Layers, color: 'text-gray-500', description: 'User-created packs' },
 };
 
