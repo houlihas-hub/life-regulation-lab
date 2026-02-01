@@ -574,12 +574,13 @@ export interface WearableSettings {
 // ============================================
 
 const DEFAULT_MANUAL_SECTIONS: ManualSection[] = [
-  { id: "1", title: "Patterns", content: "Common triggers include sensory overload, unexpected schedule changes, and hunger.", order: 0, isCustom: false },
-  { id: "2", title: "Early Signs", content: "Clenched jaw, shallow breathing, irritability, inability to focus on speech.", order: 1, isCustom: false },
-  { id: "3", title: "Shutdown Profile", content: "Need quiet, dark room. No questions. Weighted blanket.", order: 2, isCustom: false },
-  { id: "4", title: "Aftermath Needs", content: "Hydration, gentle movement, validation, low cognitive load tasks.", order: 3, isCustom: false },
-  { id: "5", title: "Re-Entry Plan", content: "Start with one small task. Communicate status to team/family.", order: 4, isCustom: false },
-  { id: "6", title: "Working Rules", content: "No meetings before 10am. Headphones on means 'do not disturb'.", order: 5, isCustom: false },
+  { id: "0", title: "Welcome to Your Operating Manual", content: "This is your personal guide to self-regulation. Use this space to document what works for you - your patterns, needs, and strategies. Edit or delete any section. Add your own. This manual grows with you.\n\nCore features:\n• TRACE → RESET → CLEAR cycle for regulation\n• Regulation Loop for deeper processing\n• Emergency Screen for crisis moments\n• Context Modes to adapt to different situations\n• Protocols for quick interventions", order: 0, isCustom: false },
+  { id: "1", title: "Patterns", content: "Common triggers include sensory overload, unexpected schedule changes, and hunger.\n\nTip: Use the Experiment Tracker to discover your unique patterns over time.", order: 1, isCustom: false },
+  { id: "2", title: "Early Signs", content: "Clenched jaw, shallow breathing, irritability, inability to focus on speech.\n\nNotice these? Consider using a quick protocol or switching to Recovery mode.", order: 2, isCustom: false },
+  { id: "3", title: "Shutdown Profile", content: "Need quiet, dark room. No questions. Weighted blanket.\n\nSwitch to Shutdown-Risk context mode when you notice shutdown approaching.", order: 3, isCustom: false },
+  { id: "4", title: "Aftermath Needs", content: "Hydration, gentle movement, validation, low cognitive load tasks.\n\nThe Regulation Loop's Return stage can help with re-entry.", order: 4, isCustom: false },
+  { id: "5", title: "Re-Entry Plan", content: "Start with one small task. Communicate status to team/family.\n\nUse gentle transitions. No rushing.", order: 5, isCustom: false },
+  { id: "6", title: "Working Rules", content: "No meetings before 10am. Headphones on means 'do not disturb'.\n\nSet your Context Mode to Work to get work-specific routines and protocols.", order: 6, isCustom: false },
 ];
 
 const DEFAULT_PROTOCOLS: Protocol[] = [
