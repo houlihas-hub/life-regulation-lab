@@ -167,12 +167,9 @@ function AppContent() {
 
   return (
     <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-      {/* Drawer rendered OUTSIDE all layout wrappers - directly inside SidebarProvider */}
-      <AppSidebar />
-      
-      {/* Main layout container - drawer is a sibling, not nested inside */}
-      <div className="flex h-screen w-full">
-        <SidebarInset className="flex flex-col min-w-0 w-full">
+      {/* Main layout container - no stacking context issues */}
+      <div className="flex h-screen w-full" style={{ position: "static" }}>
+        <SidebarInset className="flex flex-col min-w-0 w-full" style={{ position: "static", overflow: "visible" }}>
           <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
             <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
             <div className="flex items-center flex-1 min-w-0 z-0">
@@ -201,6 +198,8 @@ function AppContent() {
           </main>
         </SidebarInset>
       </div>
+      {/* Drawer rendered LAST - at root level, outside all layout containers */}
+      <AppSidebar />
     </SidebarProvider>
   );
 }

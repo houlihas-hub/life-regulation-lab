@@ -40,7 +40,7 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
           style={{
             position: "fixed",
             inset: 0,
-            zIndex: 50,
+            zIndex: 9998,
             backgroundColor: "rgba(0, 0, 0, 0.8)",
             opacity: open ? 1 : 0,
             pointerEvents: open ? "auto" : "none",
@@ -60,7 +60,7 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
             width: "80vw",
             maxWidth: "320px",
             height: "100vh",
-            zIndex: 60,
+            zIndex: 9999,
             transform: open 
               ? "translateX(0px)" 
               : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
