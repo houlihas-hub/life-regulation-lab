@@ -62,13 +62,20 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
             height: "100vh",
             zIndex: 9999,
             transform: open 
-              ? "translateX(0px)" 
+              ? "translateX(0)" 
               : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
-            transition: "transform 300ms ease-in-out, visibility 0ms linear " + (open ? "0ms" : "300ms"),
+            transition: "transform 0.3s ease-out",
             display: "flex",
             flexDirection: "column",
             visibility: open ? "visible" : "hidden",
             pointerEvents: open ? "auto" : "none",
+            willChange: "transform",
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+            WebkitTransform: open 
+              ? "translateX(0)" 
+              : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
+            WebkitTransition: "transform 0.3s ease-out, -webkit-transform 0.3s ease-out",
           }}
           className={cn(
             "bg-sidebar text-sidebar-foreground shadow-lg",

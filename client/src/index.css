@@ -4,6 +4,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevent drawer clipping - ensure html/body don't create stacking context issues */
+html, body {
+  overflow-x: visible !important;
+  height: auto !important;
+  min-height: 100vh;
+  transform: none !important;
+  perspective: none !important;
+}
+
 :root {
   /* Neurodivergent-friendly palette: Low noise, high contrast text, calming tones */
   --font-display: 'Lora', serif;
