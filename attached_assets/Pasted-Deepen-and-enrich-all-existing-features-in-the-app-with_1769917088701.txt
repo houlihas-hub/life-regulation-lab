@@ -1,0 +1,91 @@
+Deepen and enrich all existing features in the app without changing any navigation, layout, routes, or core logic. Do not remove or replace anything. Only expand, refine, and enhance what already exists.
+
+1. Regulation Loop Expansion
+Enhance the existing Regulation Loop by adding:
+• 	richer guidance for each stage
+• 	optional micro‑steps for users who need slower pacing
+• 	supportive messages tailored to each stage
+• 	gentle transitions that reinforce safety
+• 	optional “I’m stuck” buttons that offer alternative routes
+Do not change the loop structure or navigation.
+
+2. Protocol Library Deepening
+Expand the Protocol Library by adding:
+• 	10–15 new ND‑friendly protocols
+• 	clearer step‑by‑step guidance
+• 	optional “why this helps” explanations
+• 	optional “short version / long version” modes
+• 	supportive messages between steps
+• 	consistent layout and pacing
+Do not modify existing protocols.
+
+3. Emergency Card Enhancement
+Improve the Emergency Card by adding:
+• 	optional grounding scripts
+• 	optional sensory‑safe prompts
+• 	optional “call a friend” or “contact plan” sections
+• 	optional “what to do first” quick actions
+• 	optional “I can’t read right now” ultra‑simple mode
+Do not change the existing emergency card structure.
+
+4. Tracking System Deepening
+Enhance all tracking pages (symptoms, hormones, medication, logs) by adding:
+• 	more symptom categories
+• 	more hormone cycle options
+• 	more medication fields
+• 	optional free‑text notes
+• 	optional “pattern hints” (local only, no cloud)
+• 	improved summaries
+Do not change the tracking logic.
+
+5. Supportive Message Engine Expansion
+Add:
+• 	50+ new supportive messages
+• 	context‑aware variations
+• 	messages triggered by:
+• 	completing a protocol
+• 	finishing a loop stage
+• 	returning after inactivity
+• 	opening the emergency card
+• 	saving settings
+• 	ensure all messages follow ND‑friendly tone
+Do not change the message engine.
+
+6. Practitioner Dashboard Enrichment
+Expand the Practitioner Dashboard with:
+• 	more placeholder sections
+• 	clearer layout
+• 	optional “client summary” view
+• 	optional “recent patterns” placeholders
+• 	optional “notes” placeholders
+• 	improved consent screen
+Do not add cloud sync or external communication.
+
+7. Manual & Psychoeducation Deepening
+Add:
+• 	more ND‑friendly explanations
+• 	more diagrams (text‑based)
+• 	more examples
+• 	more “how to use this app” guidance
+• 	more trauma‑informed pacing notes
+Do not change the manual structure.
+
+8. Emotional Safety Enhancements
+Across the entire app:
+• 	soften transitions
+• 	ensure no sudden visual changes
+• 	ensure all modals feel calm
+• 	ensure all text is readable under stress
+• 	ensure all flows have clear exits
+Do not change the global layout or motion system.
+
+9. Stability Requirements
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	background wrapper
+• 	motion system
+• 	supportive message engine
+• 	existing components
+• 	existing routes
+Only deepen and enrich existing features.

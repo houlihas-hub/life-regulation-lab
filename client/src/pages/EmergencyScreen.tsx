@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useEmergencyProfile, useContexts, useRoutines } from "@/hooks/use-data";
+import { useMicroMessage } from "@/components/ui/micro-message";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,11 +22,68 @@ import {
   AlertCircle,
   User,
   Clock,
-  CheckCircle
+  CheckCircle,
+  Zap,
+  Volume2,
+  VolumeX,
+  Sun,
+  Snowflake,
+  Hand,
+  Circle
 } from "lucide-react";
+
+const GROUNDING_SCRIPTS = [
+  {
+    title: "You are safe",
+    content: "Right now, in this moment, you are physically safe. Nothing is attacking you. You are in a room. You are breathing.",
+    icon: Heart,
+    color: "text-pink-400"
+  },
+  {
+    title: "Name 5 things you see",
+    content: "Look around slowly. Name five things you can see. Anything counts. The floor. A wall. Light.",
+    icon: Eye,
+    color: "text-blue-400"
+  },
+  {
+    title: "Feel your body",
+    content: "Notice where your body touches a surface. The chair. The floor. Your back against something. You are held.",
+    icon: HandMetal,
+    color: "text-green-400"
+  },
+  {
+    title: "Listen",
+    content: "What do you hear? Close or far away. Traffic. Air. Your own breath. These are signs of a world still moving.",
+    icon: Ear,
+    color: "text-purple-400"
+  },
+  {
+    title: "You got through before",
+    content: "You have survived difficult moments before. This one will also pass. You don't need to solve anything right now.",
+    icon: Sparkles,
+    color: "text-amber-400"
+  }
+];
+
+const SENSORY_PROMPTS = [
+  { label: "Hold something cold", icon: Snowflake, description: "Ice, cold water, frozen item" },
+  { label: "Press feet into floor", icon: Circle, description: "Feel the ground beneath you" },
+  { label: "Squeeze your hands", icon: Hand, description: "Make fists, then release" },
+  { label: "Cover your ears", icon: VolumeX, description: "Reduce input gently" },
+  { label: "Dim the lights", icon: Sun, description: "If too bright" },
+  { label: "Hum a low note", icon: Volume2, description: "Feel the vibration" },
+];
+
+const QUICK_ACTIONS = [
+  { label: "Breathe", description: "Long exhale", action: "breathing" },
+  { label: "Ground", description: "Feel floor", action: "grounding" },
+  { label: "Cold", description: "Ice/water", action: "sensory" },
+  { label: "Contact", description: "Call someone", action: "contact" },
+];
 
 export default function EmergencyScreen() {
   const [, setLocation] = useLocation();
+  const { showMessage } = useMicroMessage();
   const { 
     profile, 
     startEmergencySession, 
@@ -36,16 +94,20 @@ export default function EmergencyScreen() {
   const { routines } = useRoutines();
 
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
-  const [currentStep, setCurrentStep] = useState<'grounding' | 'breathing' | 'cards' | 'contact' | 'aftercare'>('grounding');
+  const [currentStep, setCurrentStep] = useState<'grounding' | 'breathing' | 'sensory' | 'cards' | 'contact' | 'aftercare'>('grounding');
   const [groundingIndex, setGroundingIndex] = useState(0);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [breathCount, setBreathCount] = useState(0);
   const [showCards, setShowCards] = useState<'cantSpeak' | 'whatHelps' | null>(null);
   const [isExiting, setIsExiting] = useState(false);
+  const [ultraSimpleMode, setUltraSimpleMode] = useState(false);
+  const [showGroundingScript, setShowGroundingScript] = useState(false);
+  const [currentScript, setCurrentScript] = useState(0);
 
   useEffect(() => {
     const sessionId = startEmergencySession(activeContext?.id);
     setCurrentSessionId(sessionId);
+    showMessage("emergency_opened");
   }, []);
 
   useEffect(() => {
@@ -73,6 +135,7 @@ export default function EmergencyScreen() {
     if (currentSessionId) {
       endSession(currentSessionId, reason);
     }
+    showMessage("emergency_exited");
     setLocation('/');
   };
 
@@ -92,6 +155,104 @@ export default function EmergencyScreen() {
     ? routines.find(r => r.id === profile.settings.shutdownSafeRoutineId)
     : null;
 
+  if (ultraSimpleMode) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-slate-100 p-4 flex flex-col items-center justify-center" data-testid="emergency-screen-simple">
+        <div className="max-w-sm w-full space-y-8 text-center">
+          <div className="space-y-4">
+            <Heart className="h-16 w-16 mx-auto text-pink-400 animate-pulse" />
+            <p className="text-3xl font-light">Breathe</p>
+          </div>
+          
+          <div className="space-y-6">
+            <Button
+              size="lg"
+              className="w-full"
+              onClick={() => { setCurrentStep('breathing'); setUltraSimpleMode(false); }}
+              data-testid="button-simple-breathe"
+            >
+              <Wind className="h-6 w-6 mr-2" />
+              Breathe
+            </Button>
+            
+            <Button
+              size="lg"
+              variant="secondary"
+              className="w-full"
+              onClick={() => { setShowGroundingScript(true); }}
+              data-testid="button-simple-ground"
+            >
+              <Eye className="h-6 w-6 mr-2" />
+              Ground
+            </Button>
+            
+            {profile.supportPerson && (
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full"
+                onClick={() => { setCurrentStep('contact'); setUltraSimpleMode(false); }}
+                data-testid="button-simple-contact"
+              >
+                <Phone className="h-6 w-6 mr-2" />
+                Call
+              </Button>
+            )}
+          </div>
+          
+          <Button
+            variant="ghost"
+            className="text-slate-500"
+            onClick={() => setUltraSimpleMode(false)}
+            data-testid="button-exit-simple"
+          >
+            Show all options
+          </Button>
+
+          {showGroundingScript && (
+            <div 
+              className="fixed inset-0 bg-slate-900 z-50 flex flex-col items-center justify-center p-6"
+              onClick={() => setShowGroundingScript(false)}
+            >
+              <div className="max-w-md space-y-6 text-center">
+                {GROUNDING_SCRIPTS[currentScript].icon && (
+                  <GROUNDING_SCRIPTS[currentScript].icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />
+                )}
+                <p className="text-2xl font-light leading-relaxed">
+                  {GROUNDING_SCRIPTS[currentScript].content}
+                </p>
+                <div className="flex justify-center gap-4 pt-4">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={(e) => { e.stopPropagation(); setCurrentScript(Math.max(0, currentScript - 1)); }}
+                    disabled={currentScript === 0}
+                    data-testid="button-prev-script-simple"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </Button>
+                  <span className="text-slate-500 self-center">
+                    {currentScript + 1} / {GROUNDING_SCRIPTS.length}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={(e) => { e.stopPropagation(); setCurrentScript(Math.min(GROUNDING_SCRIPTS.length - 1, currentScript + 1)); }}
+                    disabled={currentScript === GROUNDING_SCRIPTS.length - 1}
+                    data-testid="button-next-script-simple"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </Button>
+                </div>
+                <p className="text-sm text-slate-600">Tap anywhere to close</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 p-4" data-testid="emergency-screen">
       <div className="max-w-lg mx-auto space-y-6">
@@ -100,17 +261,51 @@ export default function EmergencyScreen() {
             <Heart className="h-3 w-3 mr-1 text-red-400" />
             Emergency Mode
           </Badge>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-slate-400 hover:text-slate-200"
-            onClick={() => setIsExiting(true)}
-            data-testid="button-exit-emergency"
-          >
-            <X className="h-4 w-4 mr-1" />
-            Exit
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setUltraSimpleMode(true)}
+              data-testid="button-simple-mode"
+            >
+              <Zap className="h-4 w-4 mr-1" />
+              Simple
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsExiting(true)}
+              data-testid="button-exit-emergency"
+            >
+              <X className="h-4 w-4 mr-1" />
+              Exit
+            </Button>
+          </div>
         </div>
+
+        <Card className="bg-slate-800/50 border-slate-700">
+          <CardContent className="p-4">
+            <p className="text-sm text-slate-400 mb-3">What to do first:</p>
+            <div className="grid grid-cols-4 gap-2">
+              {QUICK_ACTIONS.map((action) => (
+                <div key={action.action} className="flex flex-col items-center">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => { 
+                      setCurrentStep(action.action as any); 
+                      handleAction(`quick-${action.action}`); 
+                    }}
+                    data-testid={`button-quick-${action.action}`}
+                  >
+                    {action.label}
+                  </Button>
+                  <span className="text-xs text-slate-500 mt-1">{action.description}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {isExiting ? (
           <Card className="bg-slate-800 border-slate-700">
@@ -181,6 +376,16 @@ export default function EmergencyScreen() {
                   Breathe
                 </Button>
               )}
+              <Button
+                variant={currentStep === 'sensory' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => { setCurrentStep('sensory'); handleAction('sensory'); }}
+                className="shrink-0"
+                data-testid="button-step-sensory"
+              >
+                <Hand className="h-4 w-4 mr-1" />
+                Sensory
+              </Button>
               <Button
                 variant={currentStep === 'cards' ? 'default' : 'outline'}
                 size="sm"
@@ -254,6 +459,18 @@ export default function EmergencyScreen() {
                       <ChevronRight className="h-4 w-4" />
                     </Button>
                   </div>
+                  
+                  <Separator className="bg-slate-700" />
+                  
+                  <Button
+                    variant="outline"
+                    className="w-full border-slate-600"
+                    onClick={() => setShowGroundingScript(true)}
+                    data-testid="button-show-script"
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Grounding Script (read to me)
+                  </Button>
                 </CardContent>
               </Card>
             )}
@@ -286,6 +503,38 @@ export default function EmergencyScreen() {
                       Well done. Take another moment if you need.
                     </p>
                   )}
+                  <p className="text-xs text-slate-600 pt-4">
+                    This is 4-7-8 breathing. It activates your calming nervous system.
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+
+            {currentStep === 'sensory' && (
+              <Card className="bg-slate-800 border-slate-700">
+                <CardHeader>
+                  <CardTitle className="text-lg text-slate-100 flex items-center gap-2">
+                    <Hand className="h-5 w-5 text-purple-400" />
+                    Sensory-Safe Prompts
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-slate-400 mb-4">
+                    Try any of these to shift your sensory state:
+                  </p>
+                  {SENSORY_PROMPTS.map((prompt, i) => (
+                    <div 
+                      key={i}
+                      className="flex items-center gap-3 p-3 bg-slate-700/30 rounded-lg hover:bg-slate-700/50 transition-colors cursor-pointer"
+                      onClick={() => handleAction(`sensory-${prompt.label}`)}
+                    >
+                      <prompt.icon className="h-5 w-5 text-purple-400 shrink-0" />
+                      <div>
+                        <p className="text-slate-200 font-medium">{prompt.label}</p>
+                        <p className="text-xs text-slate-500">{prompt.description}</p>
+                      </div>
+                    </div>
+                  ))}
                 </CardContent>
               </Card>
             )}
@@ -352,10 +601,14 @@ export default function EmergencyScreen() {
                   </div>
                   
                   {profile.supportPerson.phone && (
-                    <div className="flex items-center gap-3 p-3 bg-slate-700/30 rounded-lg">
+                    <a 
+                      href={`tel:${profile.supportPerson.phone}`}
+                      className="flex items-center gap-3 p-3 bg-green-900/30 rounded-lg border border-green-700/50 hover:bg-green-900/50 transition-colors"
+                    >
                       <Phone className="h-5 w-5 text-green-400" />
                       <span className="text-slate-100">{profile.supportPerson.phone}</span>
-                    </div>
+                      <span className="ml-auto text-sm text-green-400">Tap to call</span>
+                    </a>
                   )}
                   
                   {profile.supportPerson.email && (
@@ -370,6 +623,15 @@ export default function EmergencyScreen() {
                       <p className="text-sm text-slate-400">{profile.supportPerson.notes}</p>
                     </div>
                   )}
+
+                  <Separator className="bg-slate-700" />
+
+                  <div className="p-3 bg-blue-900/20 rounded-lg border border-blue-700/30">
+                    <p className="text-sm text-blue-300 mb-2">Contact plan reminder:</p>
+                    <p className="text-sm text-slate-400">
+                      You chose this person because they understand. It's okay to reach out. You don't need to explain everything.
+                    </p>
+                  </div>
 
                   <p className="text-xs text-slate-500 text-center">
                     This information is stored locally on your device only.
@@ -425,6 +687,49 @@ export default function EmergencyScreen() {
               </Button>
             </div>
           </>
+        )}
+
+        {showGroundingScript && !ultraSimpleMode && (
+          <div 
+            className="fixed inset-0 bg-slate-900 z-50 flex flex-col items-center justify-center p-6"
+            onClick={() => setShowGroundingScript(false)}
+          >
+            <div className="max-w-md space-y-6 text-center">
+              {GROUNDING_SCRIPTS[currentScript].icon && (
+                <GROUNDING_SCRIPTS[currentScript].icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />
+              )}
+              <h3 className="text-lg font-medium text-slate-300">
+                {GROUNDING_SCRIPTS[currentScript].title}
+              </h3>
+              <p className="text-2xl font-light leading-relaxed">
+                {GROUNDING_SCRIPTS[currentScript].content}
+              </p>
+              <div className="flex justify-center gap-4 pt-4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={(e) => { e.stopPropagation(); setCurrentScript(Math.max(0, currentScript - 1)); }}
+                  disabled={currentScript === 0}
+                  data-testid="button-prev-script"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </Button>
+                <span className="text-slate-500 self-center">
+                  {currentScript + 1} / {GROUNDING_SCRIPTS.length}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={(e) => { e.stopPropagation(); setCurrentScript(Math.min(GROUNDING_SCRIPTS.length - 1, currentScript + 1)); }}
+                  disabled={currentScript === GROUNDING_SCRIPTS.length - 1}
+                  data-testid="button-next-script"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </Button>
+              </div>
+              <p className="text-sm text-slate-600">Tap anywhere to close</p>
+            </div>
+          </div>
         )}
       </div>
     </div>

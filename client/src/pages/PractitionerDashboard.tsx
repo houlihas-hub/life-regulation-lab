@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
 import { 
   RefreshCw, 
   FileText, 
@@ -9,10 +11,26 @@ import {
   Pill, 
   Clock,
   Shield,
-  CheckCircle
+  CheckCircle,
+  TrendingUp,
+  AlertTriangle,
+  Heart,
+  Brain,
+  Calendar,
+  Moon,
+  Lightbulb,
+  StickyNote,
+  Download,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { cn } from "@/lib/utils";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 function ConsentGate({ onConsent }: { onConsent: () => void }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -35,21 +53,38 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
             <Shield className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-xl font-display">Practitioner Access</CardTitle>
+          <CardDescription className="pt-2">
+            Collaborative support view for coaching and self-awareness work
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="text-muted-foreground text-sm leading-relaxed space-y-3">
-            <p>
-              This section provides a read-only summary view of regulation data 
-              for collaborative coaching and practitioner support.
-            </p>
-            <p>
-              All data stays local to your device. Nothing is shared externally 
-              unless you choose to export it.
-            </p>
-            <p>
-              By enabling this view, you acknowledge this is for self-coaching 
-              support only — not clinical diagnosis or treatment.
-            </p>
+          <div className="text-muted-foreground text-sm leading-relaxed space-y-4">
+            <div className="p-3 bg-muted/50 rounded-lg">
+              <p className="font-medium text-foreground mb-1">What this view provides:</p>
+              <ul className="space-y-1 text-xs">
+                <li>• Read-only summary of regulation patterns</li>
+                <li>• Protocol and medication usage overview</li>
+                <li>• Capacity and symptom trends</li>
+                <li>• Space for session notes</li>
+              </ul>
+            </div>
+            
+            <div className="p-3 bg-muted/50 rounded-lg">
+              <p className="font-medium text-foreground mb-1">Privacy and safety:</p>
+              <ul className="space-y-1 text-xs">
+                <li>• All data stays local to your device</li>
+                <li>• Nothing is shared externally</li>
+                <li>• You control what to export or share</li>
+              </ul>
+            </div>
+
+            <div className="p-3 bg-amber-500/10 rounded-lg border border-amber-500/20">
+              <p className="font-medium text-amber-700 dark:text-amber-400 mb-1">Important note:</p>
+              <p className="text-xs">
+                This tool supports self-coaching and awareness work. It is not a substitute 
+                for clinical diagnosis, treatment, or professional mental health care.
+              </p>
+            </div>
           </div>
           <Button 
             onClick={onConsent} 
@@ -65,163 +100,355 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
   );
 }
 
-function RegulationUsageSection() {
+function CollapsibleSection({ 
+  title, 
+  icon: Icon, 
+  children, 
+  defaultOpen = false,
+  testId
+}: { 
+  title: string; 
+  icon: typeof Activity; 
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+  testId?: string;
+}) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  
   return (
-    <Card>
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <Card>
+        <CollapsibleTrigger className="w-full" data-testid={testId ? `button-toggle-${testId}` : undefined}>
+          <CardHeader className="pb-3 cursor-pointer rounded-t-lg">
+            <CardTitle className="text-base flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Icon className="w-4 h-4 text-primary" />
+                {title}
+              </div>
+              {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </CardTitle>
+          </CardHeader>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <CardContent className="pt-0">
+            {children}
+          </CardContent>
+        </CollapsibleContent>
+      </Card>
+    </Collapsible>
+  );
+}
+
+function ClientSummarySection() {
+  const [notes, setNotes] = useLocalStorage("life-lab-practitioner-client-notes", "");
+  
+  return (
+    <Card className="md:col-span-2 lg:col-span-3">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <RefreshCw className="w-4 h-4 text-primary" />
-          Regulation Loop Usage
+          <Heart className="w-4 h-4 text-primary" />
+          Client Summary
         </CardTitle>
+        <CardDescription>
+          Overview and notes for collaborative sessions
+        </CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Loops completed this week</span>
-            <Badge variant="secondary">0</Badge>
+      <CardContent className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="p-3 bg-muted/50 rounded-lg text-center">
+            <p className="text-2xl font-bold text-primary">—</p>
+            <p className="text-xs text-muted-foreground">Days Active</p>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Most used stage</span>
-            <span className="text-foreground">—</span>
+          <div className="p-3 bg-muted/50 rounded-lg text-center">
+            <p className="text-2xl font-bold text-primary">—</p>
+            <p className="text-xs text-muted-foreground">Loops Completed</p>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Average completion time</span>
-            <span className="text-foreground">—</span>
+          <div className="p-3 bg-muted/50 rounded-lg text-center">
+            <p className="text-2xl font-bold text-primary">—</p>
+            <p className="text-xs text-muted-foreground">Protocols Used</p>
           </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t">
-            No regulation loop data recorded yet.
+        </div>
+        
+        <Separator />
+        
+        <div className="space-y-2">
+          <label className="text-sm font-medium flex items-center gap-2">
+            <StickyNote className="w-4 h-4" />
+            Session Notes
+          </label>
+          <Textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Add notes about this client's progress, observations, or session plans..."
+            className="min-h-[100px]"
+            data-testid="input-session-notes"
+          />
+          <p className="text-xs text-muted-foreground">
+            Notes are stored locally and never shared externally.
           </p>
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function RegulationUsageSection() {
+  return (
+    <CollapsibleSection title="Regulation Loop Usage" icon={RefreshCw} defaultOpen={true} testId="regulation-usage">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Loops completed this week</span>
+          <Badge variant="secondary">0</Badge>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Most used stage</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Average completion time</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Stages often skipped</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">"I'm stuck" button usage</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          No regulation loop data recorded yet. Data will appear as the client uses the Regulation Loop.
+        </p>
+      </div>
+    </CollapsibleSection>
   );
 }
 
 function ProtocolUsageSection() {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base flex items-center gap-2">
-          <FileText className="w-4 h-4 text-primary" />
-          Protocol Usage
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Protocols used this week</span>
-            <Badge variant="secondary">0</Badge>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Most effective protocol</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Last protocol used</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t">
-            No protocol usage data recorded yet.
-          </p>
+    <CollapsibleSection title="Protocol Usage" icon={FileText} defaultOpen={true} testId="protocol-usage">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Protocols used this week</span>
+          <Badge variant="secondary">0</Badge>
         </div>
-      </CardContent>
-    </Card>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Most effective protocol</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Last protocol used</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Custom protocols created</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          No protocol usage data recorded yet.
+        </p>
+      </div>
+    </CollapsibleSection>
   );
 }
 
 function SymptomLogsSection() {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base flex items-center gap-2">
-          <Activity className="w-4 h-4 text-primary" />
-          Symptom Logs
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Entries this week</span>
-            <Badge variant="secondary">0</Badge>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Common triggers</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Trend</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t">
-            No symptom logs recorded yet.
-          </p>
+    <CollapsibleSection title="Symptom & Trigger Logs" icon={Activity} testId="symptom-logs">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Entries this week</span>
+          <Badge variant="secondary">0</Badge>
         </div>
-      </CardContent>
-    </Card>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Common triggers</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Trend</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Shutdown episodes</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          No symptom logs recorded yet.
+        </p>
+      </div>
+    </CollapsibleSection>
   );
 }
 
 function MedicationNotesSection() {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base flex items-center gap-2">
-          <Pill className="w-4 h-4 text-primary" />
-          Medication Notes
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Active medications</span>
-            <Badge variant="secondary">0</Badge>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Adherence rate</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Notes this week</span>
-            <span className="text-foreground">0</span>
-          </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t">
-            No medication data recorded yet.
+    <CollapsibleSection title="Medication Notes" icon={Pill} testId="medication-notes">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Active medications</span>
+          <Badge variant="secondary">0</Badge>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Adherence rate</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Side effects noted</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Effectiveness rating</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          No medication data recorded yet.
+        </p>
+      </div>
+    </CollapsibleSection>
+  );
+}
+
+function CapacityTrendsSection() {
+  return (
+    <CollapsibleSection title="Capacity Trends" icon={TrendingUp} testId="capacity-trends">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Average capacity this week</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Lowest day</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Highest day</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Weekly trend</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          Capacity data will appear as the client logs check-ins.
+        </p>
+      </div>
+    </CollapsibleSection>
+  );
+}
+
+function CycleCorrelationsSection() {
+  return (
+    <CollapsibleSection title="Cycle Correlations" icon={Moon} testId="cycle-correlations">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Cycle tracking enabled</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Current phase</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Phase-symptom correlations</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          Cycle correlation data will appear when cycle tracking is active.
+        </p>
+      </div>
+    </CollapsibleSection>
+  );
+}
+
+function RecentPatternsSection() {
+  return (
+    <CollapsibleSection title="Recent Patterns" icon={Lightbulb} testId="recent-patterns">
+      <div className="space-y-3">
+        <div className="p-3 bg-muted/30 rounded-lg">
+          <p className="text-sm text-muted-foreground">
+            Pattern analysis will appear here as more data is collected. 
+            The system looks for correlations between triggers, symptoms, 
+            time of day, and cycle phases.
           </p>
         </div>
-      </CardContent>
-    </Card>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Detected patterns</span>
+          <Badge variant="secondary">0</Badge>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Pattern confidence</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          Patterns are calculated locally. No data leaves your device.
+        </p>
+      </div>
+    </CollapsibleSection>
+  );
+}
+
+function EmergencyUsageSection() {
+  return (
+    <CollapsibleSection title="Emergency Screen Usage" icon={AlertTriangle} testId="emergency-usage">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Emergency sessions this month</span>
+          <Badge variant="secondary">0</Badge>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Most used tool</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Average session duration</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Exit reason trends</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          Emergency usage data helps understand crisis patterns.
+        </p>
+      </div>
+    </CollapsibleSection>
   );
 }
 
 function RecentActivitySection() {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base flex items-center gap-2">
-          <Clock className="w-4 h-4 text-primary" />
-          Recent Activity Summary
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Last check-in</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">TRACE cycles this week</span>
-            <Badge variant="secondary">0</Badge>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Capacity trend</span>
-            <span className="text-foreground">—</span>
-          </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t">
-            No recent activity to display.
-          </p>
+    <CollapsibleSection title="Recent Activity Summary" icon={Clock} defaultOpen={true} testId="recent-activity">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Last check-in</span>
+          <span className="text-foreground">—</span>
         </div>
-      </CardContent>
-    </Card>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">TRACE cycles this week</span>
+          <Badge variant="secondary">0</Badge>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Capacity trend</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Days since last shutdown</span>
+          <span className="text-foreground">—</span>
+        </div>
+        <Separator className="my-2" />
+        <p className="text-xs text-muted-foreground">
+          No recent activity to display.
+        </p>
+      </div>
+    </CollapsibleSection>
   );
 }
 
@@ -240,26 +467,41 @@ export default function PractitionerDashboard() {
 
   return (
     <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground" data-testid="text-practitioner-title">
-          Practitioner Dashboard
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Read-only summary view for collaborative coaching support
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground" data-testid="text-practitioner-title">
+            Practitioner Dashboard
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Read-only summary view for collaborative coaching support
+          </p>
+        </div>
+        <Button variant="outline" size="sm" className="gap-2 self-start" data-testid="button-export-summary">
+          <Download className="w-4 h-4" />
+          Export Summary
+        </Button>
       </div>
+
+      <ClientSummarySection />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <RegulationUsageSection />
         <ProtocolUsageSection />
+        <RecentActivitySection />
         <SymptomLogsSection />
         <MedicationNotesSection />
-        <RecentActivitySection />
+        <CapacityTrendsSection />
+        <CycleCorrelationsSection />
+        <RecentPatternsSection />
+        <EmergencyUsageSection />
       </div>
 
-      <div className="pt-4 border-t">
+      <div className="pt-4 border-t space-y-2">
         <p className="text-xs text-muted-foreground text-center">
           All data is stored locally on your device. This view is for self-coaching support only.
+        </p>
+        <p className="text-xs text-muted-foreground text-center">
+          Data shown here is read-only and summarized for collaborative review.
         </p>
       </div>
     </div>
