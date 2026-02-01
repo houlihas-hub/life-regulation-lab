@@ -53,10 +53,10 @@ function PractitionerModeToggle({
             </div>
             <div>
               <Label htmlFor="practitioner-mode-toggle" className="text-base font-medium">
-                Practitioner Mode
+                Support Mode
               </Label>
               <p className="text-sm text-muted-foreground">
-                {isEnabled ? "Dashboard and tools are active" : "Enable to access practitioner tools"}
+                {isEnabled ? "Dashboard and tools are active" : "Enable to access support tools"}
               </p>
             </div>
           </div>
@@ -142,7 +142,7 @@ function ConsentGate() {
             </div>
           </div>
           <p className="text-center text-sm text-muted-foreground">
-            Use the toggle above to enable practitioner tools.
+            Use the toggle above to enable support tools.
           </p>
         </CardContent>
       </Card>

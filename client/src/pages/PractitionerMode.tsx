@@ -31,10 +31,10 @@ export default function PractitionerMode() {
       <div className="space-y-2">
         <h1 className="text-2xl font-display font-semibold flex items-center gap-3">
           <Users className="w-6 h-6 text-primary" />
-          Practitioner Mode
+          Support Mode
         </h1>
         <p className="text-muted-foreground">
-          Enable practitioner tools and dashboard.
+          Enable support tools and dashboard.
         </p>
       </div>
 
@@ -43,7 +43,7 @@ export default function PractitionerMode() {
           <CardTitle className="flex items-center justify-between">
             <span className="flex items-center gap-2">
               <Shield className="w-5 h-5 text-primary" />
-              Practitioner Mode
+              Support Mode
             </span>
             <Badge 
               variant={isPractitionerMode ? "default" : "secondary"}
@@ -70,10 +70,10 @@ export default function PractitionerMode() {
               <Users className="w-5 h-5 text-muted-foreground" />
               <div>
                 <Label htmlFor="practitioner-toggle" className="text-base font-medium">
-                  Enable Practitioner Mode
+                  Enable Support Mode
                 </Label>
                 <p className="text-sm text-muted-foreground">
-                  Enables practitioner tools within People I Support
+                  Enables support tools within People I Support
                 </p>
               </div>
             </div>
@@ -89,7 +89,7 @@ export default function PractitionerMode() {
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-muted-foreground mt-0.5" />
               <div className="space-y-2 text-sm text-muted-foreground">
-                <p className="font-medium text-foreground">About Practitioner Mode:</p>
+                <p className="font-medium text-foreground">About Support Mode:</p>
                 <ul className="space-y-1 list-disc list-inside">
                   <li>"People I Support" is always available in the sidebar footer</li>
                   <li>Dashboard content appears within People I Support when enabled</li>
