@@ -1,0 +1,41 @@
+Lock the current architecture, emotional flows, companion identity, and ND‑aligned design in their present state. Do not rewrite, optimise, simplify, or restructure any existing modules. This is a preservation directive, not a modification request.
+1. Emotional Architecture (Freeze Completely)
+• 	Preserve all emotional flows exactly as they are.
+• 	Do not alter tone, pacing, warmth, or companion presence.
+• 	Do not merge, simplify, or refactor any emotional modules.
+• 	Do not modify any v56–v100 content.
+2. Companion Identity (Freeze Completely)
+• 	Maintain the current voice, cadence, and emotional consistency.
+• 	Do not adjust language, tone, or style.
+• 	Do not introduce new companion behaviours.
+• 	Do not remove or rewrite existing ones.
+3. ND‑Aligned Design (Freeze Completely)
+• 	Preserve all capacity‑based flows.
+• 	Preserve all grounding, stillness, reflection, and identity modules.
+• 	Do not change sensory load, pacing, or cognitive‑friendly structures.
+4. Navigation & Sidebar (Freeze Except for Bug Fixes)
+• 	Keep the current sidebar hierarchy exactly as it is.
+• 	Keep “People I Support” as the canonical practitioner entry.
+• 	Allow only future bug fixes, not structural changes.
+5. Practitioner Mode (Freeze Logic)
+• 	Preserve the toggle behaviour exactly as implemented.
+• 	Keep practitioner tools isolated from user‑facing flows.
+• 	Do not merge, rename, or restructure practitioner components.
+6. Routing (Freeze Except for Bug Fixes)
+• 	Maintain all current routes.
+• 	Fix only broken links if they appear in the future.
+• 	Do not consolidate or remove routes that are functioning.
+7. Components & Imports (Freeze Except for Bug Fixes)
+• 	Do not refactor or reorganise components.
+• 	Fix only genuine errors if they arise.
+8. Long‑Arc Continuity (Freeze Completely)
+• 	Preserve all identity, meaning, transition, renewal, and integration layers.
+• 	Do not rewrite or simplify long‑arc modules.
+9. No Auto‑Optimisation
+• 	Do not auto‑clean, auto‑refactor, or auto‑simplify any part of the codebase.
+• 	Do not remove “unused” components unless they cause errors.
+10. Future Changes Must Be Additive Only
+• 	Any future updates must be small, additive, and non‑disruptive.
+• 	No structural, emotional, or architectural rewrites allowed.
+This freeze directive protects the entire v100 ecosystem.
+Do not modify anything unless explicitly instructed in a future prompt.
