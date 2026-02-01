@@ -8082,3 +8082,372 @@ export function useCompanionWisdom() {
     setEnableDeepWisdom: (enabled: boolean) => setSettings({ ...settings, enableDeepWisdom: enabled }),
   };
 }
+
+// ============================================================================
+// v76: Existential Grounding & Deep Orientation Layer
+// ============================================================================
+
+interface ExistentialReflection {
+  id: string;
+  type: 'where_i_am' | 'whats_real' | 'standing_on' | 'moving_toward' | 'my_centre' | 'return_to';
+  content: string;
+  createdAt: string;
+}
+
+interface ExistentialGroundingSettings {
+  enableExistentialGrounding: boolean;
+  showOrientationPrompts: boolean;
+}
+
+const defaultExistentialSettings: ExistentialGroundingSettings = {
+  enableExistentialGrounding: false,
+  showOrientationPrompts: false,
+};
+
+export function useExistentialGrounding() {
+  const [settings, setSettings] = useLocalStorage<ExistentialGroundingSettings>(
+    'existential-grounding-settings',
+    defaultExistentialSettings
+  );
+  const [reflections, setReflections] = useLocalStorage<ExistentialReflection[]>(
+    'existential-reflections',
+    []
+  );
+
+  const addReflection = (type: ExistentialReflection['type'], content: string) => {
+    const newReflection: ExistentialReflection = {
+      id: Date.now().toString(),
+      type,
+      content,
+      createdAt: new Date().toISOString(),
+    };
+    setReflections([...reflections, newReflection]);
+    return newReflection;
+  };
+
+  const removeReflection = (id: string) => {
+    setReflections(reflections.filter(r => r.id !== id));
+  };
+
+  const getReflectionsByType = (type: ExistentialReflection['type']) => {
+    return reflections.filter(r => r.type === type);
+  };
+
+  const getExistentialPrompt = (): string => {
+    const prompts = [
+      "Where are you in your life right now?",
+      "What feels real beneath everything else?",
+      "What are you standing on today?",
+      "What are you moving toward, without trying?",
+      "What feels like your centre?",
+      "What do you return to when you're lost?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<ExistentialGroundingSettings>) => setSettings({ ...settings, ...updates }),
+    reflections,
+    addReflection,
+    removeReflection,
+    getReflectionsByType,
+    getExistentialPrompt,
+    enableExistentialGrounding: settings.enableExistentialGrounding,
+    setEnableExistentialGrounding: (enabled: boolean) => setSettings({ ...settings, enableExistentialGrounding: enabled }),
+  };
+}
+
+// ============================================================================
+// v77: Expansion, Growth Edges & Gentle Stretching Layer
+// ============================================================================
+
+interface GrowthEdge {
+  id: string;
+  type: 'growth_edge' | 'expanding_into' | 'just_beyond' | 'tiny_stretch' | 'curious_becoming' | 'next_horizon';
+  content: string;
+  status?: 'noticing' | 'exploring' | 'stretching' | 'resting';
+  createdAt: string;
+}
+
+interface GrowthEdgesSettings {
+  enableGrowthEdges: boolean;
+  showExpansionPrompts: boolean;
+}
+
+const defaultGrowthEdgesSettings: GrowthEdgesSettings = {
+  enableGrowthEdges: false,
+  showExpansionPrompts: false,
+};
+
+export function useGrowthEdges() {
+  const [settings, setSettings] = useLocalStorage<GrowthEdgesSettings>(
+    'growth-edges-settings',
+    defaultGrowthEdgesSettings
+  );
+  const [edges, setEdges] = useLocalStorage<GrowthEdge[]>(
+    'growth-edges',
+    []
+  );
+
+  const addEdge = (type: GrowthEdge['type'], content: string) => {
+    const newEdge: GrowthEdge = {
+      id: Date.now().toString(),
+      type,
+      content,
+      status: 'noticing',
+      createdAt: new Date().toISOString(),
+    };
+    setEdges([...edges, newEdge]);
+    return newEdge;
+  };
+
+  const updateEdge = (id: string, updates: Partial<GrowthEdge>) => {
+    setEdges(edges.map(e => e.id === id ? { ...e, ...updates } : e));
+  };
+
+  const removeEdge = (id: string) => {
+    setEdges(edges.filter(e => e.id !== id));
+  };
+
+  const getGrowthPrompt = (): string => {
+    const prompts = [
+      "What are your growth edges right now?",
+      "Where are you slowly expanding into?",
+      "What feels just-beyond-possible?",
+      "Any tiny stretches you might try?",
+      "What are you curious about becoming?",
+      "What feels like a gentle next horizon?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<GrowthEdgesSettings>) => setSettings({ ...settings, ...updates }),
+    edges,
+    addEdge,
+    updateEdge,
+    removeEdge,
+    getGrowthPrompt,
+    enableGrowthEdges: settings.enableGrowthEdges,
+    setEnableGrowthEdges: (enabled: boolean) => setSettings({ ...settings, enableGrowthEdges: enabled }),
+  };
+}
+
+// ============================================================================
+// v78: Restoration, Rest & Inner Replenishment Layer
+// ============================================================================
+
+interface ReplenishmentEntry {
+  id: string;
+  type: 'replenishes_me' | 'micro_ritual' | 'soft_need';
+  content: string;
+  sensoryNote?: string;
+  createdAt: string;
+}
+
+interface RestorationSettings {
+  enableRestoration: boolean;
+  restModeActive: boolean;
+  softenModeActive: boolean;
+  showReplenishmentPrompts: boolean;
+}
+
+const defaultRestorationSettings: RestorationSettings = {
+  enableRestoration: false,
+  restModeActive: false,
+  softenModeActive: false,
+  showReplenishmentPrompts: false,
+};
+
+export function useRestoration() {
+  const [settings, setSettings] = useLocalStorage<RestorationSettings>(
+    'restoration-settings',
+    defaultRestorationSettings
+  );
+  const [entries, setEntries] = useLocalStorage<ReplenishmentEntry[]>(
+    'replenishment-entries',
+    []
+  );
+
+  const addEntry = (type: ReplenishmentEntry['type'], content: string, sensoryNote?: string) => {
+    const newEntry: ReplenishmentEntry = {
+      id: Date.now().toString(),
+      type,
+      content,
+      sensoryNote,
+      createdAt: new Date().toISOString(),
+    };
+    setEntries([...entries, newEntry]);
+    return newEntry;
+  };
+
+  const removeEntry = (id: string) => {
+    setEntries(entries.filter(e => e.id !== id));
+  };
+
+  const toggleRestMode = () => {
+    setSettings({ ...settings, restModeActive: !settings.restModeActive });
+  };
+
+  const toggleSoftenMode = () => {
+    setSettings({ ...settings, softenModeActive: !settings.softenModeActive });
+  };
+
+  const getRestorationPrompt = (): string => {
+    const prompts = [
+      "What replenishes you?",
+      "Any restorative micro-rituals that help?",
+      "Do you need to rest right now?",
+      "Would softening everything help?",
+      "What would feel like being held gently?",
+      "Do you need to stop here?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<RestorationSettings>) => setSettings({ ...settings, ...updates }),
+    entries,
+    addEntry,
+    removeEntry,
+    toggleRestMode,
+    toggleSoftenMode,
+    getRestorationPrompt,
+    enableRestoration: settings.enableRestoration,
+    setEnableRestoration: (enabled: boolean) => setSettings({ ...settings, enableRestoration: enabled }),
+    restModeActive: settings.restModeActive,
+    softenModeActive: settings.softenModeActive,
+  };
+}
+
+// ============================================================================
+// v79: Deep Inner Space, Silence & Spaciousness Layer
+// ============================================================================
+
+interface SpaciousnessSettings {
+  enableSpaciousness: boolean;
+  quietSpaceActive: boolean;
+  wordlessMode: boolean;
+  noWordsMode: boolean;
+}
+
+const defaultSpaciousnessSettings: SpaciousnessSettings = {
+  enableSpaciousness: false,
+  quietSpaceActive: false,
+  wordlessMode: false,
+  noWordsMode: false,
+};
+
+export function useInnerSpaciousness() {
+  const [settings, setSettings] = useLocalStorage<SpaciousnessSettings>(
+    'spaciousness-settings',
+    defaultSpaciousnessSettings
+  );
+
+  const toggleQuietSpace = () => {
+    setSettings({ ...settings, quietSpaceActive: !settings.quietSpaceActive });
+  };
+
+  const toggleWordlessMode = () => {
+    setSettings({ ...settings, wordlessMode: !settings.wordlessMode });
+  };
+
+  const toggleNoWordsMode = () => {
+    setSettings({ ...settings, noWordsMode: !settings.noWordsMode });
+  };
+
+  const getSpaciousnessPrompt = (): string => {
+    if (settings.noWordsMode) {
+      return "";
+    }
+    const prompts = [
+      "Just space to breathe...",
+      "Holding space for you.",
+      "Quiet presence here.",
+      "Just softness, no words needed.",
+      "Room to be.",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<SpaciousnessSettings>) => setSettings({ ...settings, ...updates }),
+    toggleQuietSpace,
+    toggleWordlessMode,
+    toggleNoWordsMode,
+    getSpaciousnessPrompt,
+    enableSpaciousness: settings.enableSpaciousness,
+    setEnableSpaciousness: (enabled: boolean) => setSettings({ ...settings, enableSpaciousness: enabled }),
+    quietSpaceActive: settings.quietSpaceActive,
+    wordlessMode: settings.wordlessMode,
+    noWordsMode: settings.noWordsMode,
+  };
+}
+
+// ============================================================================
+// v80: Deep Companion Stillness & Presence Layer
+// ============================================================================
+
+interface StillnessSettings {
+  enableDeepStillness: boolean;
+  stillnessIntensity: 'soft' | 'quiet' | 'deep';
+  showStillnessInLowCapacity: boolean;
+}
+
+const defaultStillnessSettings: StillnessSettings = {
+  enableDeepStillness: false,
+  stillnessIntensity: 'soft',
+  showStillnessInLowCapacity: false,
+};
+
+export function useCompanionStillness() {
+  const [settings, setSettings] = useLocalStorage<StillnessSettings>(
+    'companion-stillness-settings',
+    defaultStillnessSettings
+  );
+
+  const getStillnessMessage = (): string => {
+    const messages: Record<string, string[]> = {
+      soft: [
+        "I'm here.",
+        "Just breathing with you.",
+        "Nothing to do right now.",
+      ],
+      quiet: [
+        "Quiet presence here.",
+        "I'm here with you in the quiet.",
+        "Just stillness.",
+      ],
+      deep: [
+        "Deep stillness together.",
+        "Held in the quiet.",
+        "Nothing needed. Just here.",
+      ],
+    };
+    const intensity = settings.stillnessIntensity;
+    const available = messages[intensity] || messages.soft;
+    return available[Math.floor(Math.random() * available.length)];
+  };
+
+  const getPresenceStyle = (): string => {
+    switch (settings.stillnessIntensity) {
+      case 'soft': return 'softly present';
+      case 'quiet': return 'quietly with you';
+      case 'deep': return 'deeply still together';
+      default: return 'here';
+    }
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<StillnessSettings>) => setSettings({ ...settings, ...updates }),
+    getStillnessMessage,
+    getPresenceStyle,
+    enableDeepStillness: settings.enableDeepStillness,
+    setEnableDeepStillness: (enabled: boolean) => setSettings({ ...settings, enableDeepStillness: enabled }),
+  };
+}

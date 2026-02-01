@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity, useMeaningOrientation, usePossibilityHorizons, useDeepGrounding, useLifeArcContinuity, useCompanionWisdom } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity, useMeaningOrientation, usePossibilityHorizons, useDeepGrounding, useLifeArcContinuity, useCompanionWisdom, useExistentialGrounding, useGrowthEdges, useRestoration, useInnerSpaciousness, useCompanionStillness } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity, Target, Wand2, Wind, History, GraduationCap } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity, Target, Wand2, Wind, History, GraduationCap, Circle, Expand, BedDouble, CloudFog, Pause } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -46,6 +46,13 @@ export default function Settings() {
   const { enableDeepGrounding, setEnableDeepGrounding, enableSlowDownMode, setEnableSlowDownMode } = useDeepGrounding();
   const { enableLifeArcTools, setEnableLifeArcTools } = useLifeArcContinuity();
   const { enableDeepWisdom, setEnableDeepWisdom } = useCompanionWisdom();
+  
+  // v76-v80 hooks
+  const { enableExistentialGrounding, setEnableExistentialGrounding } = useExistentialGrounding();
+  const { enableGrowthEdges, setEnableGrowthEdges } = useGrowthEdges();
+  const { enableRestoration, setEnableRestoration } = useRestoration();
+  const { enableSpaciousness, setEnableSpaciousness } = useInnerSpaciousness();
+  const { enableDeepStillness, setEnableDeepStillness } = useCompanionStillness();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -1367,6 +1374,141 @@ export default function Settings() {
                 checked={enableDeepWisdom}
                 onCheckedChange={(checked) => { setEnableDeepWisdom(checked); showMessage('settings_save'); }}
                 data-testid="switch-deep-wisdom"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v76: Existential Grounding & Deep Orientation */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Circle className="w-5 h-5 text-primary" />
+              Existential Grounding
+            </CardTitle>
+            <CardDescription>Gentle orientation tools for where you are in life.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Compass className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Existential Tools</Label>
+                  <p className="text-xs text-muted-foreground">Where I am, what feels real, my centre, what I return to</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableExistentialGrounding}
+                onCheckedChange={(checked) => { setEnableExistentialGrounding(checked); showMessage('settings_save'); }}
+                data-testid="switch-existential-grounding"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v77: Expansion, Growth Edges & Gentle Stretching */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Expand className="w-5 h-5 text-primary" />
+              Growth Edges
+            </CardTitle>
+            <CardDescription>Gentle, pressure-free expansion tools.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <TrendingUp className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Growth Edge Tools</Label>
+                  <p className="text-xs text-muted-foreground">Slowly expanding, just-beyond-possible, tiny stretches</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableGrowthEdges}
+                onCheckedChange={(checked) => { setEnableGrowthEdges(checked); showMessage('settings_save'); }}
+                data-testid="switch-growth-edges"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v78: Restoration, Rest & Inner Replenishment */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BedDouble className="w-5 h-5 text-primary" />
+              Restoration & Rest
+            </CardTitle>
+            <CardDescription>Deep rest and replenishment support.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Restoration Tools</Label>
+                  <p className="text-xs text-muted-foreground">Rest mode, soften everything, micro-rituals, what replenishes</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableRestoration}
+                onCheckedChange={(checked) => { setEnableRestoration(checked); showMessage('settings_save'); }}
+                data-testid="switch-restoration"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v79: Deep Inner Space, Silence & Spaciousness */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CloudFog className="w-5 h-5 text-primary" />
+              Inner Spaciousness
+            </CardTitle>
+            <CardDescription>Silence, space, and wordless presence.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Wind className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Spaciousness Tools</Label>
+                  <p className="text-xs text-muted-foreground">Quiet space, wordless grounding, no words mode</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableSpaciousness}
+                onCheckedChange={(checked) => { setEnableSpaciousness(checked); showMessage('settings_save'); }}
+                data-testid="switch-spaciousness"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v80: Deep Companion Stillness & Presence */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Pause className="w-5 h-5 text-primary" />
+              Companion Stillness
+            </CardTitle>
+            <CardDescription>A gentle, steady, non-intrusive presence in stillness.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <HeartHandshake className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Deep Stillness</Label>
+                  <p className="text-xs text-muted-foreground">Quiet presence, grounded silence, attuned pacing</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDeepStillness}
+                onCheckedChange={(checked) => { setEnableDeepStillness(checked); showMessage('settings_save'); }}
+                data-testid="switch-deep-stillness"
               />
             </div>
           </CardContent>

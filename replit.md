@@ -74,3 +74,10 @@ Ongoing development focuses on performance, accessibility, personalization, loca
 - **v73: Deep Grounding** (`useDeepGrounding`): Grounding sequences, safety anchors, slow-down mode
 - **v74: Life-Arc Continuity** (`useLifeArcContinuity`): Shifted over time, evolving story
 - **v75: Companion Wisdom** (`useCompanionWisdom`): Deeper wisdom, grounded presence, emotional resonance
+
+### v76-v80 Enhancement Pass
+- **v76: Existential Grounding** (`useExistentialGrounding`): Where I am in life, what feels real, my centre
+- **v77: Growth Edges** (`useGrowthEdges`): Slowly expanding, just-beyond-possible, tiny stretches
+- **v78: Restoration** (`useRestoration`): Rest mode, soften everything, micro-rituals, replenishment
+- **v79: Inner Spaciousness** (`useInnerSpaciousness`): Quiet space, wordless grounding, no words mode
+- **v80: Companion Stillness** (`useCompanionStillness`): Deep stillness, quiet presence, attuned pacing
