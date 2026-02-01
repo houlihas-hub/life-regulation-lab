@@ -1,4 +1,4 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,14 @@ export default function Settings() {
   const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
   const { currentTier, getTierInfo, canAccess } = useSubscription();
   const { preferences, setPreference, applyPreferencesToDocument } = useAppPreferences();
+  const { settings: contextSettings, updateSettings: updateContextSettings, slowModeActive, gentlerMode, toggleSlowMode, toggleGentlerMode } = useContextAwareFlow();
+  const { preferences: expressionPrefs, updatePreferences: updateExpressionPrefs } = useMultiModalExpression();
+  const { settings: emotionalSettings, updateSettings: updateEmotionalSettings } = useEmotionalAttunement();
+  const { settings: companionSettings, updateSettings: updateCompanionSettings } = useCompanionIdentity();
+  const { rhythmSettings, updateRhythmSettings, tinyStepModeActive, toggleTinyStepMode } = useRitualsRhythms();
+  const { enableFlowSuggestions, toggleFlowSuggestions } = useFlowIntelligence();
+  const { enableRelatedSuggestions, enableContextualHints, toggleRelatedSuggestions, toggleContextualHints } = useEcosystemLinking();
+  const { healthStatus, runHealthCheck } = useAppStability();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -358,6 +366,295 @@ export default function Settings() {
                   data-testid="switch-simplified-ui"
                 />
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Context-Aware Flow (v46) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Clock className="w-5 h-5 text-primary" />
+              Context-Aware Flow
+            </CardTitle>
+            <CardDescription>Optional gentle adjustments based on your state.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Zap className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Slow Mode</Label>
+                  <p className="text-xs text-muted-foreground">Reduce pace when needed</p>
+                </div>
+              </div>
+              <Switch
+                checked={slowModeActive}
+                onCheckedChange={() => { toggleSlowMode(); showMessage('settings_save'); }}
+                data-testid="switch-slow-mode"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Gentler Version</Label>
+                  <p className="text-xs text-muted-foreground">Softer colors and larger text</p>
+                </div>
+              </div>
+              <Switch
+                checked={gentlerMode}
+                onCheckedChange={() => { toggleGentlerMode(); showMessage('settings_save'); }}
+                data-testid="switch-gentler-mode"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Time-of-Day Tone</Label>
+                  <p className="text-xs text-muted-foreground">Adjust tone based on time</p>
+                </div>
+              </div>
+              <Switch
+                checked={contextSettings.timeOfDayToneShifts}
+                onCheckedChange={(checked) => { updateContextSettings({ timeOfDayToneShifts: checked }); showMessage('settings_save'); }}
+                data-testid="switch-time-tone"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Bookmark className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Continue Where Left Off</Label>
+                  <p className="text-xs text-muted-foreground">Show prompts to resume</p>
+                </div>
+              </div>
+              <Switch
+                checked={contextSettings.continueWhereLeftOff}
+                onCheckedChange={(checked) => { updateContextSettings({ continueWhereLeftOff: checked }); showMessage('settings_save'); }}
+                data-testid="switch-continue"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Emotional Attunement (v51) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Heart className="w-5 h-5 text-primary" />
+              Emotional Attunement
+            </CardTitle>
+            <CardDescription>Optional gentle responses based on how you're feeling.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Lightbulb className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Grounding Lines</Label>
+                  <p className="text-xs text-muted-foreground">Show "I'm here with you" messages</p>
+                </div>
+              </div>
+              <Switch
+                checked={emotionalSettings.groundingLines}
+                onCheckedChange={(checked) => { updateEmotionalSettings({ groundingLines: checked }); showMessage('settings_save'); }}
+                data-testid="switch-grounding"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Softer Responses</Label>
+                  <p className="text-xs text-muted-foreground">Gentler tone when overwhelmed</p>
+                </div>
+              </div>
+              <Switch
+                checked={emotionalSettings.softerResponsesWhenOverwhelmed}
+                onCheckedChange={(checked) => { updateEmotionalSettings({ softerResponsesWhenOverwhelmed: checked }); showMessage('settings_save'); }}
+                data-testid="switch-softer"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Zap className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Energising Responses</Label>
+                  <p className="text-xs text-muted-foreground">Gentle encouragement when low</p>
+                </div>
+              </div>
+              <Switch
+                checked={emotionalSettings.energizingResponsesWhenLow}
+                onCheckedChange={(checked) => { updateEmotionalSettings({ energizingResponsesWhenLow: checked }); showMessage('settings_save'); }}
+                data-testid="switch-energising"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Rhythms & Rituals (v53) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Activity className="w-5 h-5 text-primary" />
+              Rhythms & Rituals
+            </CardTitle>
+            <CardDescription>Optional grounding routines and transition moments.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sun className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Morning Grounding</Label>
+                  <p className="text-xs text-muted-foreground">Gentle start to the day</p>
+                </div>
+              </div>
+              <Switch
+                checked={rhythmSettings.enableMorningGrounding}
+                onCheckedChange={(checked) => { updateRhythmSettings({ enableMorningGrounding: checked }); showMessage('settings_save'); }}
+                data-testid="switch-morning"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Moon className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Evening Decompression</Label>
+                  <p className="text-xs text-muted-foreground">Wind down before sleep</p>
+                </div>
+              </div>
+              <Switch
+                checked={rhythmSettings.enableEveningDecompression}
+                onCheckedChange={(checked) => { updateRhythmSettings({ enableEveningDecompression: checked }); showMessage('settings_save'); }}
+                data-testid="switch-evening"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Star className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Micro-Rituals</Label>
+                  <p className="text-xs text-muted-foreground">30-second grounding steps</p>
+                </div>
+              </div>
+              <Switch
+                checked={rhythmSettings.enableMicroRituals}
+                onCheckedChange={(checked) => { updateRhythmSettings({ enableMicroRituals: checked }); showMessage('settings_save'); }}
+                data-testid="switch-micro-rituals"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Focus className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Tiny Step Mode</Label>
+                  <p className="text-xs text-muted-foreground">When even small feels big</p>
+                </div>
+              </div>
+              <Switch
+                checked={tinyStepModeActive}
+                onCheckedChange={() => { toggleTinyStepMode(); showMessage('settings_save'); }}
+                data-testid="switch-tiny-step"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Companion Presence (v55) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              Companion Presence
+            </CardTitle>
+            <CardDescription>A gentle, consistent presence throughout the app.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Enable Companion</Label>
+                  <p className="text-xs text-muted-foreground">Gentle greetings and encouragements</p>
+                </div>
+              </div>
+              <Switch
+                checked={companionSettings.enableCompanionPresence}
+                onCheckedChange={(checked) => { updateCompanionSettings({ enableCompanionPresence: checked }); showMessage('settings_save'); }}
+                data-testid="switch-companion"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Eye className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Visual Cues</Label>
+                  <p className="text-xs text-muted-foreground">Subtle visual grounding</p>
+                </div>
+              </div>
+              <Switch
+                checked={companionSettings.showVisualCues}
+                onCheckedChange={(checked) => { updateCompanionSettings({ showVisualCues: checked }); showMessage('settings_save'); }}
+                data-testid="switch-visual-cues"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Internal Linking (v49/v54) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Link2 className="w-5 h-5 text-primary" />
+              Suggestions & Linking
+            </CardTitle>
+            <CardDescription>Optional hints and related content suggestions.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Lightbulb className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Flow Suggestions</Label>
+                  <p className="text-xs text-muted-foreground">"You might want this next"</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableFlowSuggestions}
+                onCheckedChange={() => { toggleFlowSuggestions(); showMessage('settings_save'); }}
+                data-testid="switch-flow-suggestions"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Link2 className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Related Guides</Label>
+                  <p className="text-xs text-muted-foreground">Show related content</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableRelatedSuggestions}
+                onCheckedChange={() => { toggleRelatedSuggestions(); showMessage('settings_save'); }}
+                data-testid="switch-related"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Contextual Hints</Label>
+                  <p className="text-xs text-muted-foreground">"This might help right now"</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableContextualHints}
+                onCheckedChange={() => { toggleContextualHints(); showMessage('settings_save'); }}
+                data-testid="switch-hints"
+              />
             </div>
           </CardContent>
         </Card>

@@ -3845,7 +3845,7 @@ export function useMedicationTracker() {
   // Summary generation
   const generateSummary = (title: string, start: Date, end: Date, questions: string[]): string => {
     const rangeLogs = getLogsForDateRange(start, end);
-    const medicationIds = [...new Set(rangeLogs.map(l => l.medicationId))];
+    const medicationIds = Array.from(new Set(rangeLogs.map(l => l.medicationId)));
     const medicationNames = medicationIds.map(id => {
       const med = medications.find(m => m.id === id);
       return med?.name || 'Unknown';
@@ -5648,8 +5648,8 @@ export function useEcosystemLinking() {
   const [crossLinks, setCrossLinks] = useLocalStorage<CrossLink[]>('life-lab-cross-links', []);
   const [quickAccess, setQuickAccess] = useLocalStorage<QuickAccessItem[]>('life-lab-quick-access', []);
   const [contextualHints, setContextualHints] = useLocalStorage<ContextualHint[]>('life-lab-contextual-hints', []);
-  const [enableRelatedSuggestions, setEnableRelatedSuggestions] = useLocalStorage<boolean>('life-lab-related-suggestions', true);
-  const [enableContextualHints, setEnableContextualHints] = useLocalStorage<boolean>('life-lab-enable-hints', true);
+  const [enableRelatedSuggestions, setEnableRelatedSuggestions] = useLocalStorage<boolean>('life-lab-related-suggestions', false);
+  const [enableContextualHints, setEnableContextualHints] = useLocalStorage<boolean>('life-lab-enable-hints', false);
 
   const addCrossLink = (
     sourceId: string, sourceType: CrossLink['sourceType'],
@@ -5945,5 +5945,556 @@ export function useAppStability() {
     exportBackup,
     importBackup,
     clearOldLogs,
+  };
+}
+
+// ============================================================================
+// VERSION 51: EMOTIONAL CONTEXT & ATTUNEMENT LAYER
+// ============================================================================
+
+export type EmotionalTemperature = 'calm' | 'neutral' | 'stressed' | 'overwhelmed' | 'low-energy' | 'energized';
+
+export interface EmotionalAttunementSettings {
+  toneAwareMessages: boolean;
+  softerResponsesWhenOverwhelmed: boolean;
+  energizingResponsesWhenLow: boolean;
+  emotionalTemperatureSensing: boolean;
+  slowStartAfterDifficult: boolean;
+  groundingLines: boolean;
+  pauseBeforeContinuing: boolean;
+}
+
+export interface EmotionalState {
+  currentTemperature: EmotionalTemperature;
+  lastDifficultEntry: Date | string | null;
+  consecutiveDifficultDays: number;
+  needsSlowStart: boolean;
+}
+
+export function useEmotionalAttunement() {
+  const [settings, setSettings] = useLocalStorage<EmotionalAttunementSettings>('life-lab-emotional-attunement', {
+    toneAwareMessages: false,
+    softerResponsesWhenOverwhelmed: false,
+    energizingResponsesWhenLow: false,
+    emotionalTemperatureSensing: false,
+    slowStartAfterDifficult: false,
+    groundingLines: false,
+    pauseBeforeContinuing: false,
+  });
+
+  const [emotionalState, setEmotionalState] = useLocalStorage<EmotionalState>('life-lab-emotional-state', {
+    currentTemperature: 'neutral',
+    lastDifficultEntry: null,
+    consecutiveDifficultDays: 0,
+    needsSlowStart: false,
+  });
+
+  const updateTemperature = (temperature: EmotionalTemperature) => {
+    const wasDifficult = temperature === 'overwhelmed' || temperature === 'stressed';
+    setEmotionalState({
+      ...emotionalState,
+      currentTemperature: temperature,
+      lastDifficultEntry: wasDifficult ? new Date().toISOString() : emotionalState.lastDifficultEntry,
+      needsSlowStart: wasDifficult && settings.slowStartAfterDifficult,
+    });
+  };
+
+  const getGroundingLine = (): string | null => {
+    if (!settings.groundingLines) return null;
+    const lines = [
+      "I'm here with you.",
+      "Take all the time you need.",
+      "You're doing something brave by checking in.",
+      "This moment is enough.",
+      "One breath at a time.",
+      "You don't have to fix anything right now.",
+      "It's okay to just be here.",
+    ];
+    return lines[Math.floor(Math.random() * lines.length)];
+  };
+
+  const getToneAdjustedMessage = (baseMessage: string): string => {
+    if (!settings.toneAwareMessages) return baseMessage;
+    const temp = emotionalState.currentTemperature;
+    if (temp === 'overwhelmed' && settings.softerResponsesWhenOverwhelmed) {
+      return `${baseMessage} Take your time with this.`;
+    }
+    if (temp === 'low-energy' && settings.energizingResponsesWhenLow) {
+      return `${baseMessage} Even small steps count.`;
+    }
+    return baseMessage;
+  };
+
+  const shouldShowPausePrompt = (): boolean => {
+    if (!settings.pauseBeforeContinuing) return false;
+    return emotionalState.currentTemperature === 'overwhelmed' || emotionalState.currentTemperature === 'stressed';
+  };
+
+  const clearSlowStart = () => {
+    setEmotionalState({ ...emotionalState, needsSlowStart: false });
+  };
+
+  const updateSettings = (updates: Partial<EmotionalAttunementSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  return {
+    settings,
+    emotionalState,
+    groundingLine: getGroundingLine(),
+    shouldShowPausePrompt: shouldShowPausePrompt(),
+    updateTemperature,
+    getToneAdjustedMessage,
+    clearSlowStart,
+    updateSettings,
+  };
+}
+
+// ============================================================================
+// VERSION 52: NARRATIVE & MEANING-BUILDING LAYER
+// ============================================================================
+
+export interface MonthlyStory {
+  id: string;
+  month: string; // YYYY-MM format
+  summary: string;
+  themes: string[];
+  whatMattered: string[];
+  momentsThatStayed: string[];
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+}
+
+export interface NarrativeThread {
+  id: string;
+  title: string;
+  description: string;
+  isActive: boolean;
+  linkedEntryIds: string[];
+  createdAt: Date | string;
+}
+
+export interface GrowthAspiration {
+  id: string;
+  content: string;
+  category: 'self' | 'relationships' | 'work' | 'health' | 'other';
+  progress?: 'beginning' | 'growing' | 'established';
+  createdAt: Date | string;
+}
+
+export function useNarrativeMeaning() {
+  const [monthlyStories, setMonthlyStories] = useLocalStorage<MonthlyStory[]>('life-lab-monthly-stories', []);
+  const [threads, setThreads] = useLocalStorage<NarrativeThread[]>('life-lab-narrative-threads', []);
+  const [aspirations, setAspirations] = useLocalStorage<GrowthAspiration[]>('life-lab-aspirations', []);
+  const [weeklyThemes, setWeeklyThemes] = useLocalStorage<{ week: string; themes: string[] }[]>('life-lab-weekly-themes', []);
+
+  const getCurrentMonthKey = (): string => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  };
+
+  const getCurrentMonthStory = (): MonthlyStory | null => {
+    return monthlyStories.find(s => s.month === getCurrentMonthKey()) || null;
+  };
+
+  const createOrUpdateMonthlyStory = (updates: Partial<Omit<MonthlyStory, 'id' | 'month' | 'createdAt'>>) => {
+    const monthKey = getCurrentMonthKey();
+    const existing = monthlyStories.find(s => s.month === monthKey);
+    
+    if (existing) {
+      setMonthlyStories(monthlyStories.map(s => 
+        s.id === existing.id ? { ...s, ...updates, updatedAt: new Date().toISOString() } : s
+      ));
+      return existing.id;
+    } else {
+      const story: MonthlyStory = {
+        id: nanoid(),
+        month: monthKey,
+        summary: updates.summary || '',
+        themes: updates.themes || [],
+        whatMattered: updates.whatMattered || [],
+        momentsThatStayed: updates.momentsThatStayed || [],
+        createdAt: new Date().toISOString(),
+      };
+      setMonthlyStories([...monthlyStories, story]);
+      return story.id;
+    }
+  };
+
+  const addThread = (title: string, description: string) => {
+    const thread: NarrativeThread = {
+      id: nanoid(),
+      title,
+      description,
+      isActive: true,
+      linkedEntryIds: [],
+      createdAt: new Date().toISOString(),
+    };
+    setThreads([...threads, thread]);
+    return thread.id;
+  };
+
+  const linkEntryToThread = (threadId: string, entryId: string) => {
+    setThreads(threads.map(t => 
+      t.id === threadId && !t.linkedEntryIds.includes(entryId)
+        ? { ...t, linkedEntryIds: [...t.linkedEntryIds, entryId] }
+        : t
+    ));
+  };
+
+  const addAspiration = (content: string, category: GrowthAspiration['category']) => {
+    const aspiration: GrowthAspiration = {
+      id: nanoid(),
+      content,
+      category,
+      progress: 'beginning',
+      createdAt: new Date().toISOString(),
+    };
+    setAspirations([...aspirations, aspiration]);
+    return aspiration.id;
+  };
+
+  const updateAspirationProgress = (id: string, progress: GrowthAspiration['progress']) => {
+    setAspirations(aspirations.map(a => a.id === id ? { ...a, progress } : a));
+  };
+
+  const addWeeklyTheme = (theme: string) => {
+    const now = new Date();
+    const weekStart = new Date(now);
+    weekStart.setDate(now.getDate() - now.getDay());
+    const weekKey = weekStart.toISOString().split('T')[0];
+    
+    const existing = weeklyThemes.find(w => w.week === weekKey);
+    if (existing) {
+      if (!existing.themes.includes(theme)) {
+        setWeeklyThemes(weeklyThemes.map(w => 
+          w.week === weekKey ? { ...w, themes: [...w.themes, theme] } : w
+        ));
+      }
+    } else {
+      setWeeklyThemes([...weeklyThemes, { week: weekKey, themes: [theme] }]);
+    }
+  };
+
+  const activeThreads = threads.filter(t => t.isActive);
+
+  return {
+    monthlyStories,
+    currentMonthStory: getCurrentMonthStory(),
+    threads,
+    activeThreads,
+    aspirations,
+    weeklyThemes,
+    createOrUpdateMonthlyStory,
+    addThread,
+    linkEntryToThread,
+    addAspiration,
+    updateAspirationProgress,
+    addWeeklyTheme,
+  };
+}
+
+// ============================================================================
+// VERSION 53: RITUALS, ROUTINES & RHYTHMS LAYER
+// ============================================================================
+
+export type RitualType = 'morning' | 'evening' | 'transition' | 'reset' | 'micro' | 'tiny-step';
+export type TransitionType = 'after-work' | 'after-social' | 'before-bed' | 'after-overwhelm' | 'custom';
+
+export interface Ritual {
+  id: string;
+  name: string;
+  type: RitualType;
+  transitionType?: TransitionType;
+  steps: string[];
+  duration: number; // minutes
+  isActive: boolean;
+  timesUsed: number;
+  lastUsed?: Date | string;
+  createdAt: Date | string;
+}
+
+export interface RhythmSettings {
+  enableMorningGrounding: boolean;
+  enableEveningDecompression: boolean;
+  enableTransitionMoments: boolean;
+  enableResetRituals: boolean;
+  enableMicroRituals: boolean;
+  enableTinyStepMode: boolean;
+  enableSimplifiedFlow: boolean;
+  preferredMorningTime?: string;
+  preferredEveningTime?: string;
+}
+
+export function useRitualsRhythms() {
+  const [rituals, setRituals] = useLocalStorage<Ritual[]>('life-lab-rituals', []);
+  const [rhythmSettings, setRhythmSettings] = useLocalStorage<RhythmSettings>('life-lab-rhythm-settings', {
+    enableMorningGrounding: false,
+    enableEveningDecompression: false,
+    enableTransitionMoments: false,
+    enableResetRituals: false,
+    enableMicroRituals: false,
+    enableTinyStepMode: false,
+    enableSimplifiedFlow: false,
+  });
+  const [tinyStepModeActive, setTinyStepModeActive] = useLocalStorage<boolean>('life-lab-tiny-step-mode', false);
+  const [simplifiedFlowActive, setSimplifiedFlowActive] = useLocalStorage<boolean>('life-lab-simplified-flow', false);
+
+  const createRitual = (ritual: Omit<Ritual, 'id' | 'timesUsed' | 'createdAt'>) => {
+    const newRitual: Ritual = {
+      ...ritual,
+      id: nanoid(),
+      timesUsed: 0,
+      createdAt: new Date().toISOString(),
+    };
+    setRituals([...rituals, newRitual]);
+    return newRitual.id;
+  };
+
+  const useRitual = (id: string) => {
+    setRituals(rituals.map(r => 
+      r.id === id ? { ...r, timesUsed: r.timesUsed + 1, lastUsed: new Date().toISOString() } : r
+    ));
+  };
+
+  const getRitualsForType = (type: RitualType): Ritual[] => {
+    return rituals.filter(r => r.type === type && r.isActive);
+  };
+
+  const getMicroRituals = (): Ritual[] => {
+    return rituals.filter(r => r.type === 'micro' && r.isActive && r.duration <= 1);
+  };
+
+  const getSuggestedRitual = (): Ritual | null => {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 10 && rhythmSettings.enableMorningGrounding) {
+      const morning = getRitualsForType('morning');
+      return morning.length > 0 ? morning[0] : null;
+    }
+    if (hour >= 19 && hour < 23 && rhythmSettings.enableEveningDecompression) {
+      const evening = getRitualsForType('evening');
+      return evening.length > 0 ? evening[0] : null;
+    }
+    return null;
+  };
+
+  const toggleTinyStepMode = () => setTinyStepModeActive(!tinyStepModeActive);
+  const toggleSimplifiedFlow = () => setSimplifiedFlowActive(!simplifiedFlowActive);
+
+  const updateRhythmSettings = (updates: Partial<RhythmSettings>) => {
+    setRhythmSettings({ ...rhythmSettings, ...updates });
+  };
+
+  const getDefaultRituals = (): Omit<Ritual, 'id' | 'timesUsed' | 'createdAt'>[] => [
+    { name: 'Morning Ground', type: 'morning', steps: ['Take 3 deep breaths', 'Notice 5 things you can see', 'Set one gentle intention'], duration: 3, isActive: true },
+    { name: 'Evening Unwind', type: 'evening', steps: ['Put devices away', 'Name one thing that went okay', 'Let go of tomorrow\'s worries for now'], duration: 5, isActive: true },
+    { name: '30-Second Reset', type: 'micro', steps: ['Close eyes', 'Breathe in for 4', 'Out for 6'], duration: 1, isActive: true },
+    { name: 'After Work Transition', type: 'transition', transitionType: 'after-work', steps: ['Change clothes', 'Wash hands mindfully', 'Take 5 slow breaths'], duration: 5, isActive: true },
+  ];
+
+  return {
+    rituals,
+    rhythmSettings,
+    tinyStepModeActive,
+    simplifiedFlowActive,
+    suggestedRitual: getSuggestedRitual(),
+    microRituals: getMicroRituals(),
+    createRitual,
+    useRitual,
+    getRitualsForType,
+    toggleTinyStepMode,
+    toggleSimplifiedFlow,
+    updateRhythmSettings,
+    getDefaultRituals,
+  };
+}
+
+// ============================================================================
+// VERSION 54: CROSS-APP COHERENCE & FLOW INTELLIGENCE
+// ============================================================================
+
+export interface FlowSuggestion {
+  id: string;
+  context: 'after-checkin' | 'after-guide' | 'after-experiment' | 'low-energy' | 'returning' | 'general';
+  suggestedType: 'guide' | 'routine' | 'reflection' | 'support-card' | 'ritual';
+  suggestedId?: string;
+  message: string;
+  priority: number;
+  dismissed: boolean;
+  expiresAt?: Date | string;
+}
+
+export interface ContinueThread {
+  id: string;
+  sourceType: 'guide' | 'experiment' | 'reflection' | 'cycle';
+  sourceId: string;
+  sourceTitle: string;
+  suggestedNextType: 'guide' | 'reflection' | 'experiment';
+  suggestedNextId?: string;
+  reason: string;
+  createdAt: Date | string;
+}
+
+export function useFlowIntelligence() {
+  const [flowSuggestions, setFlowSuggestions] = useLocalStorage<FlowSuggestion[]>('life-lab-flow-suggestions', []);
+  const [continueThreads, setContinueThreads] = useLocalStorage<ContinueThread[]>('life-lab-continue-threads', []);
+  const [savedForLater, setSavedForLater] = useLocalStorage<{ id: string; type: string; title: string; savedAt: string }[]>('life-lab-saved-for-later', []);
+  const [enableFlowSuggestions, setEnableFlowSuggestions] = useLocalStorage<boolean>('life-lab-enable-flow-suggestions', false);
+
+  const addFlowSuggestion = (suggestion: Omit<FlowSuggestion, 'id' | 'dismissed'>) => {
+    const newSuggestion: FlowSuggestion = { ...suggestion, id: nanoid(), dismissed: false };
+    setFlowSuggestions([...flowSuggestions, newSuggestion]);
+    return newSuggestion.id;
+  };
+
+  const dismissFlowSuggestion = (id: string) => {
+    setFlowSuggestions(flowSuggestions.map(s => s.id === id ? { ...s, dismissed: true } : s));
+  };
+
+  const getActiveSuggestions = (context: FlowSuggestion['context']): FlowSuggestion[] => {
+    if (!enableFlowSuggestions) return [];
+    const now = new Date();
+    return flowSuggestions
+      .filter(s => s.context === context && !s.dismissed && (!s.expiresAt || new Date(s.expiresAt) > now))
+      .sort((a, b) => b.priority - a.priority);
+  };
+
+  const addContinueThread = (thread: Omit<ContinueThread, 'id' | 'createdAt'>) => {
+    const newThread: ContinueThread = { ...thread, id: nanoid(), createdAt: new Date().toISOString() };
+    setContinueThreads([...continueThreads, newThread]);
+    return newThread.id;
+  };
+
+  const saveForLater = (id: string, type: string, title: string) => {
+    if (savedForLater.some(s => s.id === id && s.type === type)) return;
+    setSavedForLater([...savedForLater, { id, type, title, savedAt: new Date().toISOString() }]);
+  };
+
+  const removeFromSavedForLater = (id: string, type: string) => {
+    setSavedForLater(savedForLater.filter(s => !(s.id === id && s.type === type)));
+  };
+
+  const toggleFlowSuggestions = () => setEnableFlowSuggestions(!enableFlowSuggestions);
+
+  return {
+    flowSuggestions,
+    continueThreads,
+    savedForLater,
+    enableFlowSuggestions,
+    addFlowSuggestion,
+    dismissFlowSuggestion,
+    getActiveSuggestions,
+    addContinueThread,
+    saveForLater,
+    removeFromSavedForLater,
+    toggleFlowSuggestions,
+  };
+}
+
+// ============================================================================
+// VERSION 55: COMPANION IDENTITY & EMOTIONAL CONSISTENCY
+// ============================================================================
+
+export type CompanionTone = 'gentle' | 'warm' | 'grounded' | 'encouraging' | 'quiet';
+
+export interface CompanionSettings {
+  enableCompanionPresence: boolean;
+  preferredTone: CompanionTone;
+  showMicroInteractions: boolean;
+  showVisualCues: boolean;
+  consistentPacing: boolean;
+  groundingAcrossFlows: boolean;
+}
+
+export interface CompanionMessage {
+  context: 'greeting' | 'transition' | 'encouragement' | 'grounding' | 'closing' | 'pause';
+  tone: CompanionTone;
+  messages: string[];
+}
+
+export function useCompanionIdentity() {
+  const [settings, setSettings] = useLocalStorage<CompanionSettings>('life-lab-companion-settings', {
+    enableCompanionPresence: false,
+    preferredTone: 'gentle',
+    showMicroInteractions: false,
+    showVisualCues: false,
+    consistentPacing: true,
+    groundingAcrossFlows: false,
+  });
+
+  const getCompanionMessages = (): CompanionMessage[] => [
+    {
+      context: 'greeting',
+      tone: 'gentle',
+      messages: ['Welcome back.', 'Good to see you.', 'Here when you need.'],
+    },
+    {
+      context: 'greeting',
+      tone: 'warm',
+      messages: ['Hey there.', 'Glad you\'re here.', 'Welcome.'],
+    },
+    {
+      context: 'encouragement',
+      tone: 'gentle',
+      messages: ['You\'re doing well.', 'One step at a time.', 'This is enough.'],
+    },
+    {
+      context: 'encouragement',
+      tone: 'encouraging',
+      messages: ['You\'ve got this.', 'Keep going.', 'You\'re making progress.'],
+    },
+    {
+      context: 'grounding',
+      tone: 'grounded',
+      messages: ['Take a breath.', 'You\'re safe here.', 'This moment is yours.'],
+    },
+    {
+      context: 'transition',
+      tone: 'gentle',
+      messages: ['Moving on when you\'re ready.', 'No rush.', 'Take your time.'],
+    },
+    {
+      context: 'closing',
+      tone: 'warm',
+      messages: ['Take care.', 'See you next time.', 'Rest well.'],
+    },
+    {
+      context: 'pause',
+      tone: 'quiet',
+      messages: ['...', 'Just being here.', 'Pause.'],
+    },
+  ];
+
+  const getMessage = (context: CompanionMessage['context']): string | null => {
+    if (!settings.enableCompanionPresence) return null;
+    const messages = getCompanionMessages().find(m => m.context === context && m.tone === settings.preferredTone);
+    if (!messages) {
+      const fallback = getCompanionMessages().find(m => m.context === context);
+      if (!fallback) return null;
+      return fallback.messages[Math.floor(Math.random() * fallback.messages.length)];
+    }
+    return messages.messages[Math.floor(Math.random() * messages.messages.length)];
+  };
+
+  const getGreeting = (): string | null => getMessage('greeting');
+  const getEncouragement = (): string | null => getMessage('encouragement');
+  const getGrounding = (): string | null => getMessage('grounding');
+  const getTransition = (): string | null => getMessage('transition');
+  const getClosing = (): string | null => getMessage('closing');
+
+  const updateSettings = (updates: Partial<CompanionSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  return {
+    settings,
+    greeting: getGreeting(),
+    encouragement: getEncouragement(),
+    grounding: getGrounding(),
+    transition: getTransition(),
+    closing: getClosing(),
+    getMessage,
+    updateSettings,
+    getCompanionMessages,
   };
 }

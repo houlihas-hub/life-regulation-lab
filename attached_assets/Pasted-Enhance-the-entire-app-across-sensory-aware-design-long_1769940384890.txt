@@ -1,0 +1,126 @@
+Enhance the entire app across sensory‑aware design, long‑arc reflection, adaptive guidance, internal wisdom, and long‑term resilience. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+---
+
+v56 — Sensory Intelligence & Environment‑Aware Support
+
+Add gentle, optional sensory‑aware adjustments that remain fully local and private:
+
+• optional “low sensory mode” that simplifies visuals and reduces stimulation
+• optional “soft colour mode” for overstimulation
+• optional “quiet UI” for shutdown/freeze states
+• optional “high clarity mode” for foggy or low‑focus days
+• optional “I need fewer words right now” toggle
+• optional “I need more guidance right now” toggle
+• optional “minimal interface mode” for overwhelm
+
+
+All sensory modes must be optional, non‑intrusive, and ND‑friendly.
+
+---
+
+v57 — Long‑Arc Growth & Gentle Progression
+
+Add optional, long‑term growth scaffolding that avoids goals, pressure, or performance framing:
+
+• optional “themes I’m growing into”
+• optional “long‑arc reflections”
+• optional “gentle progression markers”
+• optional “things I’m slowly learning about myself”
+• optional “what’s becoming easier”
+• optional “what still feels hard”
+• optional “I want to remember this later” markers
+
+
+All growth tools must be user‑led and non‑directive.
+
+---
+
+v58 — Adaptive Guidance & Choice Architecture
+
+Add optional adaptive guidance that matches the user’s current capacity:
+
+• optional “three paths” suggestions (short / medium / deep)
+• optional “I only have 30 seconds” mode
+• optional “I can do one step” mode
+• optional “give me the simplest version”
+• optional “give me the full version”
+• optional “I need a softer approach”
+• optional “I need more structure today”
+
+
+All adaptations must be optional and local‑only.
+
+---
+
+v59 — Internal Wisdom & Knowledge Integration
+
+Deepen the app’s internal coherence and sense of “wisdom” without adding new modules:
+
+• optional “insights from your past entries”
+• optional “themes that keep returning”
+• optional “things that help you most often”
+• optional “patterns that show up across modules”
+• optional “your personal grounding library”
+• optional “your most stabilising steps”
+• optional “your recurring strengths”
+
+
+All insights must remain private, offline, and user‑controlled.
+
+---
+
+v60 — Self‑Maintenance, Resilience & Future Evolution
+
+Strengthen the app’s long‑term resilience and ability to evolve safely:
+
+• improved self‑repair behaviours
+• stronger fallback systems
+• safer error boundaries
+• more resilient data handling
+• smoother update migrations
+• deeper modularity for future expansions
+• internal consistency audits
+• long‑term maintainability improvements
+• improved crash‑safe startup behaviour
+
+
+Do not change any existing data structures unless required for stability.
+
+---
+
+Global Requirements
+
+Across v56–60:
+
+• maintain ND‑friendly tone
+• maintain emotional safety
+• maintain simplicity
+• maintain calm pacing
+• maintain non‑clinical language
+• maintain local‑only privacy
+• maintain predictable navigation
+• maintain user choice at every step
+• maintain gentle, non‑directive guidance
+
+
+---
+
+Stability Requirements
+
+Do not modify:
+
+• navigation
+• sidebar structure
+• routes
+• data models
+• background wrapper
+• motion system
+• supportive message engine logic
+• any existing components
+• any existing features
+
+
+Only enrich, expand, and refine.
+
+---

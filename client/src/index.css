@@ -1935,3 +1935,377 @@ input[type="range"]::-webkit-slider-runnable-track {
   background: hsl(0 60% 50% / 0.1);
   color: hsl(0 60% 35%);
 }
+
+/* ============================================
+   v51: EMOTIONAL CONTEXT & ATTUNEMENT
+   ============================================ */
+
+/* Grounding line display */
+.grounding-line {
+  font-size: 0.9375rem;
+  color: hsl(var(--foreground) / 0.75);
+  font-style: italic;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: grounding-fade 1s ease-out forwards;
+}
+
+@keyframes grounding-fade {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Emotional temperature indicator */
+.emotional-temperature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.8125rem;
+}
+
+.emotional-temperature.calm { background: hsl(142 50% 50% / 0.1); color: hsl(142 50% 35%); }
+.emotional-temperature.neutral { background: hsl(var(--muted) / 0.3); color: hsl(var(--muted-foreground)); }
+.emotional-temperature.stressed { background: hsl(38 70% 50% / 0.1); color: hsl(38 70% 35%); }
+.emotional-temperature.overwhelmed { background: hsl(0 50% 50% / 0.1); color: hsl(0 50% 40%); }
+.emotional-temperature.low-energy { background: hsl(220 40% 50% / 0.1); color: hsl(220 40% 40%); }
+.emotional-temperature.energized { background: hsl(45 80% 50% / 0.1); color: hsl(45 80% 35%); }
+
+/* Pause prompt */
+.pause-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border) / 0.5);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.pause-prompt-text {
+  font-size: 0.9375rem;
+  color: hsl(var(--foreground) / 0.85);
+}
+
+/* ============================================
+   v52: NARRATIVE & MEANING-BUILDING
+   ============================================ */
+
+/* Monthly story card */
+.monthly-story-card {
+  background: linear-gradient(145deg, hsl(var(--background)), hsl(var(--muted) / 0.2));
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.monthly-story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.monthly-story-month {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Theme tag */
+.theme-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: hsl(var(--accent) / 0.12);
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 0.75rem;
+  color: hsl(var(--accent-foreground));
+}
+
+/* Narrative thread */
+.narrative-thread {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: hsl(var(--muted) / 0.15);
+  border-left: 3px solid hsl(var(--primary) / 0.4);
+  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+  margin-bottom: 0.5rem;
+}
+
+.narrative-thread-icon {
+  width: 18px;
+  height: 18px;
+  color: hsl(var(--primary) / 0.7);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Aspiration item */
+.aspiration-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: hsl(var(--primary) / 0.04);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.aspiration-progress {
+  font-size: 0.6875rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.aspiration-progress.beginning { background: hsl(38 70% 50% / 0.15); color: hsl(38 70% 35%); }
+.aspiration-progress.growing { background: hsl(142 50% 50% / 0.15); color: hsl(142 50% 35%); }
+.aspiration-progress.established { background: hsl(var(--primary) / 0.15); color: hsl(var(--primary)); }
+
+/* ============================================
+   v53: RITUALS, ROUTINES & RHYTHMS
+   ============================================ */
+
+/* Ritual card */
+.ritual-card {
+  padding: 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--duration-fast, 150ms) ease;
+}
+
+.ritual-card:hover {
+  border-color: hsl(var(--primary) / 0.3);
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.05);
+}
+
+.ritual-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.ritual-card-title {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.ritual-card-duration {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.ritual-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ritual-type-badge.morning { background: hsl(45 80% 50% / 0.12); color: hsl(45 80% 35%); }
+.ritual-type-badge.evening { background: hsl(260 50% 50% / 0.12); color: hsl(260 50% 40%); }
+.ritual-type-badge.transition { background: hsl(200 60% 50% / 0.12); color: hsl(200 60% 35%); }
+.ritual-type-badge.reset { background: hsl(0 50% 50% / 0.12); color: hsl(0 50% 40%); }
+.ritual-type-badge.micro { background: hsl(var(--primary) / 0.12); color: hsl(var(--primary)); }
+.ritual-type-badge.tiny-step { background: hsl(142 50% 50% / 0.12); color: hsl(142 50% 35%); }
+
+/* Tiny step mode indicator */
+.tiny-step-mode-active {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: hsl(142 50% 50% / 0.1);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.8125rem;
+  color: hsl(142 50% 35%);
+  margin-bottom: 1rem;
+}
+
+/* ============================================
+   v54: CROSS-APP COHERENCE & FLOW
+   ============================================ */
+
+/* Flow suggestion */
+.flow-suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: hsl(var(--accent) / 0.08);
+  border: 1px solid hsl(var(--accent) / 0.15);
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.flow-suggestion-icon {
+  width: 20px;
+  height: 20px;
+  color: hsl(var(--accent-foreground));
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.flow-suggestion-content {
+  flex: 1;
+}
+
+.flow-suggestion-message {
+  font-size: 0.875rem;
+  color: hsl(var(--foreground) / 0.9);
+  margin-bottom: 0.5rem;
+}
+
+.flow-suggestion-action {
+  font-size: 0.8125rem;
+  color: hsl(var(--accent-foreground));
+  font-weight: 500;
+}
+
+/* Continue thread prompt */
+.continue-thread {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  background: hsl(var(--muted) / 0.25);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background var(--duration-fast, 150ms) ease;
+}
+
+.continue-thread:hover {
+  background: hsl(var(--muted) / 0.45);
+}
+
+.continue-thread-icon {
+  width: 16px;
+  height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Saved for later panel */
+.saved-for-later-panel {
+  padding: 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius);
+}
+
+.saved-for-later-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid hsl(var(--border) / 0.3);
+}
+
+.saved-for-later-item:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
+   v55: COMPANION IDENTITY & CONSISTENCY
+   ============================================ */
+
+/* Companion message */
+.companion-message {
+  font-size: 0.875rem;
+  color: hsl(var(--foreground) / 0.7);
+  padding: 0.625rem 0;
+  text-align: center;
+  opacity: 0;
+  animation: companion-appear 0.6s ease-out forwards;
+}
+
+@keyframes companion-appear {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Companion presence indicator */
+.companion-presence {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.companion-presence-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.5);
+  animation: presence-pulse 2s ease-in-out infinite;
+}
+
+@keyframes presence-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Consistent micro-interaction feedback */
+.micro-feedback {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  opacity: 0;
+  animation: micro-feedback-show 2s ease-out forwards;
+  z-index: 100;
+}
+
+@keyframes micro-feedback-show {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Visual cue for grounding */
+.grounding-visual-cue {
+  position: relative;
+  overflow: hidden;
+}
+
+.grounding-visual-cue::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.3), transparent);
+  animation: grounding-sweep 3s ease-in-out infinite;
+}
+
+@keyframes grounding-sweep {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
