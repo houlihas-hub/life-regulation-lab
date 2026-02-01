@@ -529,7 +529,7 @@ export default function CycleTracking() {
             <Separator />
 
             <div className="space-y-2">
-              <Label>Symptoms (comma-separated)</Label>
+              <Label>What I'm Noticing (comma-separated)</Label>
               <Input
                 value={formData.symptoms}
                 onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}

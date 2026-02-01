@@ -90,18 +90,18 @@ export default function Protocols() {
     <div className="p-6 md:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-500">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Protocol Library</h1>
-          <p className="text-muted-foreground mt-2">Store and organize your regulation strategies</p>
+          <h1 className="text-3xl font-display font-bold text-foreground">My Guides</h1>
+          <p className="text-muted-foreground mt-2">A collection of what helps you. Take your time exploring.</p>
         </div>
         <Dialog open={isOpen} onOpenChange={(open) => { setIsOpen(open); if (!open) resetForm(); }}>
           <DialogTrigger asChild>
             <Button data-testid="button-add-protocol">
-              <Plus className="w-4 h-4 mr-2" /> Add Protocol
+              <Plus className="w-4 h-4 mr-2" /> Add Guide
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[600px]">
             <DialogHeader>
-              <DialogTitle>{editingId ? 'Edit Protocol' : 'Create New Protocol'}</DialogTitle>
+              <DialogTitle>{editingId ? 'Edit Guide' : 'Create New Guide'}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
@@ -130,11 +130,11 @@ export default function Protocols() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Content / Instructions</Label>
+                <Label>What helps</Label>
                 <Textarea 
                   value={formData.content} 
                   onChange={e => setFormData(prev => ({ ...prev, content: e.target.value }))}
-                  placeholder="Describe the protocol steps..."
+                  placeholder="Describe what works for you..."
                   className="h-32"
                   data-testid="textarea-protocol-content"
                 />

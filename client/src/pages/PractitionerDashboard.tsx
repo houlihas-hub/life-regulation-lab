@@ -52,20 +52,20 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
             <Shield className="w-6 h-6 text-primary" />
           </div>
-          <CardTitle className="text-xl font-display">Practitioner Access</CardTitle>
+          <CardTitle className="text-xl font-display">Shared View</CardTitle>
           <CardDescription className="pt-2">
-            Collaborative support view for coaching and self-awareness work
+            A gentle overview to share with people who support you
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="text-muted-foreground text-sm leading-relaxed space-y-4">
             <div className="p-3 bg-muted/50 rounded-lg">
-              <p className="font-medium text-foreground mb-1">What this view provides:</p>
+              <p className="font-medium text-foreground mb-1">What this view includes:</p>
               <ul className="space-y-1 text-xs">
-                <li>• Read-only summary of regulation patterns</li>
-                <li>• Protocol and medication usage overview</li>
-                <li>• Capacity and symptom trends</li>
-                <li>• Space for session notes</li>
+                <li>• A gentle summary of your patterns</li>
+                <li>• Guides and what's been helping</li>
+                <li>• How you've been doing lately</li>
+                <li>• A space for shared notes</li>
               </ul>
             </div>
             
@@ -256,14 +256,14 @@ function ProtocolUsageSection() {
 
 function SymptomLogsSection() {
   return (
-    <CollapsibleSection title="Symptom & Trigger Logs" icon={Activity} testId="symptom-logs">
+    <CollapsibleSection title="What I'm Noticing" icon={Activity} testId="symptom-logs">
       <div className="space-y-3">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Entries this week</span>
           <Badge variant="secondary">0</Badge>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-muted-foreground">Common triggers</span>
+          <span className="text-muted-foreground">Common patterns</span>
           <span className="text-foreground">—</span>
         </div>
         <div className="flex items-center justify-between text-sm">
@@ -271,12 +271,12 @@ function SymptomLogsSection() {
           <span className="text-foreground">—</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-muted-foreground">Shutdown episodes</span>
+          <span className="text-muted-foreground">Rest needed</span>
           <span className="text-foreground">—</span>
         </div>
         <Separator className="my-2" />
         <p className="text-xs text-muted-foreground">
-          No symptom logs recorded yet.
+          Nothing logged yet. That's okay.
         </p>
       </div>
     </CollapsibleSection>

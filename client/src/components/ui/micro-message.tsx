@@ -54,7 +54,7 @@ const PROTOCOL_MESSAGES = [
   "You remembered what helps. That's wisdom.",
   "You're following through on your own guidance.",
   "You practiced what you prepared for.",
-  "This protocol was there when you needed it.",
+  "This was there when you needed it.",
   "You created this. Now you're using it. Well done.",
   "You trusted your past self's advice.",
   "You're getting better at knowing what works.",
@@ -109,13 +109,13 @@ const EXPERIMENT_MESSAGES = [
 
 const MANUAL_MESSAGES = [
   "You're documenting what you know.",
-  "Your operating manual is taking shape.",
-  "You're creating a guide for yourself.",
+  "Your guide is taking shape.",
+  "You're creating something for yourself.",
   "This is self-knowledge, written down.",
   "You're building a reference you can trust.",
   "Future you will thank you for this.",
   "You're capturing what matters.",
-  "Your manual is uniquely yours.",
+  "This is uniquely yours.",
 ] as const
 
 const TASK_MESSAGES = [

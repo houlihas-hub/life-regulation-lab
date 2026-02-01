@@ -29,27 +29,27 @@ import {
 
 const PSYCHOEDUCATION = {
   intro: {
-    title: "What is an Operating Manual?",
-    content: `An Operating Manual is a personal reference document that captures what you've learned about yourself over time. Think of it like an owner's manual for a complex appliance — except you're the appliance.
+    title: "What Is This?",
+    content: `This is a personal reference — a place to capture what you've learned about yourself over time. Think of it like a gentle guide for future-you.
 
-This manual helps you remember what works for you when you're too tired or overwhelmed to figure it out again. It's especially useful for neurodivergent brains that may have inconsistent access to memory or self-knowledge.
+It helps you remember what works when you're too tired or overwhelmed to figure it out again. It's especially useful for brains that may have inconsistent access to memory or self-knowledge.
 
-Your manual is a living document. It grows and changes as you learn more about your own patterns, needs, and strategies.`
+This is a living document. It grows and changes as you learn more about your own patterns, needs, and what helps.`
   },
   howToUse: {
     title: "How to Use This",
-    content: `• Read through your manual when you're struggling to remember what helps
+    content: `• Read through when you're struggling to remember what helps
 • Update sections whenever you discover something new about yourself
-• Share relevant sections with support people (therapists, partners, friends)
-• Review periodically to see what's still accurate
+• Share relevant sections with people who support you
+• Review when you have energy, to see what's still accurate
 • Use it as a starting point for conversations about your needs`
   },
   tips: {
-    title: "Tips for Writing Your Manual",
+    title: "Gentle Reminders for Writing",
     content: `• Write in simple, direct language — future-you might be overwhelmed when reading this
 • Be specific: "Call Sarah" is better than "reach out to someone"
-• Include both what helps AND what makes things worse
-• Don't try to write everything at once — add sections as you learn
+• Include both what helps AND what makes things harder
+• You don't need to write everything at once — add as you learn
 • It's okay if sections contradict each other — you contain multitudes`
   },
   examples: {
@@ -57,13 +57,13 @@ Your manual is a living document. It grows and changes as you learn more about y
     items: [
       "Morning Startup Sequence",
       "What I Need When Overwhelmed",
-      "Signs I'm Heading Toward Shutdown",
+      "Signs I'm Heading Toward Rest",
       "People Who Help (and How)",
       "Sensory Needs at Work",
-      "Travel Protocol",
-      "Social Energy Management",
-      "What to Tell Medical Professionals",
-      "Good Days vs. Bad Days Differences"
+      "Travel Needs",
+      "Social Energy Awareness",
+      "What to Share With Support People",
+      "Good Days vs. Hard Days"
     ]
   }
 };
@@ -96,10 +96,10 @@ export default function Manual() {
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Operating Manual</h1>
+          <h1 className="text-3xl font-display font-bold text-foreground">Understanding Myself</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl">
-            A living document of your personal protocols, triggers, and care needs. 
-            Update this as you learn more about your system.
+            A gentle guide to what works for you. Add to it as you learn. 
+            There's no rush.
           </p>
         </div>
         <div className="flex gap-2">

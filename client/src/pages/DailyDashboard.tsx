@@ -141,14 +141,14 @@ export default function DailyDashboard() {
       {/* Header with Date */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground" data-testid="text-page-title">Daily Check-In</h1>
+          <h1 className="text-3xl font-display font-bold text-foreground" data-testid="text-page-title">How Are You Today?</h1>
           <p className="text-lg text-muted-foreground mt-1" data-testid="text-today-date">{format(new Date(), "EEEE, MMMM d, yyyy")}</p>
         </div>
         <div className="flex gap-3">
           <Link href="/manual">
             <Button variant="outline" className="gap-2" data-testid="button-go-manual">
               <BookOpen className="w-4 h-4" />
-              Manual
+              My Guide
             </Button>
           </Link>
         </div>

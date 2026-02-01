@@ -189,9 +189,9 @@ export default function MedicationTracker() {
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2" data-testid="text-medication-title">
             <Pill className="h-6 w-6" />
-            Medication Tracker
+            My Meds
           </h1>
-          <p className="text-muted-foreground">Track medications and generate prescriber summaries</p>
+          <p className="text-muted-foreground">Keep notes on what you're taking and how it's going. No pressure.</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" onClick={() => setShowAddMedDialog(true)} data-testid="button-add-medication">

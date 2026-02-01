@@ -69,51 +69,51 @@ const NAV_ITEMS = [
 ];
 
 const REGULATION_ITEMS = [
-  { label: "Regulation Loop", icon: RotateCcw, href: "/regulation-loop" },
-  { label: "Protocols", icon: Library, href: "/protocols" },
-  { label: "Emergency Card", icon: AlertTriangle, href: "/emergency" },
+  { label: "Regulation", icon: RotateCcw, href: "/regulation-loop" },
+  { label: "Guides", icon: Library, href: "/protocols" },
+  { label: "Support Card", icon: AlertTriangle, href: "/emergency" },
 ];
 
 const DAILY_LIFE_ITEMS = [
-  { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
+  { label: "New Entry", icon: Activity, href: "/cycle/new" },
   { label: "Timeline", icon: GitBranch, href: "/timeline" },
-  { label: "Cycle Tracking", icon: Moon, href: "/cycle-tracking" },
-  { label: "Medication Tracker", icon: Pill, href: "/medications" },
+  { label: "Cycle Patterns", icon: Moon, href: "/cycle-tracking" },
+  { label: "My Meds", icon: Pill, href: "/medications" },
   { label: "History", icon: History, href: "/history" },
-  { label: "Shutdown Calendar", icon: CalendarDays, href: "/calendar" },
+  { label: "Rest Calendar", icon: CalendarDays, href: "/calendar" },
   { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
 ];
 
 const UNDERSTANDING_ITEMS = [
-  { label: "Operating Manual", icon: BookOpen, href: "/manual" },
+  { label: "Understanding Myself", icon: BookOpen, href: "/manual" },
   { label: "Experiments", icon: FlaskConical, href: "/experiments" },
   { label: "Gallery", icon: Grid3X3, href: "/gallery" },
-  { label: "Pack Library", icon: Package, href: "/pack-library" },
-  { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
+  { label: "Guide Library", icon: Package, href: "/pack-library" },
+  { label: "Weekly Reflection", icon: Calendar, href: "/weekly-review" },
   { label: "Monthly Reflection", icon: FileText, href: "/monthly-reflection" },
   { label: "Insight Inbox", icon: Inbox, href: "/insights" },
-  { label: "Insight Generator", icon: Sparkles, href: "/insight-generator" },
-  { label: "OM Auto-Update", icon: Sparkles, href: "/om-update" },
-  { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
-  { label: "Advanced Pattern Lab", icon: Microscope, href: "/pattern-lab" },
-  { label: "Seasonal Insights", icon: Sun, href: "/seasonal" },
-  { label: "Long-Range Timeline", icon: TrendingUp, href: "/long-range-timeline" },
+  { label: "Insight Helper", icon: Sparkles, href: "/insight-generator" },
+  { label: "Self-Update Helper", icon: Sparkles, href: "/om-update" },
+  { label: "Patterns", icon: LineChart, href: "/analysis" },
+  { label: "Pattern Explorer", icon: Microscope, href: "/pattern-lab" },
+  { label: "Seasonal Patterns", icon: Sun, href: "/seasonal" },
+  { label: "Long-Range View", icon: TrendingUp, href: "/long-range-timeline" },
 ];
 
 const SUPPORT_ITEMS = [
-  { label: "Practitioner", icon: UserCircle, href: "/practitioner" },
-  { label: "Pack Manager", icon: Layers, href: "/packs" },
+  { label: "Shared View", icon: UserCircle, href: "/practitioner" },
+  { label: "Guide Manager", icon: Layers, href: "/packs" },
   { label: "Routine Builder", icon: Clock, href: "/routines" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
-  { label: "Automations", icon: Zap, href: "/automations" },
-  { label: "Shared Packs", icon: Share2, href: "/shared-packs" },
+  { label: "Helpers", icon: Zap, href: "/automations" },
+  { label: "Shared Guides", icon: Share2, href: "/shared-packs" },
   { label: "Projects", icon: FolderKanban, href: "/projects" },
-  { label: "Environments", icon: Map, href: "/environments" },
+  { label: "Spaces", icon: Map, href: "/environments" },
   { label: "Settings & Export", icon: Download, href: "/settings-export" },
 ];
 
 const PRACTITIONER_TOOLS = [
-  { label: "Client Profiles", icon: Users, href: "/profiles" },
+  { label: "People I Support", icon: Users, href: "/profiles" },
 ];
 
 interface CollapsibleSidebarGroupProps {
@@ -195,7 +195,7 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarContent className="gap-0">
         <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
+          <SidebarGroupLabel>Home</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV_ITEMS.map((item) => {
@@ -237,7 +237,7 @@ export function AppSidebar() {
         />
 
         <CollapsibleSidebarGroup
-          title="Understanding"
+          title="Self-Understanding"
           items={UNDERSTANDING_ITEMS}
           defaultOpen={false}
           location={location}
@@ -245,7 +245,7 @@ export function AppSidebar() {
         />
 
         <CollapsibleSidebarGroup
-          title="Support"
+          title="Tools & Sharing"
           items={supportItemsWithPractitioner}
           defaultOpen={false}
           location={location}

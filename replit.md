@@ -36,6 +36,15 @@ Users can create reusable layouts with a Template Builder and manage regulation 
 ### UI/UX and Technical Implementation
 The design prioritizes an ND-friendly experience with calm, low-clutter interfaces, three theme options (Calm Light, Dark Mode, High Contrast), large spacing, and subtle animations. It features full PWA support for offline capabilities and mobile installation. Performance is optimized with in-memory caching, debounced writes, and memoization. Robust error handling is implemented with `ErrorBoundary` components, and all data is persistently stored locally using the browser's `localStorage` API. The system adheres to trauma-informed patterns by avoiding sudden screen changes and providing consistent, predictable interactions. A unified motion system employs a single easing curve and consistent timing tokens for all animations, which also respect `prefers-reduced-motion` for accessibility.
 
+### Tone & Language Alignment (Feb 2026)
+A comprehensive pass was completed to align all app text with warm, supportive, ND-friendly language:
+- **Navigation labels**: "Protocols" → "Guides", "Shutdown Calendar" → "Rest Calendar", "Operating Manual" → "Understanding Myself", "Emergency Card" → "Support Card"
+- **Page headings**: Warmer titles like "My Guides", "My Meds", "How Are You Today?"
+- **Form labels**: "Symptoms" → "What I'm Noticing", "Protocol" → "Guide", "Content/Instructions" → "What helps"
+- **Descriptions**: Replaced clinical language with supportive, human-centered microcopy
+- **Terminology shifts**: "practitioner mode" framing → "shared view tools", "cycles" → "loops" in some contexts
+- **Design philosophy**: Remove pressure, use "what works for you" framing, gentle encouragement without obligation
+
 ### App Store Readiness (Added Feb 2026)
 The app is prepared for Apple App Store and Google Play Store distribution while maintaining all existing functionality, privacy-first design, and offline-only operation:
 - **App Configuration** (`client/src/lib/app-config.ts`): Centralized version metadata, build info, privacy compliance flags, release notes, and subscription product definitions.

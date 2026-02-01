@@ -1,0 +1,105 @@
+Perform a full tone and language alignment pass across the entire app. Do not change any features, logic, navigation, routes, or UI structure. Only adjust wording, labels, microcopy, and emotional tone to make the app feel non‑clinical, ND‑friendly, warm, and grounded in lived experience.
+
+1. Replace Clinical Language with Human Language
+Wherever wording feels clinical, formal, or medical, rewrite it to be:
+• 	gentle
+• 	plain‑spoken
+• 	emotionally safe
+• 	non‑hierarchical
+• 	non‑diagnostic
+• 	non‑prescriptive
+Examples of tone shifts:
+• 	“Symptoms” → “What I’m Noticing”
+• 	“Protocols” → “Guides”
+• 	“Practitioner” → “Support Circle” or “Shared View”
+• 	“Manual” → “Understanding Myself”
+• 	“Tracking” → “Patterns”
+Do not change the underlying routes or logic — only the labels and text.
+
+2. Add ND‑Friendly Microcopy
+Across all pages, add short, supportive lines that:
+• 	reduce pressure
+• 	normalise overwhelm
+• 	offer choice
+• 	give permission to pause
+• 	avoid urgency
+• 	avoid “should” language
+• 	avoid performance framing
+Examples:
+• 	“Take this at your own pace.”
+• 	“You can stop at any time.”
+• 	“Small steps count.”
+• 	“You’re doing enough.”
+Do not add new features — only supportive text.
+
+3. Emotional Safety Alignment
+Ensure all text:
+• 	avoids clinical framing
+• 	avoids diagnostic language
+• 	avoids judgement
+• 	avoids implying failure
+• 	avoids implying obligation
+• 	avoids implying treatment
+Tone should be:
+• 	calm
+• 	steady
+• 	grounded
+• 	validating
+• 	choice‑based
+
+4. Rename Sections for Warmth (Labels Only)
+Update sidebar and page labels to feel:
+• 	human
+• 	gentle
+• 	intuitive
+• 	non‑clinical
+Suggested mappings (use your judgement):
+• 	Regulation Loop → Regulation
+• 	Protocols → Guides
+• 	Tracking → Patterns
+• 	Symptoms → What I’m Noticing
+• 	Medication → My Meds
+• 	Practitioner → Shared View
+• 	Manual → Understanding Myself
+• 	Emergency Card → Support Card
+Do not change routes or break navigation.
+
+5. Rewrite Onboarding & Consent Text
+Ensure:
+• 	no clinical framing
+• 	no medical claims
+• 	no therapeutic language
+• 	no pressure
+• 	no fear‑based messaging
+Tone should be:
+• 	“This is here to support you.”
+• 	“You’re in control.”
+• 	“Everything stays on your device.”
+
+6. Supportive Message Engine Tone Pass
+Rewrite supportive messages to be:
+• 	warm
+• 	validating
+• 	non‑directive
+• 	non‑clinical
+• 	non‑judgemental
+• 	sensory‑aware
+• 	overwhelm‑aware
+Avoid:
+• 	“treatment”
+• 	“intervention”
+• 	“symptom management”
+• 	“compliance”
+• 	“adherence”
+
+7. No Functional Changes
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	background wrapper
+• 	motion system
+• 	supportive message engine logic
+• 	any components
+• 	any routes
+• 	any data models
+This is a language‑only and tone‑only pass.

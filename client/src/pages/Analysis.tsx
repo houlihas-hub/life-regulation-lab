@@ -155,7 +155,7 @@ export default function Analysis() {
         {/* Cycles Over Time */}
         <Card className="md:col-span-2">
           <CardHeader>
-            <CardTitle>Shutdown Frequency (Last 14 Days)</CardTitle>
+            <CardTitle>Rest Needed (Last 14 Days)</CardTitle>
           </CardHeader>
           <CardContent className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">

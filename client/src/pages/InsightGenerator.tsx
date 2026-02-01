@@ -183,10 +183,10 @@ export default function InsightGenerator() {
 
   const getSourceLabel = (source: string) => {
     switch (source) {
-      case 'cycle': return 'Cycle Log';
+      case 'cycle': return 'Loop Entry';
       case 'experiment': return 'Experiment';
-      case 'weekly_review': return 'Weekly Review';
-      case 'monthly_review': return 'Monthly Review';
+      case 'weekly_review': return 'Weekly Check-in';
+      case 'monthly_review': return 'Monthly Reflection';
       default: return 'Unknown';
     }
   };
@@ -200,10 +200,10 @@ export default function InsightGenerator() {
       <div>
         <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3" data-testid="text-page-title">
           <Sparkles className="w-8 h-8 text-primary" />
-          Insight Generator
+          Insight Inbox
         </h1>
         <p className="text-muted-foreground mt-2">
-          Collect and route insights from all sources into your Operating Manual
+          What you've been learning about yourself, gathered in one place.
         </p>
       </div>
 
@@ -224,13 +224,13 @@ export default function InsightGenerator() {
         <Card className="bg-gradient-to-br from-green-500/10 to-transparent">
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold" data-testid="text-processed-count">{allInsights.filter(i => i.processed).length}</div>
-            <p className="text-sm text-muted-foreground">In Manual</p>
+            <p className="text-sm text-muted-foreground">Saved</p>
           </CardContent>
         </Card>
         <Card className="bg-gradient-to-br from-purple-500/10 to-transparent">
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold" data-testid="text-review-count">{reviewInsights.length}</div>
-            <p className="text-sm text-muted-foreground">From Reviews</p>
+            <p className="text-sm text-muted-foreground">From Reflections</p>
           </CardContent>
         </Card>
       </div>
@@ -289,12 +289,12 @@ export default function InsightGenerator() {
                       <Dialog open={openDialogId === insight.id} onOpenChange={(open) => setOpenDialogId(open ? insight.id : null)}>
                         <DialogTrigger asChild>
                           <Button size="sm" className="shrink-0 gap-1" data-testid={`button-route-${insight.id}`}>
-                            <BookOpen className="w-3 h-3" /> Route to OM
+                            <BookOpen className="w-3 h-3" /> Save
                           </Button>
                         </DialogTrigger>
                         <DialogContent>
                           <DialogHeader>
-                            <DialogTitle>Route to Operating Manual</DialogTitle>
+                            <DialogTitle>Save to Understanding Myself</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4 py-4">
                             <div className="p-3 bg-secondary/50 rounded-lg text-sm">

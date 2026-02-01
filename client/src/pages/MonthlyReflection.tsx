@@ -309,12 +309,12 @@ function SendToOMButton({ content, sections, selectedSection, setSelectedSection
       <DialogTrigger asChild>
         <Button variant="ghost" size={size === "sm" ? "sm" : "default"} className="gap-1" data-testid="button-send-to-om">
           <BookOpen className="w-3 h-3" />
-          {size !== "sm" && "Send to OM"}
+          {size !== "sm" && "Save"}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add to Operating Manual</DialogTitle>
+          <DialogTitle>Save Insight</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="p-3 bg-secondary/50 rounded-lg text-sm">

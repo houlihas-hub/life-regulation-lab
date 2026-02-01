@@ -45,8 +45,8 @@ export default function Timeline() {
   return (
     <div className="p-6 md:p-8 space-y-6 max-w-5xl mx-auto animate-in fade-in duration-500">
       <div>
-        <h1 className="text-3xl font-display font-bold text-foreground">Shutdown Timeline</h1>
-        <p className="text-muted-foreground mt-2">Visual history of your TRACE → RESET → CLEAR cycles</p>
+        <h1 className="text-3xl font-display font-bold text-foreground">Your Timeline</h1>
+        <p className="text-muted-foreground mt-2">A gentle view of your patterns. Take your time.</p>
       </div>
 
       {cycles.length === 0 ? (

@@ -72,7 +72,7 @@ export default function Experiments() {
             <FlaskConical className="w-8 h-8 text-primary" />
             Experiments
           </h1>
-          <p className="text-muted-foreground mt-2">Test new strategies in a controlled manner.</p>
+          <p className="text-muted-foreground mt-2">Try new things gently. See what works for you.</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
@@ -82,7 +82,7 @@ export default function Experiments() {
           </DialogTrigger>
           <DialogContent className="sm:max-w-[600px]">
             <DialogHeader>
-              <DialogTitle>Design New Experiment</DialogTitle>
+              <DialogTitle>Try Something New</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
@@ -101,7 +101,7 @@ export default function Experiments() {
                 <Label>Duration</Label>
                 <Input value={newExp.duration} onChange={e => setNewExp({...newExp, duration: e.target.value})} placeholder="e.g. 2 weeks" />
               </div>
-              <Button onClick={handleCreate} className="w-full">Launch Experiment</Button>
+              <Button onClick={handleCreate} className="w-full">Start Experiment</Button>
             </div>
           </DialogContent>
         </Dialog>

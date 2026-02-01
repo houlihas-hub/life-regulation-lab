@@ -51,7 +51,7 @@ export default function WeeklyReview() {
     <div className="p-6 md:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Weekly Review</h1>
+          <h1 className="text-3xl font-display font-bold text-foreground">Weekly Reflection</h1>
           <p className="text-muted-foreground mt-1 flex items-center gap-2">
             <Calendar className="w-4 h-4" />
             {weekStart} — {weekEnd}
@@ -63,7 +63,7 @@ export default function WeeklyReview() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="text-center p-4">
           <div className="text-3xl font-bold text-primary">{stats.cycleCount}</div>
-          <p className="text-sm text-muted-foreground">Cycles This Week</p>
+          <p className="text-sm text-muted-foreground">Loops This Week</p>
         </Card>
         <Card className="text-center p-4">
           <div className="text-3xl font-bold text-indigo-500">{stats.topTriggers.length}</div>
@@ -207,12 +207,12 @@ export default function WeeklyReview() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button size="sm" variant="outline" className="shrink-0">
-                        <Plus className="w-3 h-3 mr-1" /> Add to OM
+                        <Plus className="w-3 h-3 mr-1" /> Save
                       </Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Add Insight to Operating Manual</DialogTitle>
+                        <DialogTitle>Save Insight</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-4 py-4">
                         <div className="p-3 bg-secondary/50 rounded-lg text-sm">

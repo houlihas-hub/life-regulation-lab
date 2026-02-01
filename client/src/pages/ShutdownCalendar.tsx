@@ -77,9 +77,9 @@ export default function ShutdownCalendar() {
         <div>
           <h1 className="text-3xl font-display font-bold text-foreground flex items-center gap-3" data-testid="text-page-title">
             <CalendarDays className="w-8 h-8 text-primary" />
-            Shutdown Calendar
+            Rest Calendar
           </h1>
-          <p className="text-muted-foreground mt-2">Visual overview of shutdowns and body factors</p>
+          <p className="text-muted-foreground mt-2">See how things have been going. No judgement here.</p>
         </div>
         <div className="flex items-center gap-2">
           <Button 

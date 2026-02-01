@@ -228,7 +228,7 @@ export default function InsightInbox() {
                   <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                       <BookOpen className="w-5 h-5 text-primary" />
-                      Add to Operating Manual
+                      Save to Understanding Myself
                     </DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
@@ -341,7 +341,7 @@ export default function InsightInbox() {
                 Pending Review
               </CardTitle>
               <CardDescription>
-                Insights waiting for your decision. Accept to add to your Operating Manual, or reject to dismiss.
+                Insights waiting for your decision. Accept to save, or reject to dismiss.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -396,10 +396,10 @@ export default function InsightInbox() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Check className="w-5 h-5 text-green-500" />
-                Accepted & Added to Manual
+                Saved Insights
               </CardTitle>
               <CardDescription>
-                Insights that have been added to your Operating Manual.
+                Insights you've saved.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -466,9 +466,8 @@ export default function InsightInbox() {
           <div className="text-sm text-muted-foreground">
             <p className="font-medium text-foreground">About the Insight Inbox</p>
             <p className="mt-1">
-              Insights are collected from your CLEAR notes and completed experiments. Review them here 
-              and choose which ones to add to your Operating Manual. Pin insights you want to think about 
-              more before deciding.
+              Insights are gathered from your notes and completed experiments. Review them here 
+              and choose which ones to keep. Pin insights you want to think about more.
             </p>
           </div>
         </CardContent>

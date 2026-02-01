@@ -84,7 +84,7 @@ export default function PrivacyNotice() {
         <PrivacyItem
           icon={Database}
           title="Local Storage Only"
-          description="All your cycles, protocols, experiments, and personal notes are stored in your device's local storage. Nothing is sent to external servers."
+          description="All your entries, guides, experiments, and personal notes are stored in your device's local storage. Nothing is sent to external servers."
           status="private"
         />
         

@@ -166,7 +166,7 @@ export default function Settings() {
                   <Crown className="w-5 h-5 text-primary" />
                   Subscription
                 </CardTitle>
-                <CardDescription>Manage your plan and access more features.</CardDescription>
+                <CardDescription>Your plan and what's available to you.</CardDescription>
               </div>
               <TierBadge tier={currentTier} />
             </div>
@@ -194,7 +194,7 @@ export default function Settings() {
               <Shield className="w-5 h-5 text-primary" />
               Security
             </CardTitle>
-            <CardDescription>Protect your data with a local password.</CardDescription>
+            <CardDescription>Keep your space private.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
@@ -283,7 +283,7 @@ export default function Settings() {
               Practitioner Mode
             </CardTitle>
             <CardDescription>
-              Enable tools for coaches, therapists, and support workers who work with multiple people.
+              Tools for coaches and helpers who support others.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -294,7 +294,7 @@ export default function Settings() {
                     <Heart className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <h4 className="font-medium">Enable Practitioner Tools</h4>
-                      <p className="text-xs text-muted-foreground">Access client profiles, session views, and export features</p>
+                      <p className="text-xs text-muted-foreground">View profiles, sessions, and share summaries</p>
                     </div>
                   </div>
                   <Switch 
@@ -307,8 +307,8 @@ export default function Settings() {
                 {isPractitionerMode && (
                   <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
                     <p className="text-sm text-blue-700 dark:text-blue-300">
-                      Practitioner tools are now available in the sidebar. You can create client profiles, 
-                      view session summaries, and export reports for collaborative work.
+                      Shared view tools are now available. You can create profiles, 
+                      view sessions, and share summaries with people you're supporting.
                     </p>
                   </div>
                 )}
@@ -354,7 +354,7 @@ export default function Settings() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 className="font-medium">Export Data</h4>
-                <p className="text-xs text-muted-foreground">Download all your logs, manual, protocols, and more.</p>
+                <p className="text-xs text-muted-foreground">Download all your entries, guides, and more.</p>
               </div>
               <Button onClick={exportData} variant="outline" className="gap-2 h-12 sm:h-9" data-testid="button-export">
                 <Download className="w-4 h-4" /> Export JSON
