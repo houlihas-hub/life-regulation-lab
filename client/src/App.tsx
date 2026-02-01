@@ -167,9 +167,12 @@ function AppContent() {
 
   return (
     <SidebarProvider style={sidebarStyle as React.CSSProperties}>
+      {/* Drawer rendered OUTSIDE all layout wrappers - directly inside SidebarProvider */}
+      <AppSidebar />
+      
+      {/* Main layout container - drawer is a sibling, not nested inside */}
       <div className="flex h-screen w-full">
-        <AppSidebar />
-        <SidebarInset className="flex flex-col min-w-0">
+        <SidebarInset className="flex flex-col min-w-0 w-full">
           <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
             <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
             <div className="flex items-center flex-1 min-w-0 z-0">
