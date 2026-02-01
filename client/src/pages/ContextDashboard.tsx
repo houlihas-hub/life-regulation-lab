@@ -116,7 +116,7 @@ export default function ContextDashboard() {
   const highSensoryWarning = sensoryLoad >= 4;
 
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-6">
+    <div className="p-6 max-w-6xl mx-auto space-y-6 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold" data-testid="text-page-title">Context Dashboard</h1>
