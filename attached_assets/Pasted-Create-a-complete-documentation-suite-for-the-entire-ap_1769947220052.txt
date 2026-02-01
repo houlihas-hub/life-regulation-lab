@@ -1,0 +1,133 @@
+Create a complete documentation suite for the entire app. This is documentation only — do not modify any code, architecture, emotional flows, or v100 structures. Generate each manual as a separate, clearly labelled section.
+
+1. App Overview Manual
+Provide a high‑level explanation of the entire system:
+• 	Purpose
+• 	Core philosophy
+• 	Emotional architecture
+• 	ND‑friendly design principles
+• 	Major modules and what they do
+• 	How the app is structured conceptually
+
+2. Navigation & Layout Manual
+Document the global navigation system:
+• 	Sidebar structure
+• 	Page hierarchy
+• 	Routing overview
+• 	How users move through the app
+• 	What each major section contains
+
+3. Emotional Architecture Manual
+Document the emotional design layer:
+• 	Companion presence
+• 	Tone and pacing
+• 	Safety principles
+• 	ND‑friendly interaction patterns
+• 	How emotional modules relate to each other
+• 	Why the system feels the way it does
+
+4. Long‑Arc Modules Manual
+Document each long‑arc module individually:
+• 	Identity
+• 	Meaning
+• 	Transitions
+• 	Renewal
+• 	Stillness
+• 	Integration
+For each module, include:
+• 	Purpose
+• 	Emotional goals
+• 	Structure
+• 	How it fits into the whole ecosystem
+
+5. Support Mode Manual
+Include the full Support Mode documentation:
+• 	What it is
+• 	How it works
+• 	OFF vs ON behaviour
+• 	Dashboard overview
+• 	Consent gate
+• 	Toggle behaviour
+• 	Naming conventions
+• 	Boundaries and governance
+
+6. Settings & Personalisation Manual
+Document:
+• 	Settings page
+• 	Personalisation options
+• 	How preferences work
+• 	What users can and cannot change
+
+7. Data & Privacy Manual
+Document the app’s approach to:
+• 	Local data
+• 	User control
+• 	Transparency
+• 	Boundaries
+This is conceptual — do not modify any code or storage logic.
+
+8. Accessibility Manual
+Document accessibility considerations:
+• 	Cognitive load
+• 	Predictability
+• 	Colour contrast
+• 	Motion
+• 	Language clarity
+• 	Interaction simplicity
+
+9. Troubleshooting Manual (Full System)
+Document common issues across the entire app:
+• 	Navigation problems
+• 	Missing components
+• 	UI drift
+• 	Toggle issues
+• 	Layout anomalies
+• 	Builder preview quirks
+Provide safe diagnostic steps only — no destructive fixes.
+
+10. Governance Manual (Full System)
+Document the rules that keep the system stable:
+• 	What must never change
+• 	What can change safely
+• 	Naming conventions
+• 	Structural boundaries
+• 	Emotional boundaries
+• 	Version discipline
+• 	Stewardship principles
+
+11. Release Notes (Full System)
+Summarise:
+• 	What the app is
+• 	What major features exist
+• 	What changed across versions
+• 	What was stabilised in v100
+• 	What v101 introduces (stewardship, not features)
+
+12. Quick Reference Cards (All Key Areas)
+Create short, ND‑friendly cheat sheets for:
+• 	Navigation
+• 	Support Mode
+• 	Emotional modules
+• 	Settings
+• 	Key workflows
+
+13. Onboarding Guide (Full System)
+A welcoming, simple introduction for a new user or practitioner:
+• 	What the app does
+• 	How to navigate
+• 	How to use each major area
+• 	What to expect emotionally
+• 	How to get started
+
+14. Design Philosophy Manual
+Document the deeper principles behind the system:
+• 	Trauma‑informed design
+• 	ND‑friendly structure
+• 	Emotional safety
+• 	Predictability
+• 	Modularity
+• 	Stewardship over innovation
+
+Return all manuals in one structured output.
+Do not modify any existing behaviour or architecture.
+This is documentation only.
