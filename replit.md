@@ -36,6 +36,15 @@ Users can create reusable layouts with a Template Builder and manage regulation 
 ### UI/UX and Technical Implementation
 The design prioritizes an ND-friendly experience with calm, low-clutter interfaces, three theme options (Calm Light, Dark Mode, High Contrast), large spacing, and subtle animations. It features full PWA support for offline capabilities and mobile installation. Performance is optimized with in-memory caching, debounced writes, and memoization. Robust error handling is implemented with `ErrorBoundary` components, and all data is persistently stored locally using the browser's `localStorage` API. The system adheres to trauma-informed patterns by avoiding sudden screen changes and providing consistent, predictable interactions. A unified motion system employs a single easing curve and consistent timing tokens for all animations, which also respect `prefers-reduced-motion` for accessibility.
 
+### App Store Readiness (Added Feb 2026)
+The app is prepared for Apple App Store and Google Play Store distribution while maintaining all existing functionality, privacy-first design, and offline-only operation:
+- **App Configuration** (`client/src/lib/app-config.ts`): Centralized version metadata, build info, privacy compliance flags, release notes, and subscription product definitions.
+- **Data Migration System** (`client/src/lib/data-migration.ts`): Schema versioning with automatic upgrades on startup, data export/import for backup/restore, and migration logging.
+- **Store Subscription Bridge** (`client/src/lib/store-subscription.ts`): Interface for receiving subscription status from app stores via `window.LifeLabSubscription`, local caching for offline access, and grace period handling.
+- **Privacy Notice** (`/privacy-notice`): In-app privacy disclosure confirming local-only storage, no tracking, no accounts.
+- **About This App** (`/about`): Version display, feature list, release notes, and links.
+- **Enhanced Error Handling**: Error count tracking, recovery options after repeated failures, and `FeatureFallback` component for crash-safe startup.
+
 ### Key Feature Specifications
 - **Contextual Overlay System**: Manages six built-in and custom contexts (e.g., Home, Work, Travel) that control prioritized/hidden items (routines, protocols). Includes risk assessment and sensory warnings per context.
 - **Routine & Rhythm Layer**: Provides a Rhythm Dashboard with capacity check-ins and suggested routines based on time and capacity. A Routine Builder allows creation of custom, multi-step routines with phase assignments, durations, pacing, and sensory notes.

@@ -215,9 +215,10 @@ export default function EmergencyScreen() {
               onClick={() => setShowGroundingScript(false)}
             >
               <div className="max-w-md space-y-6 text-center">
-                {GROUNDING_SCRIPTS[currentScript].icon && (
-                  <GROUNDING_SCRIPTS[currentScript].icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />
-                )}
+                {(() => {
+                  const Icon = GROUNDING_SCRIPTS[currentScript].icon;
+                  return Icon && <Icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />;
+                })()}
                 <p className="text-2xl font-light leading-relaxed">
                   {GROUNDING_SCRIPTS[currentScript].content}
                 </p>
@@ -695,9 +696,10 @@ export default function EmergencyScreen() {
             onClick={() => setShowGroundingScript(false)}
           >
             <div className="max-w-md space-y-6 text-center">
-              {GROUNDING_SCRIPTS[currentScript].icon && (
-                <GROUNDING_SCRIPTS[currentScript].icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />
-              )}
+              {(() => {
+                const Icon = GROUNDING_SCRIPTS[currentScript].icon;
+                return Icon && <Icon className={`h-16 w-16 mx-auto ${GROUNDING_SCRIPTS[currentScript].color}`} />;
+              })()}
               <h3 className="text-lg font-medium text-slate-300">
                 {GROUNDING_SCRIPTS[currentScript].title}
               </h3>
