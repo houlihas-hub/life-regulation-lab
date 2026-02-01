@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { 
   RefreshCw, 
   FileText, 
@@ -22,9 +24,11 @@ import {
   StickyNote,
   Download,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Users
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { usePractitionerMode } from "@/hooks/use-data";
 import { cn } from "@/lib/utils";
 import {
   Collapsible,
@@ -32,7 +36,58 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 
-function ConsentGate({ onConsent }: { onConsent: () => void }) {
+function PractitionerModeToggle({ 
+  isEnabled, 
+  onToggle 
+}: { 
+  isEnabled: boolean; 
+  onToggle: (checked: boolean) => void;
+}) {
+  return (
+    <Card className="mb-6">
+      <CardContent className="py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <Users className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <Label htmlFor="practitioner-mode-toggle" className="text-base font-medium">
+                Practitioner Mode
+              </Label>
+              <p className="text-sm text-muted-foreground">
+                {isEnabled ? "Dashboard and tools are active" : "Enable to access practitioner tools"}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Badge 
+              variant={isEnabled ? "default" : "secondary"}
+              data-testid="badge-practitioner-status"
+            >
+              {isEnabled ? (
+                <span className="flex items-center gap-1">
+                  <CheckCircle className="w-3 h-3" />
+                  Active
+                </span>
+              ) : (
+                "Inactive"
+              )}
+            </Badge>
+            <Switch
+              id="practitioner-mode-toggle"
+              checked={isEnabled}
+              onCheckedChange={onToggle}
+              data-testid="switch-practitioner-mode"
+            />
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ConsentGate() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -43,7 +98,7 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
   return (
     <div 
       className={cn(
-        "min-h-[80vh] flex items-center justify-center p-8 transition-opacity duration-500",
+        "flex items-center justify-center p-8 transition-opacity duration-500",
         isVisible ? "opacity-100" : "opacity-0"
       )}
     >
@@ -86,14 +141,9 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
               </p>
             </div>
           </div>
-          <Button 
-            onClick={onConsent} 
-            className="w-full gap-2"
-            data-testid="button-enable-practitioner"
-          >
-            <CheckCircle className="w-4 h-4" />
-            Enable People I Support
-          </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            Use the toggle above to enable practitioner tools.
+          </p>
         </CardContent>
       </Card>
     </div>
@@ -453,57 +503,66 @@ function RecentActivitySection() {
 }
 
 export default function PractitionerDashboard() {
-  const [hasConsent, setHasConsent] = useLocalStorage("life-lab-practitioner-consent", false);
-  const [showDashboard, setShowDashboard] = useState(hasConsent);
+  const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
 
-  const handleConsent = () => {
-    setHasConsent(true);
-    setShowDashboard(true);
+  const handleToggle = (checked: boolean) => {
+    setIsPractitionerMode(checked);
   };
 
-  if (!showDashboard) {
-    return <ConsentGate onConsent={handleConsent} />;
-  }
-
   return (
-    <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-500">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground" data-testid="text-practitioner-title">
-            People I Support
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Tools for collaborative coaching and support
-          </p>
+    <div className="p-4 md:p-6 lg:p-8 max-w-6xl mx-auto animate-in fade-in duration-500">
+      {/* Page Header */}
+      <div className="mb-6">
+        <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground" data-testid="text-practitioner-title">
+          People I Support
+        </h1>
+        <p className="text-muted-foreground mt-1">
+          Tools for collaborative coaching and support
+        </p>
+      </div>
+
+      {/* Toggle - Always Visible */}
+      <PractitionerModeToggle 
+        isEnabled={isPractitionerMode} 
+        onToggle={handleToggle} 
+      />
+
+      {/* Conditional Content */}
+      {!isPractitionerMode ? (
+        <ConsentGate />
+      ) : (
+        <div className="space-y-6">
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" className="gap-2" data-testid="button-export-summary">
+              <Download className="w-4 h-4" />
+              Export Summary
+            </Button>
+          </div>
+
+          <ClientSummarySection />
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <RegulationUsageSection />
+            <ProtocolUsageSection />
+            <RecentActivitySection />
+            <SymptomLogsSection />
+            <MedicationNotesSection />
+            <CapacityTrendsSection />
+            <CycleCorrelationsSection />
+            <RecentPatternsSection />
+            <EmergencyUsageSection />
+          </div>
+
+          <div className="pt-4 border-t space-y-2">
+            <p className="text-xs text-muted-foreground text-center">
+              All data is stored locally on your device. This view is for self-coaching support only.
+            </p>
+            <p className="text-xs text-muted-foreground text-center">
+              Data shown here is read-only and summarized for collaborative review.
+            </p>
+          </div>
         </div>
-        <Button variant="outline" size="sm" className="gap-2 self-start" data-testid="button-export-summary">
-          <Download className="w-4 h-4" />
-          Export Summary
-        </Button>
-      </div>
-
-      <ClientSummarySection />
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <RegulationUsageSection />
-        <ProtocolUsageSection />
-        <RecentActivitySection />
-        <SymptomLogsSection />
-        <MedicationNotesSection />
-        <CapacityTrendsSection />
-        <CycleCorrelationsSection />
-        <RecentPatternsSection />
-        <EmergencyUsageSection />
-      </div>
-
-      <div className="pt-4 border-t space-y-2">
-        <p className="text-xs text-muted-foreground text-center">
-          All data is stored locally on your device. This view is for self-coaching support only.
-        </p>
-        <p className="text-xs text-muted-foreground text-center">
-          Data shown here is read-only and summarized for collaborative review.
-        </p>
-      </div>
+      )}
     </div>
   );
 }
