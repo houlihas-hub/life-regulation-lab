@@ -3616,3 +3616,454 @@ input[type="range"]::-webkit-slider-runnable-track {
   justify-content: center;
   gap: 1rem;
 }
+
+/* ============================================================================
+   v81: WHOLE-SELF INTEGRATION LAYER
+   ============================================================================ */
+
+.whole-self-reflection {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.2);
+  border-radius: var(--radius);
+  border-left: 3px solid hsl(var(--primary) / 0.4);
+}
+
+.coherence-map {
+  padding: 2rem;
+  background: linear-gradient(145deg, hsl(var(--background)), hsl(var(--muted) / 0.15));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.parts-connection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: hsl(var(--background));
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+   v82: EMOTIONAL ELEGANCE & SUBTLE INTELLIGENCE LAYER
+   ============================================================================ */
+
+.elegant-transition {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.graceful-movement {
+  animation: graceful-sway 4s ease-in-out infinite;
+}
+
+@keyframes graceful-sway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.nuanced-message {
+  padding: 1rem 1.25rem;
+  background: hsl(var(--muted) / 0.15);
+  border-radius: var(--radius);
+  line-height: 1.7;
+  color: hsl(var(--foreground) / 0.85);
+}
+
+/* ============================================================================
+   v83: DEEP INNER HARMONY & ALIGNMENT LAYER
+   ============================================================================ */
+
+.alignment-check-in {
+  padding: 1.5rem;
+  background: hsl(var(--background));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.4);
+}
+
+.harmony-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  background: hsl(160 40% 94%);
+  color: hsl(160 40% 35%);
+}
+
+.balance-point {
+  padding: 0.5rem 0.875rem;
+  background: hsl(var(--muted) / 0.25);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+/* ============================================================================
+   v84: SUBTLE FLOW INTELLIGENCE & SEAMLESS CONTINUITY LAYER
+   ============================================================================ */
+
+.next-step-hint {
+  padding: 0.875rem 1rem;
+  background: hsl(var(--muted) / 0.1);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+.seamless-transition {
+  transition: all 0.4s ease-out;
+}
+
+.adaptive-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background: hsl(var(--primary) / 0.08);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: hsl(var(--primary));
+}
+
+/* ============================================================================
+   v85: DEEP COMPANION COHERENCE & EMOTIONAL WHOLENESS LAYER
+   ============================================================================ */
+
+.coherent-message {
+  padding: 1.25rem;
+  background: hsl(var(--muted) / 0.1);
+  border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.unified-tone {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.long-arc-warmth {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, hsl(30 30% 97%), hsl(40 25% 96%));
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* ============================================================================
+   v86: MICRO-REFINEMENT & EMOTIONAL POLISH LAYER
+   ============================================================================ */
+
+.polished-text {
+  letter-spacing: 0.01em;
+  line-height: 1.75;
+}
+
+.sensory-safe-element {
+  transition: all 0.5s ease-out;
+  border-radius: var(--radius);
+}
+
+.clarity-enhanced {
+  font-size: 1.025rem;
+  line-height: 1.8;
+}
+
+/* ============================================================================
+   v87: DEEP CONTINUITY & NARRATIVE COHESION LAYER
+   ============================================================================ */
+
+.narrative-thread {
+  padding: 1.25rem;
+  background: hsl(var(--muted) / 0.2);
+  border-radius: var(--radius);
+  border-left: 3px solid hsl(var(--primary) / 0.5);
+}
+
+.unfolding-story {
+  padding: 1.5rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border) / 0.4);
+  border-radius: var(--radius);
+  line-height: 1.8;
+}
+
+.long-arc-thread {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: hsl(var(--muted) / 0.15);
+  border-radius: var(--radius);
+}
+
+/* ============================================================================
+   v88: SUBTLE ADAPTIVE INTELLIGENCE LAYER
+   ============================================================================ */
+
+.capacity-suggestion {
+  padding: 1rem;
+  background: hsl(var(--muted) / 0.15);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.state-aware-pacing {
+  transition: all 0.6s ease-out;
+}
+
+.soft-mode-transition {
+  animation: soft-fade 0.8s ease-out;
+}
+
+@keyframes soft-fade {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* ============================================================================
+   v89: EMOTIONAL RESONANCE & DEPTH LAYER
+   ============================================================================ */
+
+.resonant-message {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.1);
+  border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.9;
+  font-style: italic;
+}
+
+.rich-texture {
+  background: linear-gradient(160deg, hsl(var(--background)), hsl(var(--muted) / 0.2));
+}
+
+.deep-resonance {
+  padding: 2rem;
+  background: hsl(var(--muted) / 0.08);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* ============================================================================
+   v90: LONG-ARC STABILITY & FUTURE-PROOFING LAYER
+   ============================================================================ */
+
+.stability-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  background: hsl(140 40% 94%);
+  color: hsl(140 40% 30%);
+}
+
+.fallback-message {
+  padding: 1.25rem;
+  background: hsl(var(--muted) / 0.2);
+  border-radius: var(--radius);
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ============================================================================
+   v91: DECADE-SCALE REFLECTION LAYER
+   ============================================================================ */
+
+.decade-reflection {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.15);
+  border-radius: var(--radius);
+  border-left: 4px solid hsl(var(--primary) / 0.4);
+}
+
+.long-term-strength {
+  display: inline-flex;
+  padding: 0.375rem 0.75rem;
+  background: hsl(var(--primary) / 0.1);
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  color: hsl(var(--primary));
+}
+
+/* ============================================================================
+   v92: EVOLVING IDENTITY & LIFE-PHASE SUPPORT LAYER
+   ============================================================================ */
+
+.life-phase-reflection {
+  padding: 1.5rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border) / 0.5);
+  border-radius: var(--radius);
+}
+
+.evolution-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background: hsl(220 30% 95%);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: hsl(220 30% 40%);
+}
+
+/* ============================================================================
+   v93: DEEP STILLNESS & PRESENCE LAYER (ENHANCED)
+   ============================================================================ */
+
+.profound-stillness {
+  padding: 3rem;
+  background: hsl(var(--background));
+  border-radius: var(--radius);
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grounded-stillness {
+  padding: 2rem;
+  background: hsl(var(--muted) / 0.05);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* ============================================================================
+   v94: EMOTIONAL MATURITY & COMPANION WISDOM LAYER
+   ============================================================================ */
+
+.wisdom-message-mature {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, hsl(40 30% 97%), hsl(30 25% 96%));
+  border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.steady-tone {
+  font-weight: 400;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* ============================================================================
+   v95: LIFE-ARC CONTINUITY & INTEGRATION LAYER
+   ============================================================================ */
+
+.life-arc-integration {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.2);
+  border-radius: var(--radius);
+  border-left: 3px solid hsl(var(--primary) / 0.5);
+}
+
+.through-line {
+  padding: 1rem 1.25rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border) / 0.4);
+  border-radius: var(--radius);
+  font-style: italic;
+}
+
+/* ============================================================================
+   v96: MASTERY OF TONE, PACING & PRESENCE LAYER
+   ============================================================================ */
+
+.perfect-pacing {
+  transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.perfect-tone {
+  letter-spacing: 0.015em;
+  line-height: 1.75;
+}
+
+.perfect-transition {
+  animation: perfect-fade 0.6s ease-out;
+}
+
+@keyframes perfect-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+   v97: ENDURING STABILITY & ARCHITECTURAL COMPLETION LAYER
+   ============================================================================ */
+
+.stability-complete {
+  padding: 1rem;
+  background: hsl(140 35% 96%);
+  border-radius: var(--radius);
+  text-align: center;
+  color: hsl(140 35% 35%);
+}
+
+/* ============================================================================
+   v98: COMPANION IDENTITY COMPLETION LAYER
+   ============================================================================ */
+
+.unified-presence {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.1);
+  border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.coherent-voice {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================================
+   v99: FINAL INTEGRATION & WHOLENESS LAYER
+   ============================================================================ */
+
+.whole-system-coherence {
+  padding: 2rem;
+  background: linear-gradient(145deg, hsl(var(--background)), hsl(var(--muted) / 0.1));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.3);
+  text-align: center;
+}
+
+.seamless-flow {
+  transition: all 0.5s ease-out;
+}
+
+/* ============================================================================
+   v100: ENDURING PRESENCE & ECOSYSTEM MATURITY LAYER
+   ============================================================================ */
+
+.ecosystem-mature {
+  padding: 2rem;
+  background: linear-gradient(160deg, hsl(var(--background)), hsl(var(--muted) / 0.15));
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.timeless-presence {
+  padding: 1.5rem;
+  background: hsl(var(--muted) / 0.08);
+  border-radius: var(--radius);
+  text-align: center;
+  line-height: 1.9;
+  font-style: italic;
+}
+
+.fully-realised {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: hsl(var(--primary) / 0.1);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  color: hsl(var(--primary));
+}

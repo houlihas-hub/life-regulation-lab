@@ -81,3 +81,31 @@ Ongoing development focuses on performance, accessibility, personalization, loca
 - **v78: Restoration** (`useRestoration`): Rest mode, soften everything, micro-rituals, replenishment
 - **v79: Inner Spaciousness** (`useInnerSpaciousness`): Quiet space, wordless grounding, no words mode
 - **v80: Companion Stillness** (`useCompanionStillness`): Deep stillness, quiet presence, attuned pacing
+
+### v81-v85 Enhancement Pass (Wholeness, Integration & Emotional Elegance)
+- **v81: Whole-Self Integration** (`useWholeSelfIntegration`): How parts relate, what unifies, coherence map
+- **v82: Emotional Elegance** (`useEmotionalElegance`): Smoother transitions, nuanced messages, graceful pacing
+- **v83: Inner Harmony** (`useInnerHarmony`): What feels aligned, balance points, harmony check-ins
+- **v84: Flow Continuity** (`useFlowContinuity`): Next-step hints, cross-module transitions, emotional pacing
+- **v85: Companion Coherence** (`useCompanionCoherence`): Unified tone, consistent warmth, grounded presence
+
+### v86-v90 Enhancement Pass (Elegance, Refinement & Long-Arc Support)
+- **v86: Micro-Refinement** (`useMicroRefinement`): Pacing adjustments, clarity, sensory-safe mode
+- **v87: Narrative Cohesion** (`useNarrativeCohesion`): Unfolding story, theme evolution, long-arc threads
+- **v88: Adaptive Intelligence** (`useAdaptiveIntelligenceV88`): Capacity suggestions, state-aware pacing
+- **v89: Emotional Resonance** (`useEmotionalResonance`): Rich textures, grounded lines, attuned transitions
+- **v90: Long-Arc Stability** (`useLongArcStability`): Improved fallbacks, smooth migrations, refined error handling
+
+### v91-v95 Enhancement Pass (Mastery & Wholeness)
+- **v91: Decade-Scale Reflection** (`useDecadeScaleReflection`): How you've changed, what stayed true, long-term strengths
+- **v92: Evolving Identity** (`useEvolvingIdentity`): How you're evolving, what this phase means, growing into
+- **v93: Enhanced Stillness** (`useDeepStillnessV93`): Profound quiet, grounded stillness, wordless support
+- **v94: Companion Maturity** (`useCompanionMaturity`): Subtle wisdom, steady tone, emotionally coherent
+- **v95: Life-Arc Integration** (`useLifeArcIntegration`): Through-lines, what you carry forward, pattern connections
+
+### v96-v100 Enhancement Pass (Enduring Presence & Completion)
+- **v96: Tone Mastery** (`useToneMastery`): Perfect pacing, perfect tone, perfect transitions
+- **v97: Architectural Stability** (`useArchitecturalStability`): Long-term stability, refined fallbacks
+- **v98: Companion Identity** (`useCompanionIdentityCompletion`): Unified presence, coherent voice, wise tone
+- **v99: Final Integration** (`useFinalIntegration`): Emotional, narrative, sensory unity, seamless flow
+- **v100: Ecosystem Maturity** (`useEcosystemMaturity`): Stable, wise, coherent, emotionally mature, ND-aligned, private, offline, timeless

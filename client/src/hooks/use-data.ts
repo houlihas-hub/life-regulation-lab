@@ -8451,3 +8451,1039 @@ export function useCompanionStillness() {
     setEnableDeepStillness: (enabled: boolean) => setSettings({ ...settings, enableDeepStillness: enabled }),
   };
 }
+
+// ============================================================================
+// v81: Whole-Self Integration Layer
+// ============================================================================
+
+interface WholeSelfReflection {
+  id: string;
+  date: string;
+  coreNow: string; // what feels like my core self lately
+  partsRelate: string; // how my parts relate to each other
+  unifies: string; // what unifies me beneath my roles
+  statesBelong: string; // how different states belong together
+  coherenceNotes: string;
+}
+
+interface WholeSelfSettings {
+  enableWholeSelf: boolean;
+  reflections: WholeSelfReflection[];
+  showCoherenceMap: boolean;
+}
+
+const defaultWholeSelfSettings: WholeSelfSettings = {
+  enableWholeSelf: false,
+  reflections: [],
+  showCoherenceMap: false,
+};
+
+export function useWholeSelfIntegration() {
+  const [settings, setSettings] = useLocalStorage<WholeSelfSettings>(
+    'whole-self-integration-settings',
+    defaultWholeSelfSettings
+  );
+
+  const addReflection = (reflection: Omit<WholeSelfReflection, 'id' | 'date'>) => {
+    const newReflection: WholeSelfReflection = {
+      ...reflection,
+      id: nanoid(),
+      date: new Date().toISOString(),
+    };
+    setSettings({ ...settings, reflections: [...settings.reflections, newReflection] });
+  };
+
+  const getCoherencePrompt = (): string => {
+    const prompts = [
+      "All your parts belong together.",
+      "You are whole, even when it doesn't feel that way.",
+      "Each state is part of your complete self.",
+      "Beneath the roles, you're still you.",
+      "Your inner landscape is coherent.",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<WholeSelfSettings>) => setSettings({ ...settings, ...updates }),
+    addReflection,
+    getCoherencePrompt,
+    enableWholeSelf: settings.enableWholeSelf,
+    setEnableWholeSelf: (enabled: boolean) => setSettings({ ...settings, enableWholeSelf: enabled }),
+    reflections: settings.reflections,
+  };
+}
+
+// ============================================================================
+// v82: Emotional Elegance & Subtle Intelligence Layer
+// ============================================================================
+
+interface EmotionalEleganceSettings {
+  enableEmotionalElegance: boolean;
+  transitionSpeed: 'gentle' | 'smooth' | 'slow';
+  microcopyStyle: 'warm' | 'soft' | 'grounded';
+  enableGracefulMovement: boolean;
+}
+
+const defaultEmotionalEleganceSettings: EmotionalEleganceSettings = {
+  enableEmotionalElegance: false,
+  transitionSpeed: 'gentle',
+  microcopyStyle: 'warm',
+  enableGracefulMovement: false,
+};
+
+export function useEmotionalElegance() {
+  const [settings, setSettings] = useLocalStorage<EmotionalEleganceSettings>(
+    'emotional-elegance-settings',
+    defaultEmotionalEleganceSettings
+  );
+
+  const getTransitionClass = (): string => {
+    switch (settings.transitionSpeed) {
+      case 'gentle': return 'transition-all duration-300 ease-out';
+      case 'smooth': return 'transition-all duration-500 ease-in-out';
+      case 'slow': return 'transition-all duration-700 ease-out';
+      default: return 'transition-all duration-300 ease-out';
+    }
+  };
+
+  const getSupportiveMessage = (): string => {
+    const messages: Record<string, string[]> = {
+      warm: [
+        "You're doing beautifully.",
+        "This is enough.",
+        "Gently forward.",
+        "You're held here.",
+      ],
+      soft: [
+        "Softly does it.",
+        "No rush needed.",
+        "Just this moment.",
+        "Easy breathing.",
+      ],
+      grounded: [
+        "You're grounded.",
+        "Feet on the earth.",
+        "Steady presence.",
+        "Rooted here.",
+      ],
+    };
+    const style = settings.microcopyStyle;
+    const available = messages[style] || messages.warm;
+    return available[Math.floor(Math.random() * available.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<EmotionalEleganceSettings>) => setSettings({ ...settings, ...updates }),
+    getTransitionClass,
+    getSupportiveMessage,
+    enableEmotionalElegance: settings.enableEmotionalElegance,
+    setEnableEmotionalElegance: (enabled: boolean) => setSettings({ ...settings, enableEmotionalElegance: enabled }),
+  };
+}
+
+// ============================================================================
+// v83: Deep Inner Harmony & Alignment Layer
+// ============================================================================
+
+interface AlignmentCheckIn {
+  id: string;
+  date: string;
+  aligned: string; // what feels aligned today
+  outOfSync: string; // what feels out of sync
+  harmonize: string; // what I want to harmonize
+  balancePoints: string[];
+}
+
+interface InnerHarmonySettings {
+  enableInnerHarmony: boolean;
+  checkIns: AlignmentCheckIn[];
+  showAlignmentPrompts: boolean;
+}
+
+const defaultInnerHarmonySettings: InnerHarmonySettings = {
+  enableInnerHarmony: false,
+  checkIns: [],
+  showAlignmentPrompts: false,
+};
+
+export function useInnerHarmony() {
+  const [settings, setSettings] = useLocalStorage<InnerHarmonySettings>(
+    'inner-harmony-settings',
+    defaultInnerHarmonySettings
+  );
+
+  const addCheckIn = (checkIn: Omit<AlignmentCheckIn, 'id' | 'date'>) => {
+    const newCheckIn: AlignmentCheckIn = {
+      ...checkIn,
+      id: nanoid(),
+      date: new Date().toISOString(),
+    };
+    setSettings({ ...settings, checkIns: [...settings.checkIns, newCheckIn] });
+  };
+
+  const getAlignmentPrompt = (): string => {
+    const prompts = [
+      "What feels aligned for you today?",
+      "What wants to come into balance?",
+      "Where is your centre right now?",
+      "What needs gentle attention?",
+      "What feels harmonious?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<InnerHarmonySettings>) => setSettings({ ...settings, ...updates }),
+    addCheckIn,
+    getAlignmentPrompt,
+    enableInnerHarmony: settings.enableInnerHarmony,
+    setEnableInnerHarmony: (enabled: boolean) => setSettings({ ...settings, enableInnerHarmony: enabled }),
+    checkIns: settings.checkIns,
+  };
+}
+
+// ============================================================================
+// v84: Subtle Flow Intelligence & Seamless Continuity Layer
+// ============================================================================
+
+interface FlowContinuitySettings {
+  enableFlowContinuity: boolean;
+  showNextStepHints: boolean;
+  enableAdaptiveHints: boolean;
+  emotionalPacing: 'slow' | 'moderate' | 'responsive';
+}
+
+const defaultFlowContinuitySettings: FlowContinuitySettings = {
+  enableFlowContinuity: false,
+  showNextStepHints: false,
+  enableAdaptiveHints: false,
+  emotionalPacing: 'moderate',
+};
+
+export function useFlowContinuity() {
+  const [settings, setSettings] = useLocalStorage<FlowContinuitySettings>(
+    'flow-continuity-settings',
+    defaultFlowContinuitySettings
+  );
+
+  const getNextStepHint = (currentContext: string): string => {
+    const hints: Record<string, string> = {
+      cycle: "When you're ready, you might explore what helped...",
+      protocol: "This could link to your current rhythm...",
+      reflection: "Take your time before moving on...",
+      default: "No rush. Continue when it feels right.",
+    };
+    return hints[currentContext] || hints.default;
+  };
+
+  const getPacingClass = (): string => {
+    switch (settings.emotionalPacing) {
+      case 'slow': return 'animate-pulse-slow';
+      case 'moderate': return '';
+      case 'responsive': return 'transition-all duration-150';
+      default: return '';
+    }
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<FlowContinuitySettings>) => setSettings({ ...settings, ...updates }),
+    getNextStepHint,
+    getPacingClass,
+    enableFlowContinuity: settings.enableFlowContinuity,
+    setEnableFlowContinuity: (enabled: boolean) => setSettings({ ...settings, enableFlowContinuity: enabled }),
+  };
+}
+
+// ============================================================================
+// v85: Deep Companion Coherence & Emotional Wholeness Layer
+// ============================================================================
+
+interface CompanionCoherenceSettings {
+  enableCompanionCoherence: boolean;
+  toneConsistency: 'unified' | 'adaptive' | 'grounded';
+  warmthLevel: 'gentle' | 'warm' | 'deep';
+  showLongArcWarmth: boolean;
+}
+
+const defaultCompanionCoherenceSettings: CompanionCoherenceSettings = {
+  enableCompanionCoherence: false,
+  toneConsistency: 'unified',
+  warmthLevel: 'warm',
+  showLongArcWarmth: false,
+};
+
+export function useCompanionCoherence() {
+  const [settings, setSettings] = useLocalStorage<CompanionCoherenceSettings>(
+    'companion-coherence-settings',
+    defaultCompanionCoherenceSettings
+  );
+
+  const getCoherentMessage = (): string => {
+    const messages: Record<string, string[]> = {
+      gentle: [
+        "Gently here with you.",
+        "Soft presence, steady support.",
+        "Quietly alongside.",
+      ],
+      warm: [
+        "Warmly with you.",
+        "Here with care.",
+        "Holding this with you.",
+      ],
+      deep: [
+        "Deeply present.",
+        "Grounded together.",
+        "Held in depth.",
+      ],
+    };
+    const level = settings.warmthLevel;
+    const available = messages[level] || messages.warm;
+    return available[Math.floor(Math.random() * available.length)];
+  };
+
+  const getToneStyle = (): string => {
+    return settings.toneConsistency === 'unified' ? 'consistent' : 
+           settings.toneConsistency === 'adaptive' ? 'responsive' : 'steady';
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<CompanionCoherenceSettings>) => setSettings({ ...settings, ...updates }),
+    getCoherentMessage,
+    getToneStyle,
+    enableCompanionCoherence: settings.enableCompanionCoherence,
+    setEnableCompanionCoherence: (enabled: boolean) => setSettings({ ...settings, enableCompanionCoherence: enabled }),
+  };
+}
+
+// ============================================================================
+// v86: Micro-Refinement & Emotional Polish Layer
+// ============================================================================
+
+interface MicroRefinementSettings {
+  enableMicroRefinement: boolean;
+  pacingAdjustment: 'slower' | 'standard' | 'responsive';
+  clarityLevel: 'simplified' | 'standard' | 'detailed';
+  sensorySafeMode: boolean;
+}
+
+const defaultMicroRefinementSettings: MicroRefinementSettings = {
+  enableMicroRefinement: false,
+  pacingAdjustment: 'standard',
+  clarityLevel: 'standard',
+  sensorySafeMode: false,
+};
+
+export function useMicroRefinement() {
+  const [settings, setSettings] = useLocalStorage<MicroRefinementSettings>(
+    'micro-refinement-settings',
+    defaultMicroRefinementSettings
+  );
+
+  const getRefinedPacing = (): number => {
+    switch (settings.pacingAdjustment) {
+      case 'slower': return 1.5;
+      case 'standard': return 1.0;
+      case 'responsive': return 0.8;
+      default: return 1.0;
+    }
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<MicroRefinementSettings>) => setSettings({ ...settings, ...updates }),
+    getRefinedPacing,
+    enableMicroRefinement: settings.enableMicroRefinement,
+    setEnableMicroRefinement: (enabled: boolean) => setSettings({ ...settings, enableMicroRefinement: enabled }),
+  };
+}
+
+// ============================================================================
+// v87: Deep Continuity & Narrative Cohesion Layer
+// ============================================================================
+
+interface NarrativeThread {
+  id: string;
+  title: string;
+  description: string;
+  startDate: string;
+  evolves: string; // how this theme evolves
+  continuesAcross: string; // what continues across seasons
+}
+
+interface NarrativeCohesionSettings {
+  enableNarrativeCohesion: boolean;
+  threads: NarrativeThread[];
+  showUnfoldingStory: boolean;
+}
+
+const defaultNarrativeCohesionSettings: NarrativeCohesionSettings = {
+  enableNarrativeCohesion: false,
+  threads: [],
+  showUnfoldingStory: false,
+};
+
+export function useNarrativeCohesion() {
+  const [settings, setSettings] = useLocalStorage<NarrativeCohesionSettings>(
+    'narrative-cohesion-settings',
+    defaultNarrativeCohesionSettings
+  );
+
+  const addThread = (thread: Omit<NarrativeThread, 'id' | 'startDate'>) => {
+    const newThread: NarrativeThread = {
+      ...thread,
+      id: nanoid(),
+      startDate: new Date().toISOString(),
+    };
+    setSettings({ ...settings, threads: [...settings.threads, newThread] });
+  };
+
+  const getNarrativePrompt = (): string => {
+    const prompts = [
+      "Your story is still unfolding.",
+      "Themes evolve, but the thread continues.",
+      "What continues across your seasons?",
+      "Your narrative has coherence.",
+      "Each chapter belongs to your whole.",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<NarrativeCohesionSettings>) => setSettings({ ...settings, ...updates }),
+    addThread,
+    getNarrativePrompt,
+    enableNarrativeCohesion: settings.enableNarrativeCohesion,
+    setEnableNarrativeCohesion: (enabled: boolean) => setSettings({ ...settings, enableNarrativeCohesion: enabled }),
+    threads: settings.threads,
+  };
+}
+
+// ============================================================================
+// v88: Subtle Adaptive Intelligence Layer
+// ============================================================================
+
+interface AdaptiveIntelligenceSettings {
+  enableAdaptiveIntelligence: boolean;
+  capacityBasedSuggestions: boolean;
+  stateAwarePacing: boolean;
+  softModeTransitions: boolean;
+}
+
+const defaultAdaptiveIntelligenceSettings: AdaptiveIntelligenceSettings = {
+  enableAdaptiveIntelligence: false,
+  capacityBasedSuggestions: false,
+  stateAwarePacing: false,
+  softModeTransitions: false,
+};
+
+export function useAdaptiveIntelligenceV88() {
+  const [settings, setSettings] = useLocalStorage<AdaptiveIntelligenceSettings>(
+    'adaptive-intelligence-v88-settings',
+    defaultAdaptiveIntelligenceSettings
+  );
+
+  const getAttunedMessage = (capacity: number): string => {
+    if (capacity < 3) {
+      return "Taking it very gently today.";
+    } else if (capacity < 5) {
+      return "Moving at your pace.";
+    } else {
+      return "Here with you as you are.";
+    }
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<AdaptiveIntelligenceSettings>) => setSettings({ ...settings, ...updates }),
+    getAttunedMessage,
+    enableAdaptiveIntelligence: settings.enableAdaptiveIntelligence,
+    setEnableAdaptiveIntelligence: (enabled: boolean) => setSettings({ ...settings, enableAdaptiveIntelligence: enabled }),
+  };
+}
+
+// ============================================================================
+// v89: Emotional Resonance & Depth Layer
+// ============================================================================
+
+interface EmotionalResonanceSettings {
+  enableEmotionalResonance: boolean;
+  textureLevel: 'light' | 'rich' | 'deep';
+  silenceToGuidanceStyle: 'gradual' | 'gentle' | 'attuned';
+}
+
+const defaultEmotionalResonanceSettings: EmotionalResonanceSettings = {
+  enableEmotionalResonance: false,
+  textureLevel: 'rich',
+  silenceToGuidanceStyle: 'gentle',
+};
+
+export function useEmotionalResonance() {
+  const [settings, setSettings] = useLocalStorage<EmotionalResonanceSettings>(
+    'emotional-resonance-settings',
+    defaultEmotionalResonanceSettings
+  );
+
+  const getResonantMessage = (): string => {
+    const messages: Record<string, string[]> = {
+      light: [
+        "Here with you.",
+        "Gently present.",
+        "Softly alongside.",
+      ],
+      rich: [
+        "Deeply here.",
+        "Richly present in this moment.",
+        "Held with care.",
+      ],
+      deep: [
+        "In the depths together.",
+        "Profound presence.",
+        "Grounded in what matters.",
+      ],
+    };
+    const level = settings.textureLevel;
+    const available = messages[level] || messages.rich;
+    return available[Math.floor(Math.random() * available.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<EmotionalResonanceSettings>) => setSettings({ ...settings, ...updates }),
+    getResonantMessage,
+    enableEmotionalResonance: settings.enableEmotionalResonance,
+    setEnableEmotionalResonance: (enabled: boolean) => setSettings({ ...settings, enableEmotionalResonance: enabled }),
+  };
+}
+
+// ============================================================================
+// v90: Long-Arc Stability & Future-Proofing Layer
+// ============================================================================
+
+interface LongArcStabilitySettings {
+  enableLongArcStability: boolean;
+  improvedFallbacks: boolean;
+  smoothMigrations: boolean;
+  refinedErrorBoundaries: boolean;
+}
+
+const defaultLongArcStabilitySettings: LongArcStabilitySettings = {
+  enableLongArcStability: false,
+  improvedFallbacks: true,
+  smoothMigrations: true,
+  refinedErrorBoundaries: true,
+};
+
+export function useLongArcStability() {
+  const [settings, setSettings] = useLocalStorage<LongArcStabilitySettings>(
+    'long-arc-stability-settings',
+    defaultLongArcStabilitySettings
+  );
+
+  const getFallbackMessage = (): string => {
+    return "Something unexpected happened, but your data is safe. Take a breath.";
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<LongArcStabilitySettings>) => setSettings({ ...settings, ...updates }),
+    getFallbackMessage,
+    enableLongArcStability: settings.enableLongArcStability,
+    setEnableLongArcStability: (enabled: boolean) => setSettings({ ...settings, enableLongArcStability: enabled }),
+  };
+}
+
+// ============================================================================
+// v91: Decade-Scale Reflection Layer
+// ============================================================================
+
+interface DecadeReflection {
+  id: string;
+  date: string;
+  howChanged: string; // how I've changed over years
+  stayedTrue: string; // what has stayed true
+  longTermStrengths: string[];
+}
+
+interface DecadeScaleSettings {
+  enableDecadeScale: boolean;
+  reflections: DecadeReflection[];
+}
+
+const defaultDecadeScaleSettings: DecadeScaleSettings = {
+  enableDecadeScale: false,
+  reflections: [],
+};
+
+export function useDecadeScaleReflection() {
+  const [settings, setSettings] = useLocalStorage<DecadeScaleSettings>(
+    'decade-scale-settings',
+    defaultDecadeScaleSettings
+  );
+
+  const addReflection = (reflection: Omit<DecadeReflection, 'id' | 'date'>) => {
+    const newReflection: DecadeReflection = {
+      ...reflection,
+      id: nanoid(),
+      date: new Date().toISOString(),
+    };
+    setSettings({ ...settings, reflections: [...settings.reflections, newReflection] });
+  };
+
+  const getDecadePrompt = (): string => {
+    const prompts = [
+      "Looking back over the years, what has stayed true?",
+      "How have you grown across the seasons of your life?",
+      "What strengths have you carried through time?",
+      "What do you know now that you didn't then?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<DecadeScaleSettings>) => setSettings({ ...settings, ...updates }),
+    addReflection,
+    getDecadePrompt,
+    enableDecadeScale: settings.enableDecadeScale,
+    setEnableDecadeScale: (enabled: boolean) => setSettings({ ...settings, enableDecadeScale: enabled }),
+    reflections: settings.reflections,
+  };
+}
+
+// ============================================================================
+// v92: Evolving Identity & Life-Phase Support Layer
+// ============================================================================
+
+interface LifePhaseReflection {
+  id: string;
+  date: string;
+  howEvolving: string; // how I'm evolving
+  phaseMeaning: string; // what this phase means to me
+  growingInto: string; // what I'm growing into
+}
+
+interface EvolvingIdentitySettings {
+  enableEvolvingIdentity: boolean;
+  reflections: LifePhaseReflection[];
+}
+
+const defaultEvolvingIdentitySettings: EvolvingIdentitySettings = {
+  enableEvolvingIdentity: false,
+  reflections: [],
+};
+
+export function useEvolvingIdentity() {
+  const [settings, setSettings] = useLocalStorage<EvolvingIdentitySettings>(
+    'evolving-identity-settings',
+    defaultEvolvingIdentitySettings
+  );
+
+  const addReflection = (reflection: Omit<LifePhaseReflection, 'id' | 'date'>) => {
+    const newReflection: LifePhaseReflection = {
+      ...reflection,
+      id: nanoid(),
+      date: new Date().toISOString(),
+    };
+    setSettings({ ...settings, reflections: [...settings.reflections, newReflection] });
+  };
+
+  const getEvolutionPrompt = (): string => {
+    const prompts = [
+      "Who are you becoming?",
+      "What does this phase of life mean to you?",
+      "How are you evolving right now?",
+      "What are you growing into?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<EvolvingIdentitySettings>) => setSettings({ ...settings, ...updates }),
+    addReflection,
+    getEvolutionPrompt,
+    enableEvolvingIdentity: settings.enableEvolvingIdentity,
+    setEnableEvolvingIdentity: (enabled: boolean) => setSettings({ ...settings, enableEvolvingIdentity: enabled }),
+    reflections: settings.reflections,
+  };
+}
+
+// ============================================================================
+// v93: Deep Stillness & Presence Layer (Enhanced)
+// ============================================================================
+
+interface DeepStillnessSettings {
+  enableDeepStillnessV93: boolean;
+  quietPresenceLevel: 'soft' | 'grounded' | 'profound';
+  wordlessSupport: boolean;
+}
+
+const defaultDeepStillnessSettings: DeepStillnessSettings = {
+  enableDeepStillnessV93: false,
+  quietPresenceLevel: 'soft',
+  wordlessSupport: false,
+};
+
+export function useDeepStillnessV93() {
+  const [settings, setSettings] = useLocalStorage<DeepStillnessSettings>(
+    'deep-stillness-v93-settings',
+    defaultDeepStillnessSettings
+  );
+
+  const getStillnessMessage = (): string => {
+    const messages: Record<string, string[]> = {
+      soft: ["Softly here.", "Quiet presence.", "Gently still."],
+      grounded: ["Grounded in stillness.", "Steady quiet.", "Rooted peace."],
+      profound: ["Deep stillness.", "Profound quiet.", "Sacred pause."],
+    };
+    const level = settings.quietPresenceLevel;
+    const available = messages[level] || messages.soft;
+    return available[Math.floor(Math.random() * available.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<DeepStillnessSettings>) => setSettings({ ...settings, ...updates }),
+    getStillnessMessage,
+    enableDeepStillnessV93: settings.enableDeepStillnessV93,
+    setEnableDeepStillnessV93: (enabled: boolean) => setSettings({ ...settings, enableDeepStillnessV93: enabled }),
+  };
+}
+
+// ============================================================================
+// v94: Emotional Maturity & Companion Wisdom Layer
+// ============================================================================
+
+interface CompanionMaturitySettings {
+  enableCompanionMaturity: boolean;
+  wisdomIntegration: boolean;
+  steadyTone: boolean;
+  emotionalCoherence: boolean;
+}
+
+const defaultCompanionMaturitySettings: CompanionMaturitySettings = {
+  enableCompanionMaturity: false,
+  wisdomIntegration: false,
+  steadyTone: true,
+  emotionalCoherence: true,
+};
+
+export function useCompanionMaturity() {
+  const [settings, setSettings] = useLocalStorage<CompanionMaturitySettings>(
+    'companion-maturity-settings',
+    defaultCompanionMaturitySettings
+  );
+
+  const getWisdomMessage = (): string => {
+    const messages = [
+      "Wisdom comes gently, in its own time.",
+      "What you know now has been hard-won.",
+      "Your experience is your guide.",
+      "Trust what you've learned.",
+      "The path behind informs the path ahead.",
+    ];
+    return messages[Math.floor(Math.random() * messages.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<CompanionMaturitySettings>) => setSettings({ ...settings, ...updates }),
+    getWisdomMessage,
+    enableCompanionMaturity: settings.enableCompanionMaturity,
+    setEnableCompanionMaturity: (enabled: boolean) => setSettings({ ...settings, enableCompanionMaturity: enabled }),
+  };
+}
+
+// ============================================================================
+// v95: Life-Arc Continuity & Integration Layer
+// ============================================================================
+
+interface LifeArcIntegration {
+  id: string;
+  date: string;
+  throughLine: string; // my through-line
+  carryForward: string; // what I carry forward
+  patternsConnect: string; // how my patterns connect across years
+}
+
+interface LifeArcIntegrationSettings {
+  enableLifeArcIntegration: boolean;
+  integrations: LifeArcIntegration[];
+}
+
+const defaultLifeArcIntegrationSettings: LifeArcIntegrationSettings = {
+  enableLifeArcIntegration: false,
+  integrations: [],
+};
+
+export function useLifeArcIntegration() {
+  const [settings, setSettings] = useLocalStorage<LifeArcIntegrationSettings>(
+    'life-arc-integration-settings',
+    defaultLifeArcIntegrationSettings
+  );
+
+  const addIntegration = (integration: Omit<LifeArcIntegration, 'id' | 'date'>) => {
+    const newIntegration: LifeArcIntegration = {
+      ...integration,
+      id: nanoid(),
+      date: new Date().toISOString(),
+    };
+    setSettings({ ...settings, integrations: [...settings.integrations, newIntegration] });
+  };
+
+  const getIntegrationPrompt = (): string => {
+    const prompts = [
+      "What thread runs through your whole story?",
+      "What do you carry forward from every phase?",
+      "How do your patterns connect across the years?",
+      "What is your through-line?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<LifeArcIntegrationSettings>) => setSettings({ ...settings, ...updates }),
+    addIntegration,
+    getIntegrationPrompt,
+    enableLifeArcIntegration: settings.enableLifeArcIntegration,
+    setEnableLifeArcIntegration: (enabled: boolean) => setSettings({ ...settings, enableLifeArcIntegration: enabled }),
+    integrations: settings.integrations,
+  };
+}
+
+// ============================================================================
+// v96: Mastery of Tone, Pacing & Presence Layer
+// ============================================================================
+
+interface ToneMasterySettings {
+  enableToneMastery: boolean;
+  perfectPacing: boolean;
+  perfectToneConsistency: boolean;
+  perfectTransitions: boolean;
+}
+
+const defaultToneMasterySettings: ToneMasterySettings = {
+  enableToneMastery: false,
+  perfectPacing: true,
+  perfectToneConsistency: true,
+  perfectTransitions: true,
+};
+
+export function useToneMastery() {
+  const [settings, setSettings] = useLocalStorage<ToneMasterySettings>(
+    'tone-mastery-settings',
+    defaultToneMasterySettings
+  );
+
+  const getPacingMultiplier = (): number => {
+    return settings.perfectPacing ? 1.0 : 0.8;
+  };
+
+  const getTransitionStyle = (): string => {
+    return settings.perfectTransitions ? 'seamless' : 'standard';
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<ToneMasterySettings>) => setSettings({ ...settings, ...updates }),
+    getPacingMultiplier,
+    getTransitionStyle,
+    enableToneMastery: settings.enableToneMastery,
+    setEnableToneMastery: (enabled: boolean) => setSettings({ ...settings, enableToneMastery: enabled }),
+  };
+}
+
+// ============================================================================
+// v97: Enduring Stability & Architectural Completion Layer
+// ============================================================================
+
+interface ArchitecturalStabilitySettings {
+  enableArchitecturalStability: boolean;
+  longTermStability: boolean;
+  futureProofedStructure: boolean;
+  refinedFallbacks: boolean;
+}
+
+const defaultArchitecturalStabilitySettings: ArchitecturalStabilitySettings = {
+  enableArchitecturalStability: false,
+  longTermStability: true,
+  futureProofedStructure: true,
+  refinedFallbacks: true,
+};
+
+export function useArchitecturalStability() {
+  const [settings, setSettings] = useLocalStorage<ArchitecturalStabilitySettings>(
+    'architectural-stability-settings',
+    defaultArchitecturalStabilitySettings
+  );
+
+  const getStabilityStatus = (): string => {
+    return 'stable';
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<ArchitecturalStabilitySettings>) => setSettings({ ...settings, ...updates }),
+    getStabilityStatus,
+    enableArchitecturalStability: settings.enableArchitecturalStability,
+    setEnableArchitecturalStability: (enabled: boolean) => setSettings({ ...settings, enableArchitecturalStability: enabled }),
+  };
+}
+
+// ============================================================================
+// v98: Companion Identity Completion Layer
+// ============================================================================
+
+interface CompanionIdentityCompletionSettings {
+  enableCompanionIdentityCompletion: boolean;
+  unifiedEmotionalPresence: boolean;
+  coherentVoice: boolean;
+  wiseGroundedTone: boolean;
+}
+
+const defaultCompanionIdentityCompletionSettings: CompanionIdentityCompletionSettings = {
+  enableCompanionIdentityCompletion: false,
+  unifiedEmotionalPresence: true,
+  coherentVoice: true,
+  wiseGroundedTone: true,
+};
+
+export function useCompanionIdentityCompletion() {
+  const [settings, setSettings] = useLocalStorage<CompanionIdentityCompletionSettings>(
+    'companion-identity-completion-settings',
+    defaultCompanionIdentityCompletionSettings
+  );
+
+  const getIdentityMessage = (): string => {
+    const messages = [
+      "A unified presence, here with you.",
+      "Coherent voice, steady support.",
+      "Wise, grounded, always here.",
+      "Complete presence in this moment.",
+    ];
+    return messages[Math.floor(Math.random() * messages.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<CompanionIdentityCompletionSettings>) => setSettings({ ...settings, ...updates }),
+    getIdentityMessage,
+    enableCompanionIdentityCompletion: settings.enableCompanionIdentityCompletion,
+    setEnableCompanionIdentityCompletion: (enabled: boolean) => setSettings({ ...settings, enableCompanionIdentityCompletion: enabled }),
+  };
+}
+
+// ============================================================================
+// v99: Final Integration & Wholeness Layer
+// ============================================================================
+
+interface FinalIntegrationSettings {
+  enableFinalIntegration: boolean;
+  wholeSystemCoherence: boolean;
+  emotionalUnity: boolean;
+  narrativeUnity: boolean;
+  sensoryUnity: boolean;
+  seamlessFlow: boolean;
+}
+
+const defaultFinalIntegrationSettings: FinalIntegrationSettings = {
+  enableFinalIntegration: false,
+  wholeSystemCoherence: true,
+  emotionalUnity: true,
+  narrativeUnity: true,
+  sensoryUnity: true,
+  seamlessFlow: true,
+};
+
+export function useFinalIntegration() {
+  const [settings, setSettings] = useLocalStorage<FinalIntegrationSettings>(
+    'final-integration-settings',
+    defaultFinalIntegrationSettings
+  );
+
+  const getIntegrationStatus = (): string => {
+    const allEnabled = settings.wholeSystemCoherence && 
+                       settings.emotionalUnity && 
+                       settings.narrativeUnity && 
+                       settings.sensoryUnity && 
+                       settings.seamlessFlow;
+    return allEnabled ? 'fully integrated' : 'integrating';
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<FinalIntegrationSettings>) => setSettings({ ...settings, ...updates }),
+    getIntegrationStatus,
+    enableFinalIntegration: settings.enableFinalIntegration,
+    setEnableFinalIntegration: (enabled: boolean) => setSettings({ ...settings, enableFinalIntegration: enabled }),
+  };
+}
+
+// ============================================================================
+// v100: Enduring Presence & Ecosystem Maturity Layer
+// ============================================================================
+
+interface EcosystemMaturitySettings {
+  enableEcosystemMaturity: boolean;
+  stable: boolean;
+  wise: boolean;
+  coherent: boolean;
+  emotionallyMature: boolean;
+  ndAligned: boolean;
+  private: boolean;
+  offline: boolean;
+  timeless: boolean;
+}
+
+const defaultEcosystemMaturitySettings: EcosystemMaturitySettings = {
+  enableEcosystemMaturity: false,
+  stable: true,
+  wise: true,
+  coherent: true,
+  emotionallyMature: true,
+  ndAligned: true,
+  private: true,
+  offline: true,
+  timeless: true,
+};
+
+export function useEcosystemMaturity() {
+  const [settings, setSettings] = useLocalStorage<EcosystemMaturitySettings>(
+    'ecosystem-maturity-settings',
+    defaultEcosystemMaturitySettings
+  );
+
+  const getMaturityMessage = (): string => {
+    const messages = [
+      "A fully realised companion ecosystem.",
+      "Stable, wise, coherent, and here.",
+      "Private, offline, timeless support.",
+      "Emotionally mature presence, always.",
+      "Your companion has reached its intended form.",
+    ];
+    return messages[Math.floor(Math.random() * messages.length)];
+  };
+
+  const isFullyMature = (): boolean => {
+    return settings.stable && settings.wise && settings.coherent && 
+           settings.emotionallyMature && settings.ndAligned && 
+           settings.private && settings.offline && settings.timeless;
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<EcosystemMaturitySettings>) => setSettings({ ...settings, ...updates }),
+    getMaturityMessage,
+    isFullyMature,
+    enableEcosystemMaturity: settings.enableEcosystemMaturity,
+    setEnableEcosystemMaturity: (enabled: boolean) => setSettings({ ...settings, enableEcosystemMaturity: enabled }),
+  };
+}

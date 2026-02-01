@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity, useMeaningOrientation, usePossibilityHorizons, useDeepGrounding, useLifeArcContinuity, useCompanionWisdom, useExistentialGrounding, useGrowthEdges, useRestoration, useInnerSpaciousness, useCompanionStillness } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity, useMeaningOrientation, usePossibilityHorizons, useDeepGrounding, useLifeArcContinuity, useCompanionWisdom, useExistentialGrounding, useGrowthEdges, useRestoration, useInnerSpaciousness, useCompanionStillness, useWholeSelfIntegration, useEmotionalElegance, useInnerHarmony, useFlowContinuity, useCompanionCoherence, useMicroRefinement, useNarrativeCohesion, useAdaptiveIntelligenceV88, useEmotionalResonance, useLongArcStability, useDecadeScaleReflection, useEvolvingIdentity, useDeepStillnessV93, useCompanionMaturity, useLifeArcIntegration, useToneMastery, useArchitecturalStability, useCompanionIdentityCompletion, useFinalIntegration, useEcosystemMaturity } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity, Target, Wand2, Wind, History, GraduationCap, Circle, Expand, BedDouble, CloudFog, Pause } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity, Target, Wand2, Wind, History, GraduationCap, Circle, Expand, BedDouble, CloudFog, Pause, Layers, Feather, Scale, GitMerge, Fingerprint, Sparkle, ScrollText, Cpu, Waves, Database, Calendar, Leaf, Volume, Award, ArrowUpRight, Settings2, Building2, UserCircle, Grid3X3, Globe } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -53,6 +53,34 @@ export default function Settings() {
   const { enableRestoration, setEnableRestoration } = useRestoration();
   const { enableSpaciousness, setEnableSpaciousness } = useInnerSpaciousness();
   const { enableDeepStillness, setEnableDeepStillness } = useCompanionStillness();
+  
+  // v81-v85 hooks
+  const { enableWholeSelf, setEnableWholeSelf } = useWholeSelfIntegration();
+  const { enableEmotionalElegance, setEnableEmotionalElegance } = useEmotionalElegance();
+  const { enableInnerHarmony, setEnableInnerHarmony } = useInnerHarmony();
+  const { enableFlowContinuity, setEnableFlowContinuity } = useFlowContinuity();
+  const { enableCompanionCoherence, setEnableCompanionCoherence } = useCompanionCoherence();
+  
+  // v86-v90 hooks
+  const { enableMicroRefinement, setEnableMicroRefinement } = useMicroRefinement();
+  const { enableNarrativeCohesion, setEnableNarrativeCohesion } = useNarrativeCohesion();
+  const { enableAdaptiveIntelligence, setEnableAdaptiveIntelligence } = useAdaptiveIntelligenceV88();
+  const { enableEmotionalResonance, setEnableEmotionalResonance } = useEmotionalResonance();
+  const { enableLongArcStability, setEnableLongArcStability } = useLongArcStability();
+  
+  // v91-v95 hooks
+  const { enableDecadeScale, setEnableDecadeScale } = useDecadeScaleReflection();
+  const { enableEvolvingIdentity, setEnableEvolvingIdentity } = useEvolvingIdentity();
+  const { enableDeepStillnessV93, setEnableDeepStillnessV93 } = useDeepStillnessV93();
+  const { enableCompanionMaturity, setEnableCompanionMaturity } = useCompanionMaturity();
+  const { enableLifeArcIntegration, setEnableLifeArcIntegration } = useLifeArcIntegration();
+  
+  // v96-v100 hooks
+  const { enableToneMastery, setEnableToneMastery } = useToneMastery();
+  const { enableArchitecturalStability, setEnableArchitecturalStability } = useArchitecturalStability();
+  const { enableCompanionIdentityCompletion, setEnableCompanionIdentityCompletion } = useCompanionIdentityCompletion();
+  const { enableFinalIntegration, setEnableFinalIntegration } = useFinalIntegration();
+  const { enableEcosystemMaturity, setEnableEcosystemMaturity, isFullyMature } = useEcosystemMaturity();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -1511,6 +1539,551 @@ export default function Settings() {
                 data-testid="switch-deep-stillness"
               />
             </div>
+          </CardContent>
+        </Card>
+
+        {/* v81: Whole-Self Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Layers className="w-5 h-5 text-primary" />
+              Whole-Self Integration
+            </CardTitle>
+            <CardDescription>Tools to see yourself as a coherent whole.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Circle className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Whole-Self Tools</Label>
+                  <p className="text-xs text-muted-foreground">How parts relate, what unifies, coherence map</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableWholeSelf}
+                onCheckedChange={(checked) => { setEnableWholeSelf(checked); showMessage('settings_save'); }}
+                data-testid="switch-whole-self"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v82: Emotional Elegance */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Feather className="w-5 h-5 text-primary" />
+              Emotional Elegance
+            </CardTitle>
+            <CardDescription>Refined emotional tone and graceful movement.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sparkle className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Emotional Elegance</Label>
+                  <p className="text-xs text-muted-foreground">Smoother transitions, nuanced messages, graceful pacing</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableEmotionalElegance}
+                onCheckedChange={(checked) => { setEnableEmotionalElegance(checked); showMessage('settings_save'); }}
+                data-testid="switch-emotional-elegance"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v83: Inner Harmony */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Scale className="w-5 h-5 text-primary" />
+              Inner Harmony
+            </CardTitle>
+            <CardDescription>Gentle internal alignment and balance.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Inner Harmony Tools</Label>
+                  <p className="text-xs text-muted-foreground">What feels aligned, balance points, harmony check-ins</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableInnerHarmony}
+                onCheckedChange={(checked) => { setEnableInnerHarmony(checked); showMessage('settings_save'); }}
+                data-testid="switch-inner-harmony"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v84: Flow Continuity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <GitMerge className="w-5 h-5 text-primary" />
+              Flow Continuity
+            </CardTitle>
+            <CardDescription>Seamless transitions and adaptive hints.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Flow Intelligence</Label>
+                  <p className="text-xs text-muted-foreground">Next-step hints, cross-module transitions, emotional pacing</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableFlowContinuity}
+                onCheckedChange={(checked) => { setEnableFlowContinuity(checked); showMessage('settings_save'); }}
+                data-testid="switch-flow-continuity"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v85: Companion Coherence */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Fingerprint className="w-5 h-5 text-primary" />
+              Companion Coherence
+            </CardTitle>
+            <CardDescription>Unified emotional presence across all modes.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <HeartHandshake className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Companion Coherence</Label>
+                  <p className="text-xs text-muted-foreground">Unified tone, consistent warmth, grounded presence</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableCompanionCoherence}
+                onCheckedChange={(checked) => { setEnableCompanionCoherence(checked); showMessage('settings_save'); }}
+                data-testid="switch-companion-coherence"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v86: Micro-Refinement */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkle className="w-5 h-5 text-primary" />
+              Micro-Refinement
+            </CardTitle>
+            <CardDescription>Subtle polish and sensory-safe refinements.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sliders className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Micro-Refinement</Label>
+                  <p className="text-xs text-muted-foreground">Pacing adjustments, clarity, sensory-safe mode</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableMicroRefinement}
+                onCheckedChange={(checked) => { setEnableMicroRefinement(checked); showMessage('settings_save'); }}
+                data-testid="switch-micro-refinement"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v87: Narrative Cohesion */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ScrollText className="w-5 h-5 text-primary" />
+              Narrative Cohesion
+            </CardTitle>
+            <CardDescription>Long-arc story threads and evolving themes.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Narrative Tools</Label>
+                  <p className="text-xs text-muted-foreground">Unfolding story, theme evolution, long-arc threads</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableNarrativeCohesion}
+                onCheckedChange={(checked) => { setEnableNarrativeCohesion(checked); showMessage('settings_save'); }}
+                data-testid="switch-narrative-cohesion"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v88: Adaptive Intelligence */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Cpu className="w-5 h-5 text-primary" />
+              Adaptive Intelligence
+            </CardTitle>
+            <CardDescription>Gentle, capacity-based adaptive behaviour.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Brain className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Adaptive Intelligence</Label>
+                  <p className="text-xs text-muted-foreground">Capacity suggestions, state-aware pacing, soft transitions</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableAdaptiveIntelligence}
+                onCheckedChange={(checked) => { setEnableAdaptiveIntelligence(checked); showMessage('settings_save'); }}
+                data-testid="switch-adaptive-intelligence"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v89: Emotional Resonance */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Waves className="w-5 h-5 text-primary" />
+              Emotional Resonance
+            </CardTitle>
+            <CardDescription>Deeper emotional presence and rich textures.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Emotional Resonance</Label>
+                  <p className="text-xs text-muted-foreground">Rich textures, grounded lines, attuned transitions</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableEmotionalResonance}
+                onCheckedChange={(checked) => { setEnableEmotionalResonance(checked); showMessage('settings_save'); }}
+                data-testid="switch-emotional-resonance"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v90: Long-Arc Stability */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Database className="w-5 h-5 text-primary" />
+              Long-Arc Stability
+            </CardTitle>
+            <CardDescription>Improved resilience and future-proofing.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Shield className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Long-Arc Stability</Label>
+                  <p className="text-xs text-muted-foreground">Improved fallbacks, smooth migrations, refined error handling</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableLongArcStability}
+                onCheckedChange={(checked) => { setEnableLongArcStability(checked); showMessage('settings_save'); }}
+                data-testid="switch-long-arc-stability"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v91: Decade-Scale Reflection */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-primary" />
+              Decade-Scale Reflection
+            </CardTitle>
+            <CardDescription>Long-arc reflections across years of life.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <History className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Decade-Scale Tools</Label>
+                  <p className="text-xs text-muted-foreground">How you've changed, what stayed true, long-term strengths</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDecadeScale}
+                onCheckedChange={(checked) => { setEnableDecadeScale(checked); showMessage('settings_save'); }}
+                data-testid="switch-decade-scale"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v92: Evolving Identity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Leaf className="w-5 h-5 text-primary" />
+              Evolving Identity
+            </CardTitle>
+            <CardDescription>Life-phase support and identity evolution.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <TrendingUp className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Evolving Identity Tools</Label>
+                  <p className="text-xs text-muted-foreground">How you're evolving, what this phase means, growing into</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableEvolvingIdentity}
+                onCheckedChange={(checked) => { setEnableEvolvingIdentity(checked); showMessage('settings_save'); }}
+                data-testid="switch-evolving-identity"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v93: Enhanced Deep Stillness */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Volume className="w-5 h-5 text-primary" />
+              Enhanced Stillness
+            </CardTitle>
+            <CardDescription>Deeper quiet-presence and wordless support.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <VolumeX className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Enhanced Stillness</Label>
+                  <p className="text-xs text-muted-foreground">Profound quiet, grounded stillness, wordless support</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDeepStillnessV93}
+                onCheckedChange={(checked) => { setEnableDeepStillnessV93(checked); showMessage('settings_save'); }}
+                data-testid="switch-deep-stillness-v93"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v94: Companion Maturity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Award className="w-5 h-5 text-primary" />
+              Companion Maturity
+            </CardTitle>
+            <CardDescription>Emotional maturity and subtle wisdom.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <GraduationCap className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Companion Maturity</Label>
+                  <p className="text-xs text-muted-foreground">Subtle wisdom, steady tone, emotionally coherent</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableCompanionMaturity}
+                onCheckedChange={(checked) => { setEnableCompanionMaturity(checked); showMessage('settings_save'); }}
+                data-testid="switch-companion-maturity"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v95: Life-Arc Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ArrowUpRight className="w-5 h-5 text-primary" />
+              Life-Arc Integration
+            </CardTitle>
+            <CardDescription>Long-arc through-lines and pattern connections.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Infinity className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Life-Arc Integration</Label>
+                  <p className="text-xs text-muted-foreground">Through-lines, what you carry forward, pattern connections</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableLifeArcIntegration}
+                onCheckedChange={(checked) => { setEnableLifeArcIntegration(checked); showMessage('settings_save'); }}
+                data-testid="switch-life-arc-integration"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v96: Tone Mastery */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Settings2 className="w-5 h-5 text-primary" />
+              Tone Mastery
+            </CardTitle>
+            <CardDescription>Perfected pacing, tone, and transitions.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sliders className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Tone Mastery</Label>
+                  <p className="text-xs text-muted-foreground">Perfect pacing, perfect tone, perfect transitions</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableToneMastery}
+                onCheckedChange={(checked) => { setEnableToneMastery(checked); showMessage('settings_save'); }}
+                data-testid="switch-tone-mastery"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v97: Architectural Stability */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-primary" />
+              Architectural Stability
+            </CardTitle>
+            <CardDescription>Long-term stability and future-proofed structure.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Shield className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Architectural Stability</Label>
+                  <p className="text-xs text-muted-foreground">Long-term stability, refined fallbacks, future-proofed</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableArchitecturalStability}
+                onCheckedChange={(checked) => { setEnableArchitecturalStability(checked); showMessage('settings_save'); }}
+                data-testid="switch-architectural-stability"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v98: Companion Identity Completion */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <UserCircle className="w-5 h-5 text-primary" />
+              Companion Identity
+            </CardTitle>
+            <CardDescription>Unified, coherent companion presence.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <User className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Identity Completion</Label>
+                  <p className="text-xs text-muted-foreground">Unified presence, coherent voice, wise grounded tone</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableCompanionIdentityCompletion}
+                onCheckedChange={(checked) => { setEnableCompanionIdentityCompletion(checked); showMessage('settings_save'); }}
+                data-testid="switch-companion-identity-completion"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v99: Final Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Grid3X3 className="w-5 h-5 text-primary" />
+              Final Integration
+            </CardTitle>
+            <CardDescription>Whole-system coherence and seamless flow.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Layers className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Final Integration</Label>
+                  <p className="text-xs text-muted-foreground">Emotional, narrative, sensory unity, seamless flow</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableFinalIntegration}
+                onCheckedChange={(checked) => { setEnableFinalIntegration(checked); showMessage('settings_save'); }}
+                data-testid="switch-final-integration"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v100: Ecosystem Maturity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-primary" />
+              Ecosystem Maturity
+            </CardTitle>
+            <CardDescription>The fully realised companion ecosystem.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Star className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Ecosystem Maturity</Label>
+                  <p className="text-xs text-muted-foreground">Stable, wise, coherent, emotionally mature, ND-aligned, private, offline, timeless</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableEcosystemMaturity}
+                onCheckedChange={(checked) => { setEnableEcosystemMaturity(checked); showMessage('settings_save'); }}
+                data-testid="switch-ecosystem-maturity"
+              />
+            </div>
+            {isFullyMature() && (
+              <div className="p-3 bg-muted/20 rounded-md text-center text-sm text-muted-foreground">
+                Your companion has reached its intended form.
+              </div>
+            )}
           </CardContent>
         </Card>
 
