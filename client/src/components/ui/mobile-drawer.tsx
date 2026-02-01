@@ -33,22 +33,7 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
 
     return (
       <>
-        {/* Overlay - only rendered when sidebar is open */}
-        {open && (
-          <div
-            data-testid="drawer-overlay"
-            onClick={() => onOpenChange(false)}
-            aria-hidden="true"
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 9998,
-              backgroundColor: "rgba(0, 0, 0, 0.8)",
-              opacity: 1,
-              pointerEvents: "auto",
-            }}
-          />
-        )}
+        {/* Overlay disabled - no longer rendered */}
         {/* Drawer panel - only rendered when sidebar is open */}
         {open && (
           <div
