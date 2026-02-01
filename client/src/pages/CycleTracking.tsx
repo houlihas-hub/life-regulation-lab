@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useCycleTracking, CyclePhase } from "@/hooks/use-data";
+import { useMicroMessage } from "@/components/ui/micro-message";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -43,6 +44,7 @@ const PHASE_CONFIG: Record<CyclePhase, { label: string; color: string; bgColor: 
 };
 
 export default function CycleTracking() {
+  const { showMessage } = useMicroMessage();
   const { 
     entries,
     pattern,
@@ -146,6 +148,7 @@ export default function CycleTracking() {
       toast({ title: "Entry logged" });
     }
     setShowAddDialog(false);
+    showMessage("task_complete");
   };
 
   const handleRecalculatePattern = () => {

@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useExperiments, useAdaptiveSuggestions, useSubscription } from "@/hooks/use-data";
+import { useMicroMessage } from "@/components/ui/micro-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,15 +14,21 @@ import { formatDistanceToNow } from "date-fns";
 
 export default function Experiments() {
   const { canAccess } = useSubscription();
-  
-  if (!canAccess('experiments')) {
-    return <PaywallGate featureId="experiments"><div /></PaywallGate>;
-  }
+  const { showMessage } = useMicroMessage();
   const { experiments, addExperiment, updateExperiment } = useExperiments();
   const { getExperimentSuggestions } = useAdaptiveSuggestions();
   const [isOpen, setIsOpen] = useState(false);
   const [newExp, setNewExp] = useState({ name: "", hypothesis: "", steps: "", duration: "" });
   const [dismissedSuggestions, setDismissedSuggestions] = useState<string[]>([]);
+
+  if (!canAccess('experiments')) {
+    return <PaywallGate featureId="experiments"><div /></PaywallGate>;
+  }
+
+  const handleCompleteExperiment = (id: string) => {
+    updateExperiment(id, { status: 'completed' });
+    showMessage("experiment_complete");
+  };
 
   // Use a key based on experiment data changes, not just length
   const experimentsKey = useMemo(() => JSON.stringify(experiments.map(e => ({ id: e.id, status: e.status, results: e.results }))), [experiments]);
@@ -224,7 +231,7 @@ export default function Experiments() {
                           onBlur={(e) => updateExperiment(exp.id, { results: e.target.value })}
                         />
                       </div>
-                      <Button onClick={() => updateExperiment(exp.id, { status: 'completed' })} className="w-full">
+                      <Button onClick={() => handleCompleteExperiment(exp.id)} className="w-full">
                         Save & Close
                       </Button>
                     </div>

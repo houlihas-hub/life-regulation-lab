@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMicroMessage } from "@/components/ui/micro-message";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,6 +48,7 @@ const SENSORY_CONTEXTS = [
 ];
 
 export default function RoutineBuilder() {
+  const { showMessage } = useMicroMessage();
   const { routines, addRoutine, updateRoutine, deleteRoutine, toggleActive } = useRoutines();
   const { protocols } = useProtocols();
   const { experiments } = useExperiments();
@@ -163,6 +165,7 @@ export default function RoutineBuilder() {
     
     setShowForm(false);
     resetForm();
+    showMessage("task_complete");
   };
 
   const getPhaseIcon = (p: RhythmPhase) => {
