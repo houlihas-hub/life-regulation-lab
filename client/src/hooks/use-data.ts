@@ -39,6 +39,46 @@ function isTestEnvironment(): boolean {
 const ENABLE_TEST_SUBSCRIPTION_OVERRIDE = true;
 
 // ============================================
+// DEVELOPER MODE - CONDITIONAL DEBUG LAYER
+// ============================================
+// This layer activates ONLY when:
+// 1. Current environment is test/preview (not production)
+// 2. The current user matches the developer identifier
+//
+// WARNING: This does NOT affect subscription logic or access control.
+// It provides developer-only debugging/visibility features.
+// Auto-disables in production or for non-developer users.
+
+// Developer identifier - set your email or unique ID here
+const DEVELOPER_IDENTIFIER = 'developer@liferegulationlab.local';
+
+// Check if current user is the developer (localStorage-based identification)
+function isDeveloperUser(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const devId = localStorage.getItem('life-lab-developer-id');
+    return devId === DEVELOPER_IDENTIFIER;
+  } catch {
+    return false;
+  }
+}
+
+// Combined check: must be BOTH test environment AND developer user
+function isDeveloperModeActive(): boolean {
+  return isTestEnvironment() && isDeveloperUser();
+}
+
+// Developer mode state interface
+export interface DeveloperModeState {
+  isActive: boolean;
+  isTestEnvironment: boolean;
+  isDeveloperUser: boolean;
+  debugLog: (label: string, data?: unknown) => void;
+  enableDeveloperMode: (identifier: string) => boolean;
+  disableDeveloperMode: () => void;
+}
+
+// ============================================
 // TYPE DEFINITIONS FOR NEW FEATURES
 // ============================================
 
@@ -9512,5 +9552,64 @@ export function useEcosystemMaturity() {
     isFullyMature,
     enableEcosystemMaturity: settings.enableEcosystemMaturity,
     setEnableEcosystemMaturity: (enabled: boolean) => setSettings({ ...settings, enableEcosystemMaturity: enabled }),
+  };
+}
+
+// ============================================================================
+// DEVELOPER MODE HOOK
+// ============================================================================
+// Provides developer-only debugging features when BOTH conditions are met:
+// 1. Test/preview environment (not production)
+// 2. Current user matches developer identifier
+//
+// IMPORTANT: This does NOT affect subscription logic or feature access.
+// It only provides visibility/debugging tools for the developer.
+// Auto-disables in production or for non-matching users.
+
+export function useDeveloperMode(): DeveloperModeState {
+  const testEnv = isTestEnvironment();
+  const devUser = isDeveloperUser();
+  const isActive = testEnv && devUser;
+
+  const debugLog = (label: string, data?: unknown) => {
+    if (!isActive) return;
+    const timestamp = new Date().toISOString().split('T')[1].slice(0, 8);
+    console.log(`[DEV ${timestamp}] ${label}`, data !== undefined ? data : '');
+  };
+
+  const enableDeveloperMode = (identifier: string): boolean => {
+    if (!testEnv) {
+      console.warn('[Developer Mode] Cannot enable in production environment');
+      return false;
+    }
+    if (identifier !== DEVELOPER_IDENTIFIER) {
+      console.warn('[Developer Mode] Invalid developer identifier');
+      return false;
+    }
+    try {
+      localStorage.setItem('life-lab-developer-id', identifier);
+      console.log('[Developer Mode] Enabled for this session');
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const disableDeveloperMode = () => {
+    try {
+      localStorage.removeItem('life-lab-developer-id');
+      console.log('[Developer Mode] Disabled');
+    } catch {
+      // Silent fail
+    }
+  };
+
+  return {
+    isActive,
+    isTestEnvironment: testEnv,
+    isDeveloperUser: devUser,
+    debugLog,
+    enableDeveloperMode,
+    disableDeveloperMode,
   };
 }
