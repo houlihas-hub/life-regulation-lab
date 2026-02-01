@@ -58,7 +58,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { usePractitionerMode } from "@/hooks/use-data";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -175,7 +174,6 @@ function CollapsibleSidebarGroup({
 
 export function AppSidebar() {
   const [location] = useLocation();
-  const { isPractitionerMode } = usePractitionerMode();
   const { setOpenMobile } = useSidebar();
 
   const handleNavClick = () => {
