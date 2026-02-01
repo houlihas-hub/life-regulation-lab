@@ -58,6 +58,7 @@ import SharedPacks from "@/pages/SharedPacks";
 import ProjectWorkspace from "@/pages/ProjectWorkspace";
 import EnvironmentMapper from "@/pages/EnvironmentMapper";
 import SettingsExport from "@/pages/SettingsExport";
+import RegulationLoop from "@/pages/RegulationLoop";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -95,6 +96,7 @@ function Router() {
       <Route path="/seasonal" component={SeasonalDashboard} />
       <Route path="/long-range-timeline" component={LongRangeTimeline} />
       <Route path="/emergency" component={EmergencyScreen} />
+      <Route path="/regulation-loop" component={RegulationLoop} />
       <Route path="/cycle-tracking" component={CycleTracking} />
       <Route path="/medications" component={MedicationTracker} />
       <Route path="/automations" component={AutomationBuilder} />

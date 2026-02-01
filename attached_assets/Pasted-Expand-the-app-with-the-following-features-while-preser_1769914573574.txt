@@ -1,0 +1,119 @@
+Expand the app with the following features while preserving all existing behaviour, navigation, layout, supportive messages, motion system, and trauma‑informed interaction patterns. Do not modify or remove any existing components unless explicitly stated. Implement each feature as a modular addition.
+
+1. Full Regulation Loop (All Stages)
+Add a complete regulation loop with the following stages:
+- Notice
+- Name
+- Needs
+- Navigate
+- Next Step
+- Return
+Each stage must include:
+- a simple, calm UI
+- supportive micro‑messages
+- optional user notes
+- a clear “next” button
+- soft fade/slide transitions
+Add a new page or component for the loop and link it from the dashboard.
+
+2. Protocol Library (Static Version)
+Add a browsable library of regulation protocols, including:
+- grounding sequences
+- shutdown recovery
+- sensory resets
+- pacing loops
+- overwhelm recovery
+- “what to do when…” guides
+Each protocol should have:
+- a title
+- a short description
+- step‑by‑step guidance
+- supportive messages between steps
+Add a new “Protocols” section in the sidebar.
+
+3. Operating Manual
+Add an in‑app manual explaining:
+- how the app works
+- how to use the regulation loop
+- how to use protocols
+- how to handle overwhelm
+- how to build rhythms
+- how to use supportive messages
+Use ND‑friendly, literal, low‑demand language.
+Add a “Manual” section in the sidebar.
+
+4. Overwhelm Button + Emergency Card
+Add an always‑accessible “Overwhelm” button that opens a modal with:
+- “I can’t speak right now” message
+- what helps
+- what doesn’t help
+- sensory needs
+- communication preferences
+- support person contact
+Allow the user to edit these fields in settings.
+Ensure the modal uses soft fade/slide transitions and does not block navigation.
+
+5. Supportive Message Triggers (Expanded)
+Use the existing supportive message system and add triggers for:
+- dashboard load
+- completing a protocol
+- finishing a regulation loop stage
+- saving settings
+- returning after inactivity
+Do not create a new message system — only extend the existing one.
+
+6. Symptom & Hormone Tracker (Basic Version)
+Add a simple tracker with:
+- daily symptom logging
+- hormone cycle phases (optional)
+- mood
+- sensory sensitivity
+- energy levels
+Display entries in a simple list or chart.
+Add a “Tracking” section in the sidebar.
+
+7. Medication Tracker (Basic Version)
+Add a medication tracker with:
+- medication name
+- dose
+- schedule
+- optional reminders
+- side‑effect notes
+Add a “Prepare for Prescriber Visit” button that generates:
+- a summary of medication use
+- side‑effect notes
+- questions or concerns
+Add this under the “Tracking” section.
+
+8. Context Modes (Work, Recovery, Shutdown, Social)
+Add a simple mode selector with:
+- Work Mode
+- Recovery Mode
+- Shutdown Mode
+- Social Mode
+Each mode should:
+- adjust supportive message tone
+- adjust protocol suggestions
+- adjust dashboard highlights
+Do not change the global layout or navigation.
+
+9. Practitioner Integration (Basic Version)
+Add a practitioner view (read‑only) with:
+- regulation loop usage
+- protocol usage
+- symptom logs
+- medication notes
+Add a consent screen before enabling this feature.
+
+10. Stability Requirements
+- Do not modify the sidebar behaviour
+- Do not reintroduce overlays
+- Do not change the background wrapper
+- Do not alter the supportive message system
+- Do not change the motion system
+- Do not modify the dashboard layout
+- Add all new features as modular components
+- Ensure all new pages compile cleanly
+- Ensure no z‑index conflicts
+- Ensure no transparent backgrounds
+- Ensure no blocking modals

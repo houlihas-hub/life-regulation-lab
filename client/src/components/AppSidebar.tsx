@@ -37,6 +37,7 @@ import {
   FolderKanban,
   Map,
   Download,
+  RotateCcw,
 } from "lucide-react";
 import {
   Sidebar,
@@ -83,6 +84,7 @@ const TERTIARY_ITEMS = [
 ];
 
 const HEALTH_ITEMS = [
+  { label: "Regulation Loop", icon: RotateCcw, href: "/regulation-loop" },
   { label: "Emergency Support", icon: AlertTriangle, href: "/emergency" },
   { label: "Cycle Tracking", icon: Moon, href: "/cycle-tracking" },
   { label: "Medication Tracker", icon: Pill, href: "/medications" },
