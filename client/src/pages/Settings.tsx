@@ -5,12 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
-
-const APP_VERSION = "30.0.0";
+import { APP_CONFIG } from "@/lib/app-config";
 
 export default function Settings() {
   const { showMessage } = useMicroMessage();
@@ -46,7 +45,7 @@ export default function Settings() {
       protocols: localStorage.getItem('life-lab-protocols'),
       insights: localStorage.getItem('life-lab-insights'),
       exportedAt: new Date().toISOString(),
-      version: APP_VERSION,
+      version: APP_CONFIG.version,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -399,18 +398,39 @@ export default function Settings() {
         </Card>
 
         {/* App Info */}
-        <Card className="border-muted">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Info className="w-4 h-4 text-muted-foreground" />
-                <p className="text-sm text-muted-foreground">
-                  Your data is stored locally on this device only.
-                </p>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Info className="w-4 h-4" />
+              About
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Link href="/about">
+              <Button variant="ghost" className="w-full justify-between" data-testid="link-about">
+                <span className="flex items-center gap-2">
+                  <FileText className="w-4 h-4" />
+                  About This App
+                </span>
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </Link>
+            <Link href="/privacy-notice">
+              <Button variant="ghost" className="w-full justify-between" data-testid="link-privacy">
+                <span className="flex items-center gap-2">
+                  <Shield className="w-4 h-4" />
+                  Privacy Notice
+                </span>
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </Link>
+            <div className="pt-2 border-t border-border">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span>Your data is stored locally only</span>
+                <span className="font-mono" data-testid="text-version">
+                  v{APP_CONFIG.version}
+                </span>
               </div>
-              <span className="text-xs font-mono text-muted-foreground" data-testid="text-version">
-                v{APP_VERSION}
-              </span>
             </div>
           </CardContent>
         </Card>

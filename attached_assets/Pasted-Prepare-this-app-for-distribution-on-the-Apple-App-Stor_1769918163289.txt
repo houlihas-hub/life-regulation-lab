@@ -1,0 +1,63 @@
+Prepare this app for distribution on the Apple App Store and Google Play Store. Do not change any features, logic, navigation, or UI. Only prepare the app for store submission and paid distribution.
+1. App Store Readiness
+Ensure the app meets the requirements for both Apple and Google:
+- add version number support
+- add build metadata fields
+- add app name, subtitle, and description fields
+- add app icon and splash screen support
+- add support for store screenshots
+- ensure the app launches cleanly with no errors
+- ensure no onboarding blockers
+- ensure all pages load offline
+- ensure all data remains local to the device
+Do not change any existing functionality.
+
+2. Privacy & Permissions
+Prepare the app for store compliance:
+- add a simple, local‑only privacy notice inside the app
+- confirm the app does not use cloud storage
+- confirm the app does not require login
+- confirm the app does not collect personal data
+- confirm the app does not transmit data to external servers
+- ensure all permissions are optional and clearly explained
+Do not add analytics, tracking, or external services.
+
+3. In‑App Purchase Preparation
+Enable support for paid distribution through the app stores:
+- prepare the app for monthly and yearly subscription tiers
+- ensure the app can unlock premium features based on store subscription status
+- ensure the app gracefully handles expired or cancelled subscriptions
+- ensure the app works fully offline once unlocked
+- ensure the app does not require accounts or cloud sync
+Do not implement the subscription logic itself — only prepare the app to receive subscription status from the stores.
+
+4. Update‑Friendly Architecture
+Ensure the app can be updated safely after release:
+- preserve all local data between updates
+- ensure version migrations do not break user data
+- ensure new builds can be installed over old ones
+- ensure no feature requires cloud migration
+- ensure the app remains stable across version changes
+Do not modify existing data structures unless required for stability.
+
+5. Store Submission Support
+Add internal support for:
+- app versioning
+- build numbers
+- release notes
+- crash‑safe startup
+- fallback screens if a feature fails
+- a simple “About This App” page
+Do not add marketing content or external links.
+
+6. Stability Requirements
+Do not modify:
+- navigation
+- sidebar structure
+- background wrapper
+- motion system
+- supportive message engine
+- existing components
+- existing routes
+- any feature logic
+Only prepare the app for store submission and paid distribution.

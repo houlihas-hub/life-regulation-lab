@@ -13,8 +13,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Lock, AlertTriangle } from "lucide-react";
 import { Link } from "wouter";
 import { registerAllWidgets } from "@/lib/register-widgets";
+import { runMigrations } from "@/lib/data-migration";
 import lrlLogo from "@/assets/lrl-logo.jpeg";
 import { MicroMessageProvider, useShowMessageOnReturn } from "@/components/ui/micro-message";
+
+// Run data migrations on app load (before any data access)
+runMigrations();
 
 registerAllWidgets();
 
@@ -60,6 +64,8 @@ import EnvironmentMapper from "@/pages/EnvironmentMapper";
 import SettingsExport from "@/pages/SettingsExport";
 import RegulationLoop from "@/pages/RegulationLoop";
 import PractitionerDashboard from "@/pages/PractitionerDashboard";
+import PrivacyNotice from "@/pages/PrivacyNotice";
+import AboutApp from "@/pages/AboutApp";
 import NotFound from "@/pages/not-found";
 import { CycleForm } from "@/components/CycleForm";
 
@@ -106,6 +112,8 @@ function Router() {
       <Route path="/environments" component={EnvironmentMapper} />
       <Route path="/settings-export" component={SettingsExport} />
       <Route path="/practitioner" component={PractitionerDashboard} />
+      <Route path="/privacy-notice" component={PrivacyNotice} />
+      <Route path="/about" component={AboutApp} />
       <Route path="/settings" component={Settings} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

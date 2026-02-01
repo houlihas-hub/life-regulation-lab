@@ -228,13 +228,17 @@ export default function SubscriptionSettings() {
       </div>
 
       <Card className="bg-muted/30 border-dashed">
-        <CardContent className="p-4 text-center text-sm text-muted-foreground">
+        <CardContent className="p-4 text-center text-sm text-muted-foreground space-y-2">
           <p>
             <Heart className="w-4 h-4 inline-block mr-1" />
             All data stays on your device. No cloud sync, no tracking, complete privacy.
           </p>
-          <p className="mt-2">
-            Payment processing coming soon. For now, select your tier to unlock features.
+          <p>
+            Subscriptions are managed through your device's app store.
+            Changes may take a few moments to sync.
+          </p>
+          <p className="text-xs">
+            Works fully offline once unlocked. No account required.
           </p>
         </CardContent>
       </Card>
