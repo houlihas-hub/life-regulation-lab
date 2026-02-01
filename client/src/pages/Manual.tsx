@@ -17,7 +17,9 @@ import {
   HelpCircle,
   BookOpen,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Heart,
+  Brain
 } from "lucide-react";
 import { ManualSection } from "@shared/schema";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -52,6 +54,32 @@ This is a living document. It grows and changes as you learn more about your own
 • You don't need to write everything at once — add as you learn
 • It's okay if sections contradict each other — you contain multitudes`
   },
+  permission: {
+    title: "You Have Permission",
+    content: `Sometimes we need explicit permission to take care of ourselves. Here's yours:
+
+• You're allowed to take breaks before you're exhausted
+• You're allowed to say no, even without a "good" reason
+• You're allowed to change your mind about what works
+• You're allowed to need more support some days than others
+• You're allowed to do things differently than other people
+• You're allowed to prioritize your wellbeing
+
+This isn't selfishness. It's sustainability.`
+  },
+  whyItMatters: {
+    title: "Why Self-Knowledge Matters",
+    content: `Many neurodivergent people spend years trying to fit into systems that weren't designed for them. This can lead to:
+
+• Not knowing what you actually need (vs. what you "should" need)
+• Difficulty recognizing early warning signs
+• Pushing through when rest is needed
+• Feeling like you're always playing catch-up
+
+Building self-knowledge is an act of self-respect. It says: "My experience is valid, and understanding it matters."
+
+This guide is a container for that knowledge — imperfect, evolving, and yours.`
+  },
   examples: {
     title: "Example Sections You Might Add",
     items: [
@@ -63,7 +91,10 @@ This is a living document. It grows and changes as you learn more about your own
       "Travel Needs",
       "Social Energy Awareness",
       "What to Share With Support People",
-      "Good Days vs. Hard Days"
+      "Good Days vs. Hard Days",
+      "What Recharges Me",
+      "Things That Drain Me Faster Than Expected",
+      "How I Know I Need a Break"
     ]
   }
 };
@@ -190,6 +221,29 @@ export default function Manual() {
                 </h4>
                 <p className="text-sm text-muted-foreground whitespace-pre-line">
                   {PSYCHOEDUCATION.tips.content}
+                </p>
+              </div>
+            </div>
+            
+            <Separator />
+            
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="p-4 bg-primary/5 rounded-lg border border-primary/10">
+                <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
+                  <Heart className="w-4 h-4 text-primary" />
+                  {PSYCHOEDUCATION.permission.title}
+                </h4>
+                <p className="text-sm text-muted-foreground whitespace-pre-line">
+                  {PSYCHOEDUCATION.permission.content}
+                </p>
+              </div>
+              <div className="p-4 bg-muted/30 rounded-lg">
+                <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
+                  <Brain className="w-4 h-4 text-primary" />
+                  {PSYCHOEDUCATION.whyItMatters.title}
+                </h4>
+                <p className="text-sm text-muted-foreground whitespace-pre-line">
+                  {PSYCHOEDUCATION.whyItMatters.content}
                 </p>
               </div>
             </div>

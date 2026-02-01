@@ -693,3 +693,299 @@ input[type="range"]:active {
 .shadow-calm-lg {
   box-shadow: 0 4px 12px hsl(var(--foreground) / 0.05);
 }
+
+/* ============================================
+   V32: PREMIUM VISUAL POLISH
+   Deeper shadows, refined gradients, gentler feel
+   ============================================ */
+
+/* Premium shadow system - soft and layered */
+.shadow-premium {
+  box-shadow: 
+    0 1px 2px hsl(var(--foreground) / 0.02),
+    0 4px 8px hsl(var(--foreground) / 0.03),
+    0 8px 16px hsl(var(--foreground) / 0.02);
+}
+
+.shadow-premium-lg {
+  box-shadow: 
+    0 2px 4px hsl(var(--foreground) / 0.02),
+    0 8px 16px hsl(var(--foreground) / 0.04),
+    0 16px 32px hsl(var(--foreground) / 0.03);
+}
+
+/* Soft inner glow for active states */
+.glow-soft {
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.1);
+}
+
+/* Premium button transitions */
+.btn-premium {
+  transition: 
+    transform var(--duration-instant) var(--ease-calm),
+    box-shadow var(--duration-fast) var(--ease-calm),
+    background-color var(--duration-fast) var(--ease-calm);
+}
+
+.btn-premium:hover {
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.08);
+}
+
+/* Refined gradient backgrounds */
+.gradient-calm {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--muted) / 0.3) 100%
+  );
+}
+
+.gradient-success-subtle {
+  background: linear-gradient(
+    135deg,
+    hsl(142 70% 45% / 0.05) 0%,
+    hsl(142 70% 45% / 0.02) 100%
+  );
+}
+
+.gradient-primary-subtle {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary) / 0.08) 0%,
+    hsl(var(--primary) / 0.02) 100%
+  );
+}
+
+/* Gentle divider lines */
+.divider-soft {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--border)) 20%,
+    hsl(var(--border)) 80%,
+    transparent 100%
+  );
+}
+
+/* Improved input focus styling */
+.input-calm:focus {
+  box-shadow: 
+    0 0 0 2px hsl(var(--background)),
+    0 0 0 4px hsl(var(--primary) / 0.2);
+  border-color: hsl(var(--primary) / 0.5);
+}
+
+/* Premium card with subtle gradient */
+.card-premium {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--card, var(--background))) 0%,
+    hsl(var(--card, var(--background)) / 0.95) 100%
+  );
+  border: 1px solid hsl(var(--border) / 0.8);
+}
+
+/* Supportive text styling */
+.text-supportive {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* Permission-based language callout */
+.callout-gentle {
+  background: hsl(var(--primary) / 0.05);
+  border-left: 3px solid hsl(var(--primary) / 0.3);
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Stage indicator dots */
+.stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--muted-foreground) / 0.3);
+  transition: 
+    background-color var(--duration-fast) var(--ease-calm),
+    transform var(--duration-fast) var(--ease-calm);
+}
+
+.stage-dot[data-active="true"] {
+  background: hsl(var(--primary));
+  transform: scale(1.25);
+}
+
+.stage-dot[data-complete="true"] {
+  background: hsl(142 70% 45%);
+}
+
+/* Progress bar styling */
+.progress-calm {
+  height: 4px;
+  background: hsl(var(--muted));
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-calm-bar {
+  height: 100%;
+  background: hsl(var(--primary));
+  border-radius: 2px;
+  transition: width var(--duration-slow) var(--ease-calm);
+}
+
+/* Soft highlight for important items */
+.highlight-soft {
+  background: hsl(var(--primary) / 0.06);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* Breathing animation for grounding */
+@keyframes breathe {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.05); 
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s var(--ease-calm) infinite;
+}
+
+/* Gentle pulse for attention without urgency */
+@keyframes pulse-gentle {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 0 6px hsl(var(--primary) / 0);
+  }
+}
+
+.pulse-gentle {
+  animation: pulse-gentle 2s var(--ease-calm) infinite;
+}
+
+/* Improved badge styling */
+.badge-calm {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 9999px;
+  transition: 
+    background-color var(--duration-fast) var(--ease-calm),
+    color var(--duration-fast) var(--ease-calm);
+}
+
+/* Touch-friendly slider thumb */
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--background));
+  border-radius: 50%;
+  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.15);
+  transition: 
+    transform var(--duration-fast) var(--ease-calm),
+    box-shadow var(--duration-fast) var(--ease-calm);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 8px hsl(var(--foreground) / 0.2);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+/* Improved track styling */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+/* Tooltip styling */
+.tooltip-calm {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.2);
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: 6px;
+  font-weight: 500;
+  z-index: 9999;
+  transition: top var(--duration-fast) var(--ease-calm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Improved list styling */
+.list-calm li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.list-calm li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.625rem;
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--primary) / 0.5);
+  border-radius: 50%;
+}
+
+/* Gentle text emphasis */
+.text-emphasis {
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+/* Muted link styling */
+.link-calm {
+  color: hsl(var(--primary));
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-calm);
+}
+
+.link-calm:hover {
+  border-bottom-color: hsl(var(--primary) / 0.5);
+}
+
+/* Glass effect for overlays */
+.glass-calm {
+  background: hsl(var(--background) / 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

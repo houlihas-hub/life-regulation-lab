@@ -1,0 +1,124 @@
+Deepen, refine, polish, and enhance every part of the app without changing any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only expand, enrich, and improve what already exists.
+
+1. Visual Polish & Premium Feel
+Enhance the visual experience across the entire app:
+• 	unify icon style (consistent line weight, shape language, and tone)
+• 	refine spacing and padding for calm, predictable layout
+• 	soften corner radii for a gentler, ND‑friendly feel
+• 	harmonise colour palette (no harsh contrasts, no sensory spikes)
+• 	add subtle shadows and depth where appropriate
+• 	ensure all screens feel visually coherent and intentional
+• 	improve typography hierarchy (clear headings, calm body text)
+• 	ensure all visuals scale cleanly across devices
+Do not change the layout structure.
+
+2. Micro‑Interactions & Motion Refinement
+Add gentle, supportive motion:
+• 	soft fade‑ins
+• 	gentle slide transitions
+• 	easing curves that feel calm and non‑urgent
+• 	subtle button feedback
+• 	smooth modal openings
+• 	micro‑animations that reinforce safety and predictability
+Avoid anything fast, bouncy, or overwhelming.
+
+3. Accessibility & ND‑Friendly Enhancements
+Improve accessibility across the app:
+• 	ensure all text meets contrast guidelines
+• 	ensure all buttons have clear focus states
+• 	ensure keyboard navigation works everywhere
+• 	ensure no hover‑only interactions
+• 	ensure all interactive elements have generous touch targets
+• 	ensure all flows have clear exits and no dead‑ends
+• 	ensure no sensory overload (flashing, sudden changes, harsh colours)
+Do not add new features — only improve accessibility.
+
+4. Emotional Intelligence Expansion
+Deepen emotional safety across all screens:
+• 	add supportive microcopy where helpful
+• 	add normalising statements for overwhelm
+• 	add permission‑based language (“take your time”, “you can pause here”)
+• 	remove any remaining clinical tone
+• 	ensure all text feels warm, grounded, and lived‑experience‑aligned
+• 	ensure no text implies obligation, performance, or judgement
+Tone should be calm, steady, and human.
+
+5. Regulation Loop Deepening
+Enhance the existing Regulation Loop:
+• 	add optional micro‑steps for slower pacing
+• 	add supportive messages between stages
+• 	add optional “I’m stuck” alternatives
+• 	add clearer transitions between phases
+• 	add gentle explanations of why each step helps (non‑clinical)
+Do not change the loop structure.
+
+6. Guides (Protocols) Expansion
+Enrich the Guides section:
+• 	add 10–20 new ND‑friendly guides
+• 	add short and long versions for each guide
+• 	add optional grounding lines between steps
+• 	add optional sensory‑safe alternatives
+• 	add optional “quick version” for overwhelm moments
+Do not modify existing guides.
+
+7. Support Card Enhancement
+Improve the Support Card:
+• 	add grounding scripts
+• 	add sensory‑safe prompts
+• 	add ultra‑simple mode (“one step at a time”)
+• 	add optional “contact plan” section
+• 	add optional “what to do first” quick actions
+Do not change the card’s structure.
+
+8. Patterns (Tracking) Deepening
+Enhance all pattern‑tracking pages:
+• 	add more categories
+• 	add more optional notes
+• 	add more pattern hints (local only)
+• 	improve summaries
+• 	improve readability
+• 	improve visual clarity
+Do not change tracking logic.
+
+9. Shared View (Practitioner) Enrichment
+Strengthen the Shared View:
+• 	add clearer layout
+• 	add optional placeholders for summaries
+• 	add optional “things I want to share” section
+• 	add optional “recent patterns” placeholders
+• 	add optional “notes for next session”
+Do not add cloud sync or external communication.
+
+10. Understanding Myself (Manual) Expansion
+Deepen the manual:
+• 	add more ND‑friendly explanations
+• 	add more diagrams (text‑based)
+• 	add more examples
+• 	add more lived‑experience framing
+• 	add more “how to use this app” guidance
+Do not change the structure.
+
+11. Global Consistency Pass
+Ensure consistency across:
+• 	labels
+• 	headings
+• 	spacing
+• 	iconography
+• 	tone
+• 	colours
+• 	motion
+• 	microcopy
+Everything should feel like one coherent system.
+
+12. Stability Requirements
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	routes
+• 	data models
+• 	background wrapper
+• 	motion system
+• 	supportive message engine logic
+• 	any existing components
+• 	any existing features
+Only enrich, polish, and deepen
