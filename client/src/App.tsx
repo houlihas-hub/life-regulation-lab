@@ -218,6 +218,20 @@ function App() {
     return passwordEnabled && hasPassword && !isUnlocked;
   });
 
+  // Manual fallback drawer state
+  const [fallbackDrawerOpen, setFallbackDrawerOpen] = useState(false);
+
+  // Fallback drawer handlers
+  const openFallbackDrawer = () => {
+    setFallbackDrawerOpen(true);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeFallbackDrawer = () => {
+    setFallbackDrawerOpen(false);
+    document.body.style.overflow = '';
+  };
+
   // Apply saved theme on mount
   useEffect(() => {
     const savedTheme = localStorage.getItem('life-lab-theme') || 'calm';
@@ -229,6 +243,34 @@ function App() {
     }
   }, []);
 
+  // Escape key handler for fallback drawer
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && fallbackDrawerOpen) {
+        closeFallbackDrawer();
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [fallbackDrawerOpen]);
+
+  // Navigation items for fallback drawer
+  const fallbackNavItems = [
+    { href: '/', label: 'Dashboard' },
+    { href: '/rhythm', label: 'Rhythm Dashboard' },
+    { href: '/manual', label: 'Operating Manual' },
+    { href: '/experiments', label: 'Experiments' },
+    { href: '/protocols', label: 'Protocols' },
+    { href: '/routines', label: 'Routines' },
+    { href: '/context', label: 'Context' },
+    { href: '/environments', label: 'Environments' },
+    { href: '/automations', label: 'Automations' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/shared-packs', label: 'Shared Packs' },
+    { href: '/settings-export', label: 'Settings & Export' },
+    { href: '/emergency', label: 'Emergency Support' },
+  ];
+
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
@@ -239,6 +281,147 @@ function App() {
             <AppContent />
           )}
           <Toaster />
+
+          {/* Manual Fallback Drawer - Always in DOM, visibility controlled by state */}
+          {/* Overlay */}
+          <div
+            data-testid="fallback-drawer-overlay"
+            onClick={closeFallbackDrawer}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              width: '100vw',
+              height: '100vh',
+              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              zIndex: 99998,
+              opacity: fallbackDrawerOpen ? 1 : 0,
+              pointerEvents: fallbackDrawerOpen ? 'auto' : 'none',
+              transition: 'opacity 300ms ease-in-out',
+            }}
+          />
+
+          {/* Drawer Panel */}
+          <div
+            data-testid="fallback-drawer"
+            data-state={fallbackDrawerOpen ? 'open' : 'closed'}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '80vw',
+              maxWidth: '320px',
+              height: '100vh',
+              backgroundColor: '#1a1a2e',
+              color: '#ffffff',
+              zIndex: 99999,
+              transform: fallbackDrawerOpen ? 'translateX(0)' : 'translateX(-100%)',
+              transition: 'transform 300ms ease-out',
+              visibility: fallbackDrawerOpen ? 'visible' : 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: '4px 0 20px rgba(0, 0, 0, 0.5)',
+              overflowY: 'auto',
+              willChange: 'transform',
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+            }}
+          >
+            {/* Drawer Header */}
+            <div style={{
+              padding: '1.5rem',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}>
+              <span style={{ fontSize: '1.25rem', fontWeight: 600 }}>Navigation</span>
+              <button
+                onClick={closeFallbackDrawer}
+                data-testid="fallback-drawer-close"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#ffffff',
+                  fontSize: '1.5rem',
+                  cursor: 'pointer',
+                  padding: '0.5rem',
+                  lineHeight: 1,
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Drawer Navigation */}
+            <nav style={{ padding: '1rem', flex: 1 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {fallbackNavItems.map((item) => (
+                  <li key={item.href} style={{ marginBottom: '0.25rem' }}>
+                    <a
+                      href={item.href}
+                      onClick={closeFallbackDrawer}
+                      data-testid={`fallback-nav-${item.href.replace('/', '') || 'home'}`}
+                      style={{
+                        display: 'block',
+                        padding: '0.75rem 1rem',
+                        color: '#ffffff',
+                        textDecoration: 'none',
+                        borderRadius: '0.5rem',
+                        transition: 'background-color 150ms',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* Fallback Menu Button - Only visible when needed */}
+          <button
+            onClick={openFallbackDrawer}
+            data-testid="fallback-menu-button"
+            style={{
+              position: 'fixed',
+              bottom: '1.5rem',
+              right: '1.5rem',
+              width: '56px',
+              height: '56px',
+              borderRadius: '50%',
+              backgroundColor: '#6366f1',
+              color: '#ffffff',
+              border: 'none',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+              cursor: 'pointer',
+              zIndex: 99990,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '1.5rem',
+              fontWeight: 'bold',
+              transition: 'transform 150ms, box-shadow 150ms',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'scale(1.05)';
+              e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'scale(1)';
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
+            }}
+          >
+            ☰
+          </button>
         </TooltipProvider>
       </QueryClientProvider>
     </ErrorBoundary>
