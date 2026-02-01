@@ -33,61 +33,60 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
 
     return (
       <>
-        <div
-          data-testid="drawer-overlay"
-          onClick={() => onOpenChange(false)}
-          aria-hidden="true"
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9998,
-            backgroundColor: "rgba(0, 0, 0, 0.8)",
-            opacity: open ? 1 : 0,
-            pointerEvents: open ? "auto" : "none",
-            transition: "opacity 300ms ease-in-out",
-          }}
-        />
-        <div
-          ref={ref}
-          data-state={open ? "open" : "closed"}
-          data-side={side}
-          data-testid="mobile-drawer"
-          style={{
-            position: "fixed",
-            top: 0,
-            left: side === "left" ? 0 : "auto",
-            right: side === "right" ? 0 : "auto",
-            width: "80vw",
-            maxWidth: "320px",
-            height: "100vh",
-            zIndex: 9999,
-            transform: open 
-              ? "translateX(0)" 
-              : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
-            transition: "transform 0.3s ease-out",
-            display: "flex",
-            flexDirection: "column",
-            visibility: open ? "visible" : "hidden",
-            pointerEvents: open ? "auto" : "none",
-            willChange: "transform",
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            WebkitTransform: open 
-              ? "translateX(0)" 
-              : (side === "left" ? "translateX(-100%)" : "translateX(100%)"),
-            WebkitTransition: "transform 0.3s ease-out, -webkit-transform 0.3s ease-out",
-          }}
-          className={cn(
-            "bg-sidebar text-sidebar-foreground shadow-lg",
-            className
-          )}
-          aria-modal={open}
-          role={open ? "dialog" : undefined}
-        >
-          <div className="flex flex-col h-full w-full overflow-y-auto">
-            {children}
+        {/* Overlay - only rendered when sidebar is open */}
+        {open && (
+          <div
+            data-testid="drawer-overlay"
+            onClick={() => onOpenChange(false)}
+            aria-hidden="true"
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 9998,
+              backgroundColor: "rgba(0, 0, 0, 0.8)",
+              opacity: 1,
+              pointerEvents: "auto",
+            }}
+          />
+        )}
+        {/* Drawer panel - only rendered when sidebar is open */}
+        {open && (
+          <div
+            ref={ref}
+            data-state="open"
+            data-side={side}
+            data-testid="mobile-drawer"
+            style={{
+              position: "fixed",
+              top: 0,
+              left: side === "left" ? 0 : "auto",
+              right: side === "right" ? 0 : "auto",
+              width: "80vw",
+              maxWidth: "320px",
+              height: "100vh",
+              zIndex: 9999,
+              transform: "translateX(0)",
+              display: "flex",
+              flexDirection: "column",
+              visibility: "visible",
+              pointerEvents: "auto",
+              willChange: "transform",
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+              WebkitTransform: "translateX(0)",
+            }}
+            className={cn(
+              "bg-sidebar text-sidebar-foreground shadow-lg",
+              className
+            )}
+            aria-modal={true}
+            role="dialog"
+          >
+            <div className="flex flex-col h-full w-full overflow-y-auto">
+              {children}
+            </div>
           </div>
-        </div>
+        )}
       </>
     )
   }
