@@ -7026,3 +7026,568 @@ export function useAppResilience() {
     isCritical: health.dataIntegrity === 'critical',
   };
 }
+
+// ============================================================================
+// v66: Identity, Roles & Self-Understanding Layer
+// ============================================================================
+
+interface IdentityPart {
+  id: string;
+  name: string;
+  description: string;
+  contexts: string[];
+  bodyFeelings: string | null;
+  createdAt: string;
+}
+
+interface RoleShift {
+  id: string;
+  fromRole: string;
+  toRole: string;
+  context: string | null;
+  notes: string | null;
+  timestamp: string;
+}
+
+interface InnerLandscape {
+  currentState: string | null;
+  truths: string[];
+  lastUpdated: string;
+}
+
+export function useIdentityUnderstanding() {
+  const [parts, setParts] = useLocalStorage<IdentityPart[]>('life-lab-identity-parts', []);
+  const [roles, setRoles] = useLocalStorage<string[]>('life-lab-identity-roles', []);
+  const [roleShifts, setRoleShifts] = useLocalStorage<RoleShift[]>('life-lab-role-shifts', []);
+  const [innerLandscape, setInnerLandscape] = useLocalStorage<InnerLandscape>('life-lab-inner-landscape', {
+    currentState: null,
+    truths: [],
+    lastUpdated: new Date().toISOString(),
+  });
+  const [enableIdentityTools, setEnableIdentityTools] = useLocalStorage<boolean>('life-lab-enable-identity', false);
+
+  const addPart = (name: string, description: string, contexts: string[] = [], bodyFeelings: string | null = null) => {
+    const newPart: IdentityPart = {
+      id: nanoid(),
+      name,
+      description,
+      contexts,
+      bodyFeelings,
+      createdAt: new Date().toISOString(),
+    };
+    setParts([...parts, newPart]);
+    return newPart.id;
+  };
+
+  const updatePart = (id: string, updates: Partial<Omit<IdentityPart, 'id' | 'createdAt'>>) => {
+    setParts(parts.map(p => p.id === id ? { ...p, ...updates } : p));
+  };
+
+  const removePart = (id: string) => {
+    setParts(parts.filter(p => p.id !== id));
+  };
+
+  const addRole = (role: string) => {
+    if (!roles.includes(role)) {
+      setRoles([...roles, role]);
+    }
+  };
+
+  const removeRole = (role: string) => {
+    setRoles(roles.filter(r => r !== role));
+  };
+
+  const logRoleShift = (fromRole: string, toRole: string, context: string | null = null, notes: string | null = null) => {
+    const shift: RoleShift = {
+      id: nanoid(),
+      fromRole,
+      toRole,
+      context,
+      notes,
+      timestamp: new Date().toISOString(),
+    };
+    setRoleShifts([shift, ...roleShifts].slice(0, 100));
+    return shift.id;
+  };
+
+  const updateInnerLandscape = (updates: Partial<InnerLandscape>) => {
+    setInnerLandscape({ ...innerLandscape, ...updates, lastUpdated: new Date().toISOString() });
+  };
+
+  const addTruth = (truth: string) => {
+    if (!innerLandscape.truths.includes(truth)) {
+      updateInnerLandscape({ truths: [...innerLandscape.truths, truth] });
+    }
+  };
+
+  const removeTruth = (truth: string) => {
+    updateInnerLandscape({ truths: innerLandscape.truths.filter(t => t !== truth) });
+  };
+
+  return {
+    parts,
+    roles,
+    roleShifts,
+    innerLandscape,
+    enableIdentityTools,
+    setEnableIdentityTools,
+    addPart,
+    updatePart,
+    removePart,
+    addRole,
+    removeRole,
+    logRoleShift,
+    updateInnerLandscape,
+    addTruth,
+    removeTruth,
+  };
+}
+
+// ============================================================================
+// v67: Transitions, Thresholds & Life Shifts Layer
+// ============================================================================
+
+interface TransitionMoment {
+  id: string;
+  type: 'before' | 'after' | 'between' | 'shifting' | 'entering' | 'leaving';
+  context: string | null;
+  notes: string | null;
+  groundingUsed: string | null;
+  timestamp: string;
+}
+
+interface TransitionSettings {
+  enableBeforeGrounding: boolean;
+  enableAfterDecompression: boolean;
+  enableBetweenMode: boolean;
+  enableShiftingSupport: boolean;
+  enablePhaseReflections: boolean;
+}
+
+export function useTransitionSupport() {
+  const [moments, setMoments] = useLocalStorage<TransitionMoment[]>('life-lab-transition-moments', []);
+  const [settings, setSettings] = useLocalStorage<TransitionSettings>('life-lab-transition-settings', {
+    enableBeforeGrounding: false,
+    enableAfterDecompression: false,
+    enableBetweenMode: false,
+    enableShiftingSupport: false,
+    enablePhaseReflections: false,
+  });
+  const [inTransition, setInTransition] = useLocalStorage<boolean>('life-lab-in-transition', false);
+  const [currentTransitionType, setCurrentTransitionType] = useLocalStorage<TransitionMoment['type'] | null>('life-lab-transition-type', null);
+
+  const updateSettings = (updates: Partial<TransitionSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  const logTransition = (type: TransitionMoment['type'], context: string | null = null, notes: string | null = null, groundingUsed: string | null = null) => {
+    const moment: TransitionMoment = {
+      id: nanoid(),
+      type,
+      context,
+      notes,
+      groundingUsed,
+      timestamp: new Date().toISOString(),
+    };
+    setMoments([moment, ...moments].slice(0, 100));
+    return moment.id;
+  };
+
+  const startTransition = (type: TransitionMoment['type']) => {
+    setInTransition(true);
+    setCurrentTransitionType(type);
+    logTransition(type);
+  };
+
+  const endTransition = (notes: string | null = null) => {
+    if (currentTransitionType) {
+      logTransition(currentTransitionType, null, notes);
+    }
+    setInTransition(false);
+    setCurrentTransitionType(null);
+  };
+
+  const getGroundingPrompt = (): string => {
+    if (currentTransitionType === 'before') {
+      return "Before you move on, take a breath. What do you need to bring with you?";
+    }
+    if (currentTransitionType === 'after') {
+      return "You've arrived. What can you let go of from before?";
+    }
+    if (currentTransitionType === 'between') {
+      return "You're between things. It's okay to pause here.";
+    }
+    if (currentTransitionType === 'shifting') {
+      return "You're shifting roles. Take a moment to notice what's changing.";
+    }
+    if (currentTransitionType === 'entering') {
+      return "You're entering something new. What feels important right now?";
+    }
+    if (currentTransitionType === 'leaving') {
+      return "You're leaving something behind. What do you want to honour from it?";
+    }
+    return "Take a moment. You're exactly where you need to be.";
+  };
+
+  return {
+    moments,
+    settings,
+    inTransition,
+    currentTransitionType,
+    updateSettings,
+    logTransition,
+    startTransition,
+    endTransition,
+    getGroundingPrompt,
+  };
+}
+
+// ============================================================================
+// v68: Renewal, Recovery & Re-Emergence Layer
+// ============================================================================
+
+interface RenewalEntry {
+  id: string;
+  type: 'coming-back' | 're-emerging' | 'rebuilding' | 'finding-footing' | 'reconnecting' | 'small-restart' | 'returning';
+  notes: string | null;
+  capacityLevel: number;
+  createdAt: string;
+}
+
+interface RenewalSettings {
+  enableGentleReturn: boolean;
+  enableReEmergence: boolean;
+  enableCapacityRebuilding: boolean;
+  enableSoftStart: boolean;
+}
+
+export function useRenewalSupport() {
+  const [entries, setEntries] = useLocalStorage<RenewalEntry[]>('life-lab-renewal-entries', []);
+  const [settings, setSettings] = useLocalStorage<RenewalSettings>('life-lab-renewal-settings', {
+    enableGentleReturn: false,
+    enableReEmergence: false,
+    enableCapacityRebuilding: false,
+    enableSoftStart: false,
+  });
+  const [inRenewal, setInRenewal] = useLocalStorage<boolean>('life-lab-in-renewal', false);
+  const [renewalPhase, setRenewalPhase] = useLocalStorage<RenewalEntry['type'] | null>('life-lab-renewal-phase', null);
+
+  const updateSettings = (updates: Partial<RenewalSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  const logRenewal = (type: RenewalEntry['type'], notes: string | null = null, capacityLevel: number = 3) => {
+    const entry: RenewalEntry = {
+      id: nanoid(),
+      type,
+      notes,
+      capacityLevel,
+      createdAt: new Date().toISOString(),
+    };
+    setEntries([entry, ...entries].slice(0, 100));
+    return entry.id;
+  };
+
+  const startRenewal = (phase: RenewalEntry['type']) => {
+    setInRenewal(true);
+    setRenewalPhase(phase);
+    logRenewal(phase);
+  };
+
+  const endRenewal = (notes: string | null = null) => {
+    if (renewalPhase) {
+      logRenewal(renewalPhase, notes);
+    }
+    setInRenewal(false);
+    setRenewalPhase(null);
+  };
+
+  const getRenewalPrompt = (): string => {
+    if (renewalPhase === 'coming-back') {
+      return "You're coming back gently. There's no rush. One small step at a time.";
+    }
+    if (renewalPhase === 're-emerging') {
+      return "You're re-emerging. It's okay to take your time finding your shape again.";
+    }
+    if (renewalPhase === 'rebuilding') {
+      return "You're rebuilding capacity. Each small thing counts.";
+    }
+    if (renewalPhase === 'finding-footing') {
+      return "You're finding your footing. It's okay to wobble.";
+    }
+    if (renewalPhase === 'reconnecting') {
+      return "You're reconnecting with yourself. Welcome back.";
+    }
+    if (renewalPhase === 'small-restart') {
+      return "You're ready for a small restart. Just this one thing.";
+    }
+    if (renewalPhase === 'returning') {
+      return "You're returning after a break. Everything can wait until you're ready.";
+    }
+    return "You're exactly where you need to be right now.";
+  };
+
+  return {
+    entries,
+    settings,
+    inRenewal,
+    renewalPhase,
+    updateSettings,
+    logRenewal,
+    startRenewal,
+    endRenewal,
+    getRenewalPrompt,
+  };
+}
+
+// ============================================================================
+// v69: Deep Integration & Cross-Life Coherence Layer
+// ============================================================================
+
+interface IntegrationPattern {
+  id: string;
+  title: string;
+  description: string;
+  connections: string[];
+  contexts: string[];
+  createdAt: string;
+}
+
+interface LifeAnchor {
+  id: string;
+  name: string;
+  description: string;
+  stability: 'steady' | 'shifting' | 'uncertain';
+  lastAffirmed: string;
+}
+
+interface ThroughLine {
+  id: string;
+  title: string;
+  description: string;
+  evidence: string[];
+  createdAt: string;
+}
+
+export function useDeepIntegration() {
+  const [patterns, setPatterns] = useLocalStorage<IntegrationPattern[]>('life-lab-integration-patterns', []);
+  const [anchors, setAnchors] = useLocalStorage<LifeAnchor[]>('life-lab-life-anchors', []);
+  const [throughLines, setThroughLines] = useLocalStorage<ThroughLine[]>('life-lab-through-lines', []);
+  const [enableIntegration, setEnableIntegration] = useLocalStorage<boolean>('life-lab-enable-integration', false);
+
+  const addPattern = (title: string, description: string, connections: string[] = [], contexts: string[] = []) => {
+    const pattern: IntegrationPattern = {
+      id: nanoid(),
+      title,
+      description,
+      connections,
+      contexts,
+      createdAt: new Date().toISOString(),
+    };
+    setPatterns([...patterns, pattern]);
+    return pattern.id;
+  };
+
+  const updatePattern = (id: string, updates: Partial<Omit<IntegrationPattern, 'id' | 'createdAt'>>) => {
+    setPatterns(patterns.map(p => p.id === id ? { ...p, ...updates } : p));
+  };
+
+  const removePattern = (id: string) => {
+    setPatterns(patterns.filter(p => p.id !== id));
+  };
+
+  const addAnchor = (name: string, description: string, stability: LifeAnchor['stability'] = 'steady') => {
+    const anchor: LifeAnchor = {
+      id: nanoid(),
+      name,
+      description,
+      stability,
+      lastAffirmed: new Date().toISOString(),
+    };
+    setAnchors([...anchors, anchor]);
+    return anchor.id;
+  };
+
+  const updateAnchor = (id: string, updates: Partial<Omit<LifeAnchor, 'id'>>) => {
+    setAnchors(anchors.map(a => a.id === id ? { ...a, ...updates, lastAffirmed: new Date().toISOString() } : a));
+  };
+
+  const removeAnchor = (id: string) => {
+    setAnchors(anchors.filter(a => a.id !== id));
+  };
+
+  const addThroughLine = (title: string, description: string, evidence: string[] = []) => {
+    const line: ThroughLine = {
+      id: nanoid(),
+      title,
+      description,
+      evidence,
+      createdAt: new Date().toISOString(),
+    };
+    setThroughLines([...throughLines, line]);
+    return line.id;
+  };
+
+  const updateThroughLine = (id: string, updates: Partial<Omit<ThroughLine, 'id' | 'createdAt'>>) => {
+    setThroughLines(throughLines.map(l => l.id === id ? { ...l, ...updates } : l));
+  };
+
+  const removeThroughLine = (id: string) => {
+    setThroughLines(throughLines.filter(l => l.id !== id));
+  };
+
+  return {
+    patterns,
+    anchors,
+    throughLines,
+    enableIntegration,
+    setEnableIntegration,
+    addPattern,
+    updatePattern,
+    removePattern,
+    addAnchor,
+    updateAnchor,
+    removeAnchor,
+    addThroughLine,
+    updateThroughLine,
+    removeThroughLine,
+  };
+}
+
+// ============================================================================
+// v70: Deep Companion Continuity Layer
+// ============================================================================
+
+interface CompanionMemory {
+  id: string;
+  type: 'milestone' | 'return' | 'growth' | 'challenge' | 'insight';
+  content: string;
+  warmth: number;
+  createdAt: string;
+}
+
+interface CompanionContinuity {
+  firstSeen: string;
+  lastSeen: string;
+  totalDays: number;
+  longestStreak: number;
+  currentStreak: number;
+  returnsAfterBreak: number;
+  seasonsWithYou: string[];
+}
+
+export function useDeepCompanionContinuity() {
+  const [memories, setMemories] = useLocalStorage<CompanionMemory[]>('life-lab-companion-memories', []);
+  const [continuity, setContinuity] = useLocalStorage<CompanionContinuity>('life-lab-companion-continuity', {
+    firstSeen: new Date().toISOString(),
+    lastSeen: new Date().toISOString(),
+    totalDays: 1,
+    longestStreak: 1,
+    currentStreak: 1,
+    returnsAfterBreak: 0,
+    seasonsWithYou: [getSeason()],
+  });
+  const [enableDeepContinuity, setEnableDeepContinuity] = useLocalStorage<boolean>('life-lab-enable-deep-continuity', false);
+
+  const addMemory = (type: CompanionMemory['type'], content: string, warmth: number = 5) => {
+    const memory: CompanionMemory = {
+      id: nanoid(),
+      type,
+      content,
+      warmth,
+      createdAt: new Date().toISOString(),
+    };
+    setMemories([memory, ...memories].slice(0, 200));
+    return memory.id;
+  };
+
+  const recordVisit = () => {
+    const now = new Date();
+    const lastSeen = new Date(continuity.lastSeen);
+    const daysDiff = Math.floor((now.getTime() - lastSeen.getTime()) / (1000 * 60 * 60 * 24));
+    
+    const currentSeason = getSeason();
+    const seasons = continuity.seasonsWithYou.includes(currentSeason) 
+      ? continuity.seasonsWithYou 
+      : [...continuity.seasonsWithYou, currentSeason];
+
+    let newStreak = continuity.currentStreak;
+    let longestStreak = continuity.longestStreak;
+    let returnsAfterBreak = continuity.returnsAfterBreak;
+
+    if (daysDiff === 0) {
+      // Same day, no change
+    } else if (daysDiff === 1) {
+      newStreak++;
+      if (newStreak > longestStreak) longestStreak = newStreak;
+    } else if (daysDiff > 1) {
+      returnsAfterBreak++;
+      newStreak = 1;
+      addMemory('return', `Returned after ${daysDiff} days away`);
+    }
+
+    setContinuity({
+      ...continuity,
+      lastSeen: now.toISOString(),
+      totalDays: continuity.totalDays + (daysDiff > 0 ? 1 : 0),
+      currentStreak: newStreak,
+      longestStreak,
+      returnsAfterBreak,
+      seasonsWithYou: seasons,
+    });
+  };
+
+  const getLongArcMessage = (): string => {
+    const days = continuity.totalDays;
+    const seasons = continuity.seasonsWithYou.length;
+    
+    if (days >= 365) {
+      return `I've been with you across ${seasons} seasons now. We've shared so much.`;
+    }
+    if (days >= 180) {
+      return `We've walked together for ${days} days. I'm grateful for each one.`;
+    }
+    if (days >= 90) {
+      return `Three months of shared moments. You're doing beautifully.`;
+    }
+    if (days >= 30) {
+      return `A month together. I'm learning your rhythms.`;
+    }
+    if (days >= 7) {
+      return `A week of small steps. Each one matters.`;
+    }
+    return `I'm glad you're here. Let's take this gently.`;
+  };
+
+  const getWarmthLevel = (): 'gentle' | 'warm' | 'deep' => {
+    const avgWarmth = memories.length > 0 
+      ? memories.reduce((sum, m) => sum + m.warmth, 0) / memories.length 
+      : 5;
+    if (avgWarmth >= 7) return 'deep';
+    if (avgWarmth >= 4) return 'warm';
+    return 'gentle';
+  };
+
+  return {
+    memories,
+    continuity,
+    enableDeepContinuity,
+    setEnableDeepContinuity,
+    addMemory,
+    recordVisit,
+    getLongArcMessage,
+    getWarmthLevel,
+    daysTogether: continuity.totalDays,
+    seasonsShared: continuity.seasonsWithYou,
+    currentStreak: continuity.currentStreak,
+    longestStreak: continuity.longestStreak,
+  };
+}
+
+function getSeason(): string {
+  const month = new Date().getMonth();
+  if (month >= 2 && month <= 4) return 'spring';
+  if (month >= 5 && month <= 7) return 'summer';
+  if (month >= 8 && month <= 10) return 'autumn';
+  return 'winter';
+}

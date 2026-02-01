@@ -2740,3 +2740,363 @@ input[type="range"]::-webkit-slider-runnable-track {
   background: hsl(var(--primary));
   transition: width 0.3s ease;
 }
+
+/* ============================================================================
+   v66: IDENTITY, ROLES & SELF-UNDERSTANDING LAYER
+   ============================================================================ */
+
+/* Identity part card */
+.identity-part {
+  position: relative;
+  padding: 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.identity-part-name {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.identity-part-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 9999px;
+  background: hsl(var(--muted));
+  margin-right: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Role badge */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  background: hsl(200 50% 92%);
+  color: hsl(200 50% 30%);
+}
+
+/* Inner landscape visualization */
+.inner-landscape {
+  padding: 1.25rem;
+  background: linear-gradient(135deg, hsl(var(--muted) / 0.3), hsl(var(--accent) / 0.2));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.inner-landscape-state {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.truth-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.truth-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* ============================================================================
+   v67: TRANSITIONS, THRESHOLDS & LIFE SHIFTS LAYER
+   ============================================================================ */
+
+/* Transition prompt card */
+.transition-prompt {
+  padding: 1.25rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  border-left: 3px solid hsl(var(--primary) / 0.6);
+}
+
+.transition-prompt-type {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 0.5rem;
+}
+
+.transition-prompt-message {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Transition badge */
+.transition-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+}
+
+.transition-badge.before { background: hsl(40 60% 92%); color: hsl(40 60% 30%); }
+.transition-badge.after { background: hsl(145 50% 92%); color: hsl(145 50% 30%); }
+.transition-badge.between { background: hsl(200 50% 92%); color: hsl(200 50% 30%); }
+.transition-badge.shifting { background: hsl(270 40% 92%); color: hsl(270 40% 35%); }
+.transition-badge.entering { background: hsl(170 50% 92%); color: hsl(170 50% 30%); }
+.transition-badge.leaving { background: hsl(0 50% 92%); color: hsl(0 50% 35%); }
+
+/* In-transition indicator */
+.in-transition-indicator {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.08);
+  z-index: 50;
+}
+
+/* ============================================================================
+   v68: RENEWAL, RECOVERY & RE-EMERGENCE LAYER
+   ============================================================================ */
+
+/* Renewal prompt */
+.renewal-prompt {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, hsl(145 40% 96%), hsl(170 40% 96%));
+  border: 1px solid hsl(var(--border) / 0.5);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.renewal-prompt-message {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* Renewal phase badge */
+.renewal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+}
+
+.renewal-badge.coming-back { background: hsl(145 50% 92%); color: hsl(145 50% 30%); }
+.renewal-badge.re-emerging { background: hsl(170 50% 92%); color: hsl(170 50% 30%); }
+.renewal-badge.rebuilding { background: hsl(200 50% 92%); color: hsl(200 50% 30%); }
+.renewal-badge.finding-footing { background: hsl(40 60% 92%); color: hsl(40 60% 30%); }
+.renewal-badge.reconnecting { background: hsl(270 40% 92%); color: hsl(270 40% 35%); }
+.renewal-badge.small-restart { background: hsl(300 40% 92%); color: hsl(300 40% 35%); }
+.renewal-badge.returning { background: hsl(220 50% 92%); color: hsl(220 50% 35%); }
+
+/* Capacity rebuilding indicator */
+.capacity-rebuild-track {
+  width: 100%;
+  height: 8px;
+  background: hsl(var(--muted));
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.capacity-rebuild-fill {
+  height: 100%;
+  background: linear-gradient(90deg, hsl(145 50% 55%), hsl(170 50% 50%));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ============================================================================
+   v69: DEEP INTEGRATION & CROSS-LIFE COHERENCE LAYER
+   ============================================================================ */
+
+/* Pattern connection card */
+.integration-pattern {
+  position: relative;
+  padding: 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.integration-pattern-title {
+  font-weight: 500;
+  margin-bottom: 0.375rem;
+}
+
+.integration-pattern-connections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+/* Life anchor */
+.life-anchor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: hsl(var(--muted) / 0.4);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+.life-anchor-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+}
+
+.life-anchor-stability {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.life-anchor-stability.steady { background: hsl(145 50% 92%); color: hsl(145 50% 30%); }
+.life-anchor-stability.shifting { background: hsl(40 60% 92%); color: hsl(40 60% 30%); }
+.life-anchor-stability.uncertain { background: hsl(200 50% 92%); color: hsl(200 50% 30%); }
+
+/* Through-line visualization */
+.through-line {
+  position: relative;
+  padding: 1rem 1rem 1rem 1.5rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.through-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--primary) / 0.3));
+  border-radius: 4px 0 0 4px;
+}
+
+/* ============================================================================
+   v70: DEEP COMPANION CONTINUITY LAYER
+   ============================================================================ */
+
+/* Long-arc message */
+.companion-long-arc-message {
+  padding: 1.25rem;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.08), hsl(var(--accent) / 0.1));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border) / 0.5);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* Companion memory */
+.companion-memory {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.companion-memory-type {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.companion-memory-type.milestone { background: hsl(45 80% 90%); color: hsl(45 80% 35%); }
+.companion-memory-type.return { background: hsl(145 50% 92%); color: hsl(145 50% 30%); }
+.companion-memory-type.growth { background: hsl(170 50% 92%); color: hsl(170 50% 30%); }
+.companion-memory-type.challenge { background: hsl(0 50% 92%); color: hsl(0 50% 35%); }
+.companion-memory-type.insight { background: hsl(270 40% 92%); color: hsl(270 40% 35%); }
+
+/* Warmth indicator */
+.warmth-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+}
+
+.warmth-level.gentle { background: hsl(200 40% 92%); color: hsl(200 40% 35%); }
+.warmth-level.warm { background: hsl(30 60% 92%); color: hsl(30 60% 35%); }
+.warmth-level.deep { background: hsl(350 50% 92%); color: hsl(350 50% 35%); }
+
+/* Continuity stats */
+.continuity-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  background: hsl(var(--muted) / 0.3);
+  border-radius: var(--radius);
+}
+
+.continuity-stat {
+  text-align: center;
+}
+
+.continuity-stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+
+.continuity-stat-label {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Season badges */
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  margin-right: 0.25rem;
+}
+
+.season-badge.spring { background: hsl(145 50% 92%); color: hsl(145 50% 30%); }
+.season-badge.summer { background: hsl(45 70% 92%); color: hsl(45 70% 30%); }
+.season-badge.autumn { background: hsl(25 60% 92%); color: hsl(25 60% 30%); }
+.season-badge.winter { background: hsl(200 40% 92%); color: hsl(200 40% 35%); }

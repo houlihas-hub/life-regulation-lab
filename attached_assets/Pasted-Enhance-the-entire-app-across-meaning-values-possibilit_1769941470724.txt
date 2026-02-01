@@ -1,0 +1,81 @@
+Enhance the entire app across meaning, values, possibility, deep grounding, long‑arc continuity, and companion wisdom. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+v71 — Meaning, Values & Inner Orientation Layer
+Add gentle, optional meaning‑making tools that remain fully local and private:
+• 	optional “what matters to me lately” reflections
+• 	optional “values that feel alive right now”
+• 	optional “what feels meaningful today”
+• 	optional “what I want to orient toward”
+• 	optional “what I want to protect”
+• 	optional “what I want to honour in myself”
+• 	optional “what feels true beneath everything else”
+All meaning tools must be user‑defined and non‑directive.
+
+v72 — Expansion, Possibility & Creative Horizons Layer
+Support gentle imagination and curiosity without goals or pressure:
+• 	optional “what feels possible for me” prompts
+• 	optional “ideas I want to explore someday”
+• 	optional “creative sparks”
+• 	optional “things that light me up”
+• 	optional “directions I’m curious about”
+• 	optional “if I had more capacity, I might…”
+• 	optional “tiny experiments I could try”
+All possibility tools must remain playful, optional, and pressure‑free.
+
+v73 — Deep Grounding, Safety & Inner Stability Layer
+Strengthen the app’s ability to help the user feel anchored across states:
+• 	optional “deep grounding” sequences
+• 	optional “inner stability” reflections
+• 	optional “what helps me feel safe” mapping
+• 	optional “my internal anchors”
+• 	optional “when everything feels too much…” micro‑steps
+• 	optional “I need to come back into my body” guidance
+• 	optional “slow me down gently” mode
+All grounding tools must be ND‑friendly and sensory‑safe.
+
+v74 — Life‑Arc Continuity & Long‑Term Integration Layer
+Support gentle reflection across long arcs — months, years, seasons:
+• 	optional “how I’ve shifted over time” reflections
+• 	optional “what has stayed true across years”
+• 	optional “what I’ve slowly grown into”
+• 	optional “how my rhythms have changed”
+• 	optional “my long‑arc strengths”
+• 	optional “my evolving story”
+• 	optional “what I want to carry forward”
+All long‑arc tools must be user‑led and non‑clinical.
+
+v75 — Deep Companion Wisdom Layer
+Give the app a quiet, wise, emotionally coherent presence:
+• 	deeper warmth in long‑arc supportive messages
+• 	more grounded presence across transitions
+• 	more attuned pacing across states
+• 	a sense of “I’m with you across your unfolding”
+• 	consistent emotional resonance across modules
+• 	subtle, non‑intrusive wisdom woven through flows
+• 	a stable, gentle companion identity
+This presence must remain subtle, non‑clinical, and user‑centred.
+
+Global Requirements
+Across v71–75:
+• 	maintain ND‑friendly tone
+• 	maintain emotional safety
+• 	maintain simplicity
+• 	maintain calm pacing
+• 	maintain non‑clinical language
+• 	maintain local‑only privacy
+• 	maintain predictable navigation
+• 	maintain user choice at every step
+• 	maintain gentle, non‑directive guidance
+
+Stability Requirements
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	routes
+• 	data models
+• 	background wrapper
+• 	motion system
+• 	supportive message engine logic
+• 	any existing components
+• 	any existing features
+Only enrich, expand, and refine

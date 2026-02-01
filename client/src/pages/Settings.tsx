@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -32,6 +32,13 @@ export default function Settings() {
   const { settings: guidanceSettings, updateSettings: updateGuidanceSettings } = useAdaptiveGuidance();
   const { enableWisdomInsights, setEnableWisdomInsights } = useInternalWisdom();
   const { health: resilienceHealth, autoRepairEnabled, setAutoRepairEnabled, performHealthCheck, createBackup } = useAppResilience();
+  
+  // v66-v70 hooks
+  const { enableIdentityTools, setEnableIdentityTools } = useIdentityUnderstanding();
+  const { settings: transitionSettings, updateSettings: updateTransitionSettings } = useTransitionSupport();
+  const { settings: renewalSettings, updateSettings: updateRenewalSettings } = useRenewalSupport();
+  const { enableIntegration, setEnableIntegration } = useDeepIntegration();
+  const { enableDeepContinuity, setEnableDeepContinuity } = useDeepCompanionContinuity();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -1000,6 +1007,211 @@ export default function Settings() {
                 <Save className="w-4 h-4" />
                 Create Backup
               </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v66: Identity & Self-Understanding */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <User className="w-5 h-5 text-primary" />
+              Identity & Self-Understanding
+            </CardTitle>
+            <CardDescription>Gentle tools for understanding parts of yourself.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Identity Tools</Label>
+                  <p className="text-xs text-muted-foreground">Parts of me, roles I move through, inner landscape</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableIdentityTools}
+                onCheckedChange={(checked) => { setEnableIdentityTools(checked); showMessage('settings_save'); }}
+                data-testid="switch-identity-tools"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v67: Transitions & Life Shifts */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Repeat className="w-5 h-5 text-primary" />
+              Transitions & Shifts
+            </CardTitle>
+            <CardDescription>Support through transitions, small or significant.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Before/After Grounding</Label>
+                  <p className="text-xs text-muted-foreground">Grounding before and decompression after transitions</p>
+                </div>
+              </div>
+              <Switch
+                checked={transitionSettings.enableBeforeGrounding}
+                onCheckedChange={(checked) => { updateTransitionSettings({ enableBeforeGrounding: checked }); showMessage('settings_save'); }}
+                data-testid="switch-before-grounding"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Compass className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Between Things Mode</Label>
+                  <p className="text-xs text-muted-foreground">"I'm between things" support</p>
+                </div>
+              </div>
+              <Switch
+                checked={transitionSettings.enableBetweenMode}
+                onCheckedChange={(checked) => { updateTransitionSettings({ enableBetweenMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-between-mode"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <RefreshCw className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Shifting Roles Support</Label>
+                  <p className="text-xs text-muted-foreground">"I'm shifting roles right now" prompts</p>
+                </div>
+              </div>
+              <Switch
+                checked={transitionSettings.enableShiftingSupport}
+                onCheckedChange={(checked) => { updateTransitionSettings({ enableShiftingSupport: checked }); showMessage('settings_save'); }}
+                data-testid="switch-shifting-support"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v68: Renewal & Recovery */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <RefreshCw className="w-5 h-5 text-primary" />
+              Renewal & Recovery
+            </CardTitle>
+            <CardDescription>Gentle support for coming back after difficult times.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Gentle Return</Label>
+                  <p className="text-xs text-muted-foreground">"Coming back gently" mode</p>
+                </div>
+              </div>
+              <Switch
+                checked={renewalSettings.enableGentleReturn}
+                onCheckedChange={(checked) => { updateRenewalSettings({ enableGentleReturn: checked }); showMessage('settings_save'); }}
+                data-testid="switch-gentle-return"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Re-Emergence Support</Label>
+                  <p className="text-xs text-muted-foreground">"I'm re-emerging" prompts and reflections</p>
+                </div>
+              </div>
+              <Switch
+                checked={renewalSettings.enableReEmergence}
+                onCheckedChange={(checked) => { updateRenewalSettings({ enableReEmergence: checked }); showMessage('settings_save'); }}
+                data-testid="switch-re-emergence"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <TrendingUp className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Capacity Rebuilding</Label>
+                  <p className="text-xs text-muted-foreground">"I'm rebuilding capacity" reflections</p>
+                </div>
+              </div>
+              <Switch
+                checked={renewalSettings.enableCapacityRebuilding}
+                onCheckedChange={(checked) => { updateRenewalSettings({ enableCapacityRebuilding: checked }); showMessage('settings_save'); }}
+                data-testid="switch-capacity-rebuilding"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Flower className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Soft Start</Label>
+                  <p className="text-xs text-muted-foreground">"Returning after a break" support</p>
+                </div>
+              </div>
+              <Switch
+                checked={renewalSettings.enableSoftStart}
+                onCheckedChange={(checked) => { updateRenewalSettings({ enableSoftStart: checked }); showMessage('settings_save'); }}
+                data-testid="switch-soft-start"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v69: Deep Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Anchor className="w-5 h-5 text-primary" />
+              Deep Integration
+            </CardTitle>
+            <CardDescription>Connect patterns across time, roles, and states.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Link2 className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Integration Tools</Label>
+                  <p className="text-xs text-muted-foreground">Patterns, anchors, through-lines, recurring themes</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableIntegration}
+                onCheckedChange={(checked) => { setEnableIntegration(checked); showMessage('settings_save'); }}
+                data-testid="switch-integration"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v70: Deep Companion Continuity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Infinity className="w-5 h-5 text-primary" />
+              Companion Continuity
+            </CardTitle>
+            <CardDescription>A steady, warm presence across your journey.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <HeartHandshake className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Deep Continuity</Label>
+                  <p className="text-xs text-muted-foreground">Long-arc warmth, seasonal awareness, emotional continuity</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDeepContinuity}
+                onCheckedChange={(checked) => { setEnableDeepContinuity(checked); showMessage('settings_save'); }}
+                data-testid="switch-deep-continuity"
+              />
             </div>
           </CardContent>
         </Card>
