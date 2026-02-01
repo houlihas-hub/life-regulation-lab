@@ -1,0 +1,91 @@
+Perform a stability and polish pass across the entire app. Do not modify or remove any existing features, logic, navigation, or components. Only refine, align, and stabilise what already exists.
+1. Background & Layout Consistency
+Ensure every page and component uses:
+• 	the same solid background as the dashboard
+• 	consistent padding and spacing
+• 	consistent typography
+• 	consistent header spacing
+• 	no transparent layers
+• 	no overlays
+• 	no z‑index conflicts
+Do not change the global layout or sidebar.
+
+2. Motion & Transition Alignment
+Ensure all new pages and modals use:
+• 	the same soft fade/slide transitions
+• 	the same timing curves
+• 	the same motion language as the rest of the app
+Do not introduce new animation styles.
+
+3. Sidebar Integrity
+Check that:
+• 	all sidebar items load correctly
+• 	all links point to the correct routes
+• 	the Practitioner item is visible and functional
+• 	no items overlap or misalign
+• 	the sidebar behaves the same on all pages
+Do not change the sidebar structure.
+
+4. Overwhelm Button & Emergency Card
+Ensure:
+• 	the Overwhelm button is visible where intended
+• 	the modal opens smoothly
+• 	the modal closes cleanly
+• 	the modal does not block navigation
+• 	the modal uses the correct background
+• 	the modal fields are editable in settings
+Do not change the modal logic.
+
+5. Regulation Loop Flow
+Ensure:
+• 	all stages load correctly
+• 	transitions between stages are smooth
+• 	supportive messages appear at the right times
+• 	no missing components
+• 	no broken navigation
+Do not change the loop structure.
+
+6. Protocol Library
+Ensure:
+• 	the library loads
+• 	each protocol page uses consistent layout
+• 	step‑by‑step guidance displays correctly
+• 	supportive messages appear between steps
+Do not change protocol content.
+
+7. Tracking Pages (Symptoms, Hormones, Medication)
+Ensure:
+• 	all tracking pages load
+• 	forms are aligned
+• 	inputs are consistent
+• 	no overlapping elements
+• 	no broken scroll behaviour
+• 	medication summary generator loads correctly
+Do not change tracking logic.
+
+8. Practitioner Dashboard
+Ensure:
+• 	the Practitioner page loads
+• 	the consent gate appears once
+• 	the dashboard uses consistent layout
+• 	placeholder sections display cleanly
+• 	no missing components
+Do not add new practitioner features — only stabilise.
+
+9. Supportive Message Triggers
+Ensure supportive messages trigger on:
+• 	dashboard load
+• 	completing a protocol
+• 	finishing a regulation loop stage
+• 	saving settings
+• 	returning after inactivity
+Do not change the message system.
+
+10. General Stability Requirements
+• 	Do not modify navigation
+• 	Do not modify the sidebar logic
+• 	Do not modify the background wrapper
+• 	Do not modify the motion system
+• 	Do not modify the supportive message engine
+• 	Do not modify existing components
+• 	Only polish, align, and stabilise
