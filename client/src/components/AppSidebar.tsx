@@ -268,6 +268,39 @@ export function AppSidebar() {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
+          {/* ============================================================================
+              ADMINISTRATIVE / PRACTITIONER LAYER
+              Do Not Modify or Remove in Emotional Architecture Updates
+              ============================================================================ */}
+          <SidebarMenuItem>
+            <SidebarMenuButton 
+              asChild 
+              isActive={location === '/practitioner-mode'}
+              tooltip="Practitioner"
+              data-testid="nav-practitioner-mode"
+            >
+              <Link href="/practitioner-mode" onClick={handleNavClick}>
+                <Users className="w-4 h-4" />
+                <span>Practitioner</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          {isPractitionerMode && (
+            <SidebarMenuItem>
+              <SidebarMenuButton 
+                asChild 
+                isActive={location === '/profiles'}
+                tooltip="Practitioner Dashboard"
+                data-testid="nav-practitioner-dashboard"
+              >
+                <Link href="/profiles" onClick={handleNavClick}>
+                  <UserCircle className="w-4 h-4" />
+                  <span>Practitioner Dashboard</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
+          {/* End of Practitioner Layer */}
           <SidebarMenuItem>
             <SidebarMenuButton 
               asChild 

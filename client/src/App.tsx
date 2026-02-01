@@ -65,6 +65,7 @@ import EnvironmentMapper from "@/pages/EnvironmentMapper";
 import SettingsExport from "@/pages/SettingsExport";
 import RegulationLoop from "@/pages/RegulationLoop";
 import PractitionerDashboard from "@/pages/PractitionerDashboard";
+import PractitionerMode from "@/pages/PractitionerMode";
 import PrivacyNotice from "@/pages/PrivacyNotice";
 import AboutApp from "@/pages/AboutApp";
 import NotFound from "@/pages/not-found";
@@ -113,6 +114,7 @@ function Router() {
       <Route path="/environments" component={EnvironmentMapper} />
       <Route path="/settings-export" component={SettingsExport} />
       <Route path="/practitioner" component={PractitionerDashboard} />
+      <Route path="/practitioner-mode" component={PractitionerMode} />
       <Route path="/privacy-notice" component={PrivacyNotice} />
       <Route path="/about" component={AboutApp} />
       <Route path="/settings" component={Settings} />

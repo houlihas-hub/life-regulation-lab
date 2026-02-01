@@ -13,6 +13,15 @@ Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Op
 - Do not make changes to the folder `Z`.
 - Do not make changes to the file `Y`.
 
+## Protected Sections
+### Administrative / Practitioner Layer — Do Not Modify or Remove in Emotional Architecture Updates
+The following components are protected from emotional companion layer updates:
+- **Sidebar Link**: "Practitioner" link in sidebar footer (beneath Subscription)
+- **Page**: `/practitioner-mode` route and `PractitionerMode.tsx` page
+- **Toggle Logic**: `usePractitionerMode` hook and conditional Practitioner Dashboard visibility
+- **Dashboard Link**: "Practitioner Dashboard" sidebar item (visible when mode is ON)
+These are administrative functions, not part of the v56-v100 emotional companion layers.
+
 ## System Architecture
 
 ### Core Functionality & Design
