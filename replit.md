@@ -16,10 +16,10 @@ Key capabilities include a TRACE → RESET → CLEAR cycle logging system, an Op
 ## Protected Sections
 ### Administrative / Practitioner Layer — Do Not Modify or Remove in Emotional Architecture Updates
 The following components are protected from emotional companion layer updates:
-- **Sidebar Link**: "Practitioner" link in sidebar footer (beneath Subscription)
-- **Page**: `/practitioner-mode` route and `PractitionerMode.tsx` page
-- **Toggle Logic**: `usePractitionerMode` hook and conditional Practitioner Dashboard visibility
-- **Dashboard Link**: "Practitioner Dashboard" sidebar item (visible when mode is ON)
+- **Sidebar Link**: "People I Support" link in sidebar footer (beneath Subscription)
+- **Page**: `/practitioner` route and `PractitionerDashboard.tsx` page
+- **Toggle Logic**: `usePractitionerMode` hook with consent gate in PractitionerDashboard
+- **Canonical Name**: "People I Support" is the single official name for the practitioner entry point
 These are administrative functions, not part of the v56-v100 emotional companion layers.
 
 ## System Architecture

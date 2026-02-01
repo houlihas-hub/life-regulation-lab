@@ -101,7 +101,6 @@ const UNDERSTANDING_ITEMS = [
 ];
 
 const SUPPORT_ITEMS = [
-  { label: "Shared View", icon: UserCircle, href: "/practitioner" },
   { label: "Guide Manager", icon: Layers, href: "/packs" },
   { label: "Routine Builder", icon: Clock, href: "/routines" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
@@ -110,10 +109,6 @@ const SUPPORT_ITEMS = [
   { label: "Projects", icon: FolderKanban, href: "/projects" },
   { label: "Spaces", icon: Map, href: "/environments" },
   { label: "Settings & Export", icon: Download, href: "/settings-export" },
-];
-
-const PRACTITIONER_TOOLS = [
-  { label: "People I Support", icon: Users, href: "/profiles" },
 ];
 
 interface CollapsibleSidebarGroupProps {
@@ -187,10 +182,6 @@ export function AppSidebar() {
     setOpenMobile(false);
   };
 
-  const supportItemsWithPractitioner = isPractitionerMode 
-    ? [...SUPPORT_ITEMS, ...PRACTITIONER_TOOLS]
-    : SUPPORT_ITEMS;
-
   return (
     <Sidebar collapsible="icon">
       <SidebarContent className="gap-0">
@@ -246,7 +237,7 @@ export function AppSidebar() {
 
         <CollapsibleSidebarGroup
           title="Tools & Sharing"
-          items={supportItemsWithPractitioner}
+          items={SUPPORT_ITEMS}
           defaultOpen={false}
           location={location}
           onNavClick={handleNavClick}
@@ -275,31 +266,16 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton 
               asChild 
-              isActive={location === '/practitioner-mode'}
-              tooltip="Practitioner"
-              data-testid="nav-practitioner-mode"
+              isActive={location === '/practitioner'}
+              tooltip="People I Support"
+              data-testid="nav-people-i-support"
             >
-              <Link href="/practitioner-mode" onClick={handleNavClick}>
+              <Link href="/practitioner" onClick={handleNavClick}>
                 <Users className="w-4 h-4" />
-                <span>Practitioner</span>
+                <span>People I Support</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          {isPractitionerMode && (
-            <SidebarMenuItem>
-              <SidebarMenuButton 
-                asChild 
-                isActive={location === '/profiles'}
-                tooltip="Practitioner Dashboard"
-                data-testid="nav-practitioner-dashboard"
-              >
-                <Link href="/profiles" onClick={handleNavClick}>
-                  <UserCircle className="w-4 h-4" />
-                  <span>Practitioner Dashboard</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          )}
           {/* End of Practitioner Layer */}
           <SidebarMenuItem>
             <SidebarMenuButton 

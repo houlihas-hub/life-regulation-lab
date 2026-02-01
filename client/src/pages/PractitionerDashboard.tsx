@@ -52,9 +52,9 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
             <Shield className="w-6 h-6 text-primary" />
           </div>
-          <CardTitle className="text-xl font-display">Shared View</CardTitle>
+          <CardTitle className="text-xl font-display">People I Support</CardTitle>
           <CardDescription className="pt-2">
-            A gentle overview to share with people who support you
+            Tools to support the people you work with
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
