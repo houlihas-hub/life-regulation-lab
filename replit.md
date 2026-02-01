@@ -64,6 +64,44 @@ The app is prepared for Apple App Store and Google Play Store distribution while
 - **Project Workspace**: Provides ND-friendly project management with task tracking, energy/sensory load ratings, and status tracking.
 - **Environment Mapper**: Allows mapping physical environments with sensory profiles, calculating overall sensory load, and tracking visits.
 
+### v41-v45 Enhancement Pass (Feb 2026)
+A comprehensive enhancement pass covering performance, accessibility, personalisation, local intelligence, and stability:
+
+**v41: Performance & Smoothness**
+- GPU-accelerated animations with `will-change` optimizations
+- Paint containment utilities (`contain-layout`, `contain-paint`, `contain-strict`)
+- Optimized skeleton loading animations
+- Smooth scrolling containers with overscroll behavior
+
+**v42: Accessibility & Inclusivity**
+- Enhanced focus indicators with visible outlines and glow
+- Skip link for keyboard navigation
+- Larger touch targets (48px minimum)
+- Screen reader utilities
+- Manual reduced motion toggle (user preference override)
+- Large text mode option
+
+**v43: Personalisation Layer** (`useAppPreferences` hook)
+- Pace preferences: slow / medium / fast animation timing
+- Visual density: spacious / standard / compact spacing
+- Tone preference: minimal / supportive / very supportive message levels
+- Focus mode: reduces visual noise
+- Simplified UI mode: hides advanced features
+- Additional themes: Soft (warm beige) and Warm (sunset tones)
+
+**v44: Local-Only Intelligence** (`useLocalIntelligence` hook)
+- Usage pattern tracking (check-in times, favorite guides, consecutive days)
+- Pattern-based hints ("you often check in during evenings")
+- Energy-aware suggestions for low-capacity days
+- Local-only insights with dismissable hints
+
+**v45: Future-Proofing & Stability**
+- Error fallback UI styles
+- Loading fallback displays
+- Startup check indicator
+- Data migration notice styling
+- Offline indicator display
+
 ## External Dependencies
 - **React**: Frontend JavaScript library.
 - **TypeScript**: Typed superset of JavaScript.

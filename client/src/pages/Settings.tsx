@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -16,6 +16,11 @@ export default function Settings() {
   const { theme, setTheme, resetAllData } = useSettings();
   const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
   const { currentTier, getTierInfo, canAccess } = useSubscription();
+  const { preferences, setPreference, applyPreferencesToDocument } = useAppPreferences();
+  
+  useEffect(() => {
+    applyPreferencesToDocument();
+  }, [preferences]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const tierInfo = getTierInfo();
   
@@ -28,11 +33,16 @@ export default function Settings() {
   const [showPasswordForm, setShowPasswordForm] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark', 'high-contrast');
+    const root = document.documentElement;
+    root.classList.remove('dark', 'high-contrast', 'soft', 'warm');
     if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
     } else if (theme === 'high-contrast') {
-      document.documentElement.classList.add('dark', 'high-contrast');
+      root.classList.add('dark', 'high-contrast');
+    } else if (theme === 'soft') {
+      root.classList.add('soft');
+    } else if (theme === 'warm') {
+      root.classList.add('warm');
     }
   }, [theme]);
 
@@ -125,7 +135,7 @@ export default function Settings() {
             <CardDescription>Choose a theme that works best for you.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-3 gap-2 md:gap-3">
+            <div className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3">
               <Button 
                 variant={theme === 'calm' ? 'default' : 'outline'} 
                 onClick={() => { setTheme('calm'); showMessage('settings_save'); }}
@@ -136,13 +146,31 @@ export default function Settings() {
                 <span className="text-xs">Calm Light</span>
               </Button>
               <Button 
+                variant={theme === 'soft' ? 'default' : 'outline'} 
+                onClick={() => { setTheme('soft'); showMessage('settings_save'); }}
+                className="flex flex-col gap-2 h-auto py-4"
+                data-testid="button-theme-soft"
+              >
+                <Flower className="w-5 h-5" />
+                <span className="text-xs">Soft</span>
+              </Button>
+              <Button 
+                variant={theme === 'warm' ? 'default' : 'outline'} 
+                onClick={() => { setTheme('warm'); showMessage('settings_save'); }}
+                className="flex flex-col gap-2 h-auto py-4"
+                data-testid="button-theme-warm"
+              >
+                <Flame className="w-5 h-5" />
+                <span className="text-xs">Warm</span>
+              </Button>
+              <Button 
                 variant={theme === 'dark' ? 'default' : 'outline'} 
                 onClick={() => { setTheme('dark'); showMessage('settings_save'); }}
                 className="flex flex-col gap-2 h-auto py-4"
                 data-testid="button-theme-dark"
               >
                 <Moon className="w-5 h-5" />
-                <span className="text-xs">Dark Mode</span>
+                <span className="text-xs">Dark</span>
               </Button>
               <Button 
                 variant={theme === 'high-contrast' ? 'default' : 'outline'} 
@@ -153,6 +181,183 @@ export default function Settings() {
                 <Contrast className="w-5 h-5" />
                 <span className="text-xs">High Contrast</span>
               </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Personalisation (v43) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sliders className="w-5 h-5 text-primary" />
+              Personalisation
+            </CardTitle>
+            <CardDescription>Adjust how the app feels and responds to you.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Pace Preference */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-muted-foreground" />
+                <Label>Pace</Label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <Button
+                  variant={preferences.pacePreference === 'slow' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('pacePreference', 'slow'); showMessage('settings_save'); }}
+                  data-testid="button-pace-slow"
+                >
+                  Slow
+                </Button>
+                <Button
+                  variant={preferences.pacePreference === 'medium' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('pacePreference', 'medium'); showMessage('settings_save'); }}
+                  data-testid="button-pace-medium"
+                >
+                  Medium
+                </Button>
+                <Button
+                  variant={preferences.pacePreference === 'fast' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('pacePreference', 'fast'); showMessage('settings_save'); }}
+                  data-testid="button-pace-fast"
+                >
+                  Fast
+                </Button>
+              </div>
+            </div>
+
+            {/* Visual Density */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Eye className="w-4 h-4 text-muted-foreground" />
+                <Label>Visual Density</Label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <Button
+                  variant={preferences.visualDensity === 'spacious' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('visualDensity', 'spacious'); showMessage('settings_save'); }}
+                  data-testid="button-density-spacious"
+                >
+                  Spacious
+                </Button>
+                <Button
+                  variant={preferences.visualDensity === 'standard' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('visualDensity', 'standard'); showMessage('settings_save'); }}
+                  data-testid="button-density-standard"
+                >
+                  Standard
+                </Button>
+                <Button
+                  variant={preferences.visualDensity === 'compact' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('visualDensity', 'compact'); showMessage('settings_save'); }}
+                  data-testid="button-density-compact"
+                >
+                  Compact
+                </Button>
+              </div>
+            </div>
+
+            {/* Tone Preference */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <Label>Supportive Messages</Label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <Button
+                  variant={preferences.tonePreference === 'minimal' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('tonePreference', 'minimal'); showMessage('settings_save'); }}
+                  data-testid="button-tone-minimal"
+                >
+                  Minimal
+                </Button>
+                <Button
+                  variant={preferences.tonePreference === 'supportive' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('tonePreference', 'supportive'); showMessage('settings_save'); }}
+                  data-testid="button-tone-supportive"
+                >
+                  Supportive
+                </Button>
+                <Button
+                  variant={preferences.tonePreference === 'very-supportive' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => { setPreference('tonePreference', 'very-supportive'); showMessage('settings_save'); }}
+                  data-testid="button-tone-very"
+                >
+                  Very Supportive
+                </Button>
+              </div>
+            </div>
+
+            {/* Toggle Options */}
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Sparkles className="w-4 h-4 text-muted-foreground" />
+                  <div>
+                    <Label>Reduced Motion</Label>
+                    <p className="text-xs text-muted-foreground">Minimise animations</p>
+                  </div>
+                </div>
+                <Switch
+                  checked={preferences.reducedMotion}
+                  onCheckedChange={(checked) => { setPreference('reducedMotion', checked); showMessage('settings_save'); }}
+                  data-testid="switch-reduced-motion"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Focus className="w-4 h-4 text-muted-foreground" />
+                  <div>
+                    <Label>Focus Mode</Label>
+                    <p className="text-xs text-muted-foreground">Reduce visual noise</p>
+                  </div>
+                </div>
+                <Switch
+                  checked={preferences.focusMode}
+                  onCheckedChange={(checked) => { setPreference('focusMode', checked); showMessage('settings_save'); }}
+                  data-testid="switch-focus-mode"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Type className="w-4 h-4 text-muted-foreground" />
+                  <div>
+                    <Label>Larger Text</Label>
+                    <p className="text-xs text-muted-foreground">Increase text size</p>
+                  </div>
+                </div>
+                <Switch
+                  checked={preferences.largeText}
+                  onCheckedChange={(checked) => { setPreference('largeText', checked); showMessage('settings_save'); }}
+                  data-testid="switch-large-text"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Eye className="w-4 h-4 text-muted-foreground" />
+                  <div>
+                    <Label>Simplified UI</Label>
+                    <p className="text-xs text-muted-foreground">Hide advanced features</p>
+                  </div>
+                </div>
+                <Switch
+                  checked={preferences.simplifiedUI}
+                  onCheckedChange={(checked) => { setPreference('simplifiedUI', checked); showMessage('settings_save'); }}
+                  data-testid="switch-simplified-ui"
+                />
+              </div>
             </div>
           </CardContent>
         </Card>

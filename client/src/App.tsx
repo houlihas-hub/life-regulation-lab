@@ -241,14 +241,49 @@ function App() {
     return passwordEnabled && hasPassword && !isUnlocked;
   });
 
-  // Apply saved theme on mount
+  // Apply saved theme and preferences on mount
   useEffect(() => {
+    const root = document.documentElement;
+    
+    // Apply theme
     const savedTheme = localStorage.getItem('life-lab-theme') || 'calm';
-    document.documentElement.classList.remove('dark', 'high-contrast');
+    root.classList.remove('dark', 'high-contrast', 'soft', 'warm');
     if (savedTheme === 'dark') {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
     } else if (savedTheme === 'high-contrast') {
-      document.documentElement.classList.add('dark', 'high-contrast');
+      root.classList.add('dark', 'high-contrast');
+    } else if (savedTheme === 'soft') {
+      root.classList.add('soft');
+    } else if (savedTheme === 'warm') {
+      root.classList.add('warm');
+    }
+    
+    // Apply preferences (v43)
+    try {
+      const savedPrefs = localStorage.getItem('life-lab-preferences');
+      if (savedPrefs) {
+        const prefs = JSON.parse(savedPrefs);
+        root.classList.remove('reduced-motion', 'focus-mode', 'simplified-ui', 'large-text', 'high-contrast-text');
+        root.classList.remove('density-spacious', 'density-standard', 'density-compact');
+        root.classList.remove('pace-slow', 'pace-medium', 'pace-fast');
+        root.classList.remove('tone-minimal', 'tone-supportive', 'tone-very-supportive');
+        
+        if (prefs.reducedMotion) root.classList.add('reduced-motion');
+        if (prefs.focusMode) root.classList.add('focus-mode');
+        if (prefs.simplifiedUI) root.classList.add('simplified-ui');
+        if (prefs.largeText) root.classList.add('large-text');
+        if (prefs.highContrastText) root.classList.add('high-contrast-text');
+        
+        root.classList.add(`density-${prefs.visualDensity || 'standard'}`);
+        root.classList.add(`pace-${prefs.pacePreference || 'medium'}`);
+        root.classList.add(`tone-${prefs.tonePreference || 'supportive'}`);
+      } else {
+        // Apply defaults
+        root.classList.add('density-standard', 'pace-medium', 'tone-supportive');
+      }
+    } catch (e) {
+      // Apply defaults on parse error
+      root.classList.add('density-standard', 'pace-medium', 'tone-supportive');
     }
   }, []);
 

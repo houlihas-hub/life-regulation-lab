@@ -989,3 +989,410 @@ input[type="range"]::-webkit-slider-runnable-track {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
+
+/* ============================================
+   v41: PERFORMANCE & SMOOTHNESS OPTIMIZATIONS
+   ============================================ */
+
+/* GPU-accelerated animations for smooth performance */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Optimize paint performance */
+.contain-layout {
+  contain: layout;
+}
+
+.contain-paint {
+  contain: paint;
+}
+
+.contain-strict {
+  contain: strict;
+}
+
+/* Reduce layout thrashing */
+.transform-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth scrolling containers */
+.scroll-smooth-gpu {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Prevent content shift during loading */
+.aspect-preserve {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* Optimized skeleton loading */
+.skeleton-optimized {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--muted) / 0.6) 50%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes skeleton-wave {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   v42: ACCESSIBILITY & INCLUSIVITY
+   ============================================ */
+
+/* Enhanced focus indicators */
+.focus-enhanced:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px hsl(var(--primary) / 0.15);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius);
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Larger touch targets for accessibility */
+.touch-target-xl {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Screen reader only content */
+.sr-only-enhanced {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High contrast text mode */
+.high-contrast-text {
+  --foreground: 0 0% 0%;
+}
+
+.dark .high-contrast-text {
+  --foreground: 0 0% 100%;
+}
+
+/* Manual reduced motion class (user preference) */
+.reduced-motion,
+.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.1s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Large text mode */
+.large-text {
+  font-size: 110%;
+}
+
+.large-text .text-sm {
+  font-size: 0.9375rem;
+}
+
+.large-text .text-xs {
+  font-size: 0.8125rem;
+}
+
+/* ============================================
+   v43: PERSONALISATION & VISUAL DENSITY
+   ============================================ */
+
+/* Spacious density */
+.density-spacious {
+  --spacing-base: 1.5rem;
+  --spacing-card: 1.5rem;
+  --spacing-section: 2rem;
+}
+
+.density-spacious .space-y-4 > * + * {
+  margin-top: 1.25rem;
+}
+
+.density-spacious .space-y-6 > * + * {
+  margin-top: 1.75rem;
+}
+
+.density-spacious .p-4 {
+  padding: 1.25rem;
+}
+
+.density-spacious .p-6 {
+  padding: 1.75rem;
+}
+
+/* Standard density (default) */
+.density-standard {
+  --spacing-base: 1rem;
+  --spacing-card: 1.25rem;
+  --spacing-section: 1.5rem;
+}
+
+/* Compact density */
+.density-compact {
+  --spacing-base: 0.75rem;
+  --spacing-card: 1rem;
+  --spacing-section: 1.25rem;
+}
+
+.density-compact .space-y-4 > * + * {
+  margin-top: 0.75rem;
+}
+
+.density-compact .space-y-6 > * + * {
+  margin-top: 1rem;
+}
+
+.density-compact .p-4 {
+  padding: 0.75rem;
+}
+
+.density-compact .p-6 {
+  padding: 1rem;
+}
+
+/* Pace preferences - animation timing */
+.pace-slow {
+  --duration-fast: 300ms;
+  --duration-normal: 500ms;
+  --duration-slow: 800ms;
+}
+
+.pace-medium {
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+.pace-fast {
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 250ms;
+}
+
+/* Focus mode - simplified UI with less visual noise */
+.focus-mode .badge-decorative,
+.focus-mode .hint-text,
+.focus-mode .secondary-info {
+  opacity: 0.5;
+}
+
+.focus-mode .card {
+  border-color: transparent;
+}
+
+/* Simplified UI mode - hide advanced elements */
+.simplified-ui .advanced-feature,
+.simplified-ui .power-user-only {
+  display: none !important;
+}
+
+/* Tone preferences (affects supportive messages) */
+.tone-minimal .supportive-message {
+  display: none;
+}
+
+.tone-supportive .supportive-message {
+  opacity: 1;
+}
+
+.tone-very-supportive .supportive-message {
+  opacity: 1;
+  font-weight: 500;
+}
+
+/* Additional theme: Soft (warmer tones) */
+.soft {
+  --background: 30 20% 98%;
+  --foreground: 30 15% 20%;
+  --primary: 25 60% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 25% 92%;
+  --secondary-foreground: 30 15% 27%;
+  --muted: 30 20% 94%;
+  --muted-foreground: 30 10% 45%;
+  --accent: 25 40% 94%;
+  --accent-foreground: 25 60% 45%;
+  --border: 30 15% 88%;
+  --input: 30 15% 88%;
+  --ring: 25 60% 50%;
+}
+
+/* Additional theme: Warm (sunset tones) */
+.warm {
+  --background: 20 25% 97%;
+  --foreground: 20 20% 18%;
+  --primary: 15 70% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 20 30% 91%;
+  --secondary-foreground: 20 20% 25%;
+  --muted: 20 25% 93%;
+  --muted-foreground: 20 15% 42%;
+  --accent: 15 50% 93%;
+  --accent-foreground: 15 70% 45%;
+  --border: 20 18% 86%;
+  --input: 20 18% 86%;
+  --ring: 15 70% 55%;
+}
+
+/* ============================================
+   v44: ADAPTIVE HINTS UI
+   ============================================ */
+
+/* Pattern hint banner */
+.hint-banner {
+  background: hsl(var(--muted) / 0.5);
+  border-left: 3px solid hsl(var(--primary));
+  padding: 0.75rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  animation: hint-slide-in 0.3s ease-out;
+}
+
+@keyframes hint-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Energy indicator */
+.energy-indicator {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.energy-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--muted));
+  transition: background var(--duration-fast, 150ms) ease;
+}
+
+.energy-dot.filled {
+  background: hsl(var(--primary));
+}
+
+.energy-dot.low {
+  background: hsl(38 92% 50%);
+}
+
+/* ============================================
+   v45: STABILITY & ERROR HANDLING
+   ============================================ */
+
+/* Error fallback UI */
+.error-fallback {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: hsl(var(--destructive) / 0.05);
+  border: 1px solid hsl(var(--destructive) / 0.2);
+  border-radius: var(--radius);
+}
+
+.error-fallback-icon {
+  width: 48px;
+  height: 48px;
+  color: hsl(var(--destructive-foreground));
+  margin-bottom: 1rem;
+}
+
+/* Loading fallback */
+.loading-fallback {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Safe startup indicator */
+.startup-check {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  z-index: 50;
+  animation: startup-fade 0.3s ease-out;
+}
+
+@keyframes startup-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Data migration indicator */
+.migration-notice {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Offline indicator */
+.offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background: hsl(38 92% 50%);
+  color: hsl(0 0% 0%);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  z-index: 9999;
+}

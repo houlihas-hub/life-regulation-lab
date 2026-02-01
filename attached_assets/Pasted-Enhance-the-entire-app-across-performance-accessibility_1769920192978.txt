@@ -1,0 +1,87 @@
+Enhance the entire app across performance, accessibility, personalisation, local‑only intelligence, and long‑term stability. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only refine, optimise, and expand what already exists.
+
+v41 — Performance, Smoothness & Responsiveness Pass
+Improve the app’s internal smoothness and responsiveness:
+• 	optimise rendering across all screens
+• 	reduce layout shift and jank
+• 	improve animation performance
+• 	ensure transitions feel fluid and calm
+• 	improve memory usage on older devices
+• 	reduce unnecessary re‑renders
+• 	ensure offline behaviour is stable and predictable
+• 	improve load times for all pages
+Do not change UI structure or logic.
+
+v42 — Deep Accessibility & Inclusivity Pass
+Strengthen accessibility across the entire app:
+• 	improve screen reader labels and ordering
+• 	ensure all interactive elements have clear focus states
+• 	ensure keyboard navigation works everywhere
+• 	add optional high‑contrast mode
+• 	add optional reduced‑motion mode
+• 	improve text scaling support
+• 	ensure all colours meet contrast guidelines
+• 	increase tap target sizes where needed
+• 	ensure no sensory overload (flashing, sudden changes)
+Do not add new features — only improve accessibility.
+
+v43 — Personalisation & Adaptation Layer
+Add gentle, optional personalisation settings:
+• 	optional “pace preferences” (slow / medium / fast)
+• 	optional “visual density” (spacious / standard)
+• 	optional “tone preference” (minimal / supportive / very supportive)
+• 	optional colour themes (calm, dark, soft, high‑contrast)
+• 	optional “focus mode” for low‑energy days
+• 	optional toggle to hide advanced sections
+• 	optional simplified UI mode
+All personalisation must remain local‑only and private.
+Do not change existing features — only add optional settings.
+
+v44 — Local‑Only Intelligence & Adaptive Support
+Add gentle, private, device‑side intelligence:
+• 	adaptive supportive messages based on usage patterns
+• 	optional pattern hints (“you often check in during evenings”)
+• 	optional suggestions (“would you like a shorter guide today?”)
+• 	adaptive pacing based on user behaviour
+• 	local‑only insights (“you’ve used this guide three times this week”)
+• 	optional reminders to pause, breathe, or slow down
+• 	optional “energy‑aware” suggestions
+No cloud.
+No accounts.
+No external data.
+All intelligence must be local and private.
+
+v45 — Future‑Proofing & Long‑Term Stability
+Prepare the app for long‑term evolution:
+• 	improve version migration safety
+• 	ensure all local data persists safely across updates
+• 	add fallback UI for rare errors
+• 	improve crash‑safe startup behaviour
+• 	reduce internal technical debt
+• 	improve modularity for future features
+• 	strengthen internal consistency
+• 	ensure the app remains stable for years of updates
+Do not change any existing data structures unless required for stability.
+
+Global Requirements
+Across v41–45:
+• 	maintain ND‑friendly tone
+• 	maintain emotional safety
+• 	maintain simplicity
+• 	maintain calm pacing
+• 	maintain non‑clinical language
+• 	maintain local‑only privacy
+• 	maintain predictable navigation
+
+Stability Requirements
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	routes
+• 	data models
+• 	background wrapper
+• 	motion system
+• 	supportive message engine logic
+• 	any existing components
+• 	any existing features
+Only refine, optimise, and enhance.

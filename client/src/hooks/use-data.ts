@@ -1624,8 +1624,39 @@ export function useInsights() {
 // SETTINGS HOOK
 // ============================================
 
+export type Theme = 'calm' | 'dark' | 'high-contrast' | 'soft' | 'warm';
+export type PacePreference = 'slow' | 'medium' | 'fast';
+export type VisualDensity = 'spacious' | 'standard' | 'compact';
+export type TonePreference = 'minimal' | 'supportive' | 'very-supportive';
+
+export interface AppPreferences {
+  theme: Theme;
+  pacePreference: PacePreference;
+  visualDensity: VisualDensity;
+  tonePreference: TonePreference;
+  reducedMotion: boolean;
+  focusMode: boolean;
+  simplifiedUI: boolean;
+  hideAdvanced: boolean;
+  largeText: boolean;
+  highContrastText: boolean;
+}
+
+const DEFAULT_PREFERENCES: AppPreferences = {
+  theme: 'calm',
+  pacePreference: 'medium',
+  visualDensity: 'standard',
+  tonePreference: 'supportive',
+  reducedMotion: false,
+  focusMode: false,
+  simplifiedUI: false,
+  hideAdvanced: false,
+  largeText: false,
+  highContrastText: false,
+};
+
 export function useSettings() {
-  const [theme, setTheme] = useLocalStorage<'calm' | 'dark' | 'high-contrast'>('life-lab-theme', 'calm');
+  const [theme, setTheme] = useLocalStorage<Theme>('life-lab-theme', 'calm');
   const [sidebarCollapsed, setSidebarCollapsed] = useLocalStorage<boolean>('life-lab-sidebar-collapsed', false);
 
   const resetAllData = () => {
@@ -1637,11 +1668,188 @@ export function useSettings() {
       localStorage.removeItem("life-lab-protocols");
       localStorage.removeItem("life-lab-insights");
       localStorage.removeItem("life-lab-theme");
+      localStorage.removeItem("life-lab-preferences");
       window.location.reload();
     }
   };
 
   return { theme, setTheme, sidebarCollapsed, setSidebarCollapsed, resetAllData };
+}
+
+// ============================================
+// APP PREFERENCES HOOK (v43: Personalisation Layer)
+// ============================================
+
+export function useAppPreferences() {
+  const [preferences, setPreferencesState] = useLocalStorage<AppPreferences>('life-lab-preferences', DEFAULT_PREFERENCES);
+
+  const setPreference = <K extends keyof AppPreferences>(key: K, value: AppPreferences[K]) => {
+    setPreferencesState(prev => ({ ...prev, [key]: value }));
+  };
+
+  const resetPreferences = () => {
+    setPreferencesState(DEFAULT_PREFERENCES);
+  };
+
+  const applyPreferencesToDocument = () => {
+    const root = document.documentElement;
+    
+    root.classList.remove('reduced-motion', 'focus-mode', 'simplified-ui', 'large-text', 'high-contrast-text');
+    root.classList.remove('density-spacious', 'density-standard', 'density-compact');
+    root.classList.remove('pace-slow', 'pace-medium', 'pace-fast');
+    root.classList.remove('tone-minimal', 'tone-supportive', 'tone-very-supportive');
+    
+    if (preferences.reducedMotion) root.classList.add('reduced-motion');
+    if (preferences.focusMode) root.classList.add('focus-mode');
+    if (preferences.simplifiedUI) root.classList.add('simplified-ui');
+    if (preferences.largeText) root.classList.add('large-text');
+    if (preferences.highContrastText) root.classList.add('high-contrast-text');
+    
+    root.classList.add(`density-${preferences.visualDensity}`);
+    root.classList.add(`pace-${preferences.pacePreference}`);
+    root.classList.add(`tone-${preferences.tonePreference}`);
+  };
+
+  return { 
+    preferences, 
+    setPreference, 
+    resetPreferences, 
+    applyPreferencesToDocument,
+    DEFAULT_PREFERENCES
+  };
+}
+
+// ============================================
+// LOCAL INTELLIGENCE HOOK (v44: Adaptive Support)
+// ============================================
+
+export interface UsagePattern {
+  lastCheckIn: string | null;
+  checkInTimes: string[];
+  favoriteGuides: string[];
+  averageSessionLength: number;
+  lowEnergyDays: number;
+  consecutiveCheckIns: number;
+}
+
+export interface AdaptiveHint {
+  id: string;
+  type: 'pattern' | 'suggestion' | 'reminder' | 'insight';
+  message: string;
+  dismissedAt?: string;
+  priority: 'low' | 'medium' | 'high';
+}
+
+export function useLocalIntelligence() {
+  const [usagePatterns, setUsagePatterns] = useLocalStorage<UsagePattern>('life-lab-usage-patterns', {
+    lastCheckIn: null,
+    checkInTimes: [],
+    favoriteGuides: [],
+    averageSessionLength: 0,
+    lowEnergyDays: 0,
+    consecutiveCheckIns: 0,
+  });
+  
+  const [dismissedHints, setDismissedHints] = useLocalStorage<string[]>('life-lab-dismissed-hints', []);
+
+  const recordCheckIn = () => {
+    const now = new Date();
+    const timeOfDay = now.getHours();
+    const timeLabel = timeOfDay < 12 ? 'morning' : timeOfDay < 17 ? 'afternoon' : 'evening';
+    
+    setUsagePatterns(prev => ({
+      ...prev,
+      lastCheckIn: now.toISOString(),
+      checkInTimes: [...prev.checkInTimes.slice(-30), timeLabel],
+      consecutiveCheckIns: prev.consecutiveCheckIns + 1,
+    }));
+  };
+
+  const recordGuideUsage = (guideId: string) => {
+    setUsagePatterns(prev => {
+      const guides = [...prev.favoriteGuides];
+      guides.push(guideId);
+      const recent = guides.slice(-50);
+      return { ...prev, favoriteGuides: recent };
+    });
+  };
+
+  const recordLowEnergyDay = () => {
+    setUsagePatterns(prev => ({
+      ...prev,
+      lowEnergyDays: prev.lowEnergyDays + 1,
+    }));
+  };
+
+  const getPatternHints = (): AdaptiveHint[] => {
+    const hints: AdaptiveHint[] = [];
+    const patterns = usagePatterns;
+
+    const morningCount = patterns.checkInTimes.filter(t => t === 'morning').length;
+    const eveningCount = patterns.checkInTimes.filter(t => t === 'evening').length;
+    const total = patterns.checkInTimes.length;
+
+    if (total >= 7) {
+      if (morningCount / total > 0.6) {
+        hints.push({
+          id: 'pattern-morning',
+          type: 'pattern',
+          message: 'You often check in during mornings. Would you like morning-focused suggestions?',
+          priority: 'low',
+        });
+      } else if (eveningCount / total > 0.6) {
+        hints.push({
+          id: 'pattern-evening',
+          type: 'pattern',
+          message: 'You often check in during evenings. Would you like wind-down focused suggestions?',
+          priority: 'low',
+        });
+      }
+    }
+
+    if (patterns.consecutiveCheckIns >= 3) {
+      hints.push({
+        id: 'streak-encouragement',
+        type: 'insight',
+        message: `You've checked in ${patterns.consecutiveCheckIns} days in a row. That's real consistency.`,
+        priority: 'low',
+      });
+    }
+
+    if (patterns.lowEnergyDays >= 3) {
+      hints.push({
+        id: 'low-energy-suggestion',
+        type: 'suggestion',
+        message: "You've had some low-energy days recently. Would you like shorter, gentler guides today?",
+        priority: 'medium',
+      });
+    }
+
+    return hints.filter(h => !dismissedHints.includes(h.id));
+  };
+
+  const dismissHint = (hintId: string) => {
+    setDismissedHints(prev => [...prev, hintId]);
+  };
+
+  const getEnergyAwareSuggestion = (currentEnergy: number): string | null => {
+    if (currentEnergy <= 2) {
+      return 'Your energy is low. Consider a gentle, short guide or just rest.';
+    } else if (currentEnergy >= 4) {
+      return 'You have some energy today. This might be a good time for reflection or planning.';
+    }
+    return null;
+  };
+
+  return {
+    usagePatterns,
+    recordCheckIn,
+    recordGuideUsage,
+    recordLowEnergyDay,
+    getPatternHints,
+    dismissHint,
+    getEnergyAwareSuggestion,
+  };
 }
 
 // ============================================
