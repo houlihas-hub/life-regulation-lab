@@ -1,0 +1,53 @@
+Run a full structural integrity check across the entire app without modifying any existing features, flows, emotional architecture, or companion identity. This is a diagnostic‑only operation. Do not remove, replace, or rewrite anything. Only identify issues if they exist.
+1. Sidebar & Navigation Integrity
+• 	Confirm all expected sidebar items are present.
+• 	Confirm nothing is missing, duplicated, or misplaced.
+• 	Confirm the Practitioner link is visible in the correct position.
+• 	Confirm the Practitioner Dashboard appears only when Practitioner Mode is ON.
+• 	Confirm Contact and Subscription remain in their correct positions.
+• 	Confirm no emotional or companion modules have overwritten administrative items.
+2. Page‑to‑Page Flow Integrity
+• 	Confirm all pages load correctly.
+• 	Confirm no broken links, loops, or dead ends.
+• 	Confirm back/forward navigation behaves predictably.
+• 	Confirm no missing headers, titles, or components.
+• 	Confirm transitions feel smooth and consistent.
+3. Emotional Architecture Integrity
+• 	Confirm tone consistency across all modules.
+• 	Confirm companion presence feels unified and coherent.
+• 	Confirm stillness, grounding, reflection, and identity flows remain distinct.
+• 	Confirm no emotional whiplash or mismatched tones.
+• 	Confirm no clinical or directive language has reappeared.
+4. Practitioner Mode Integrity
+• 	Confirm the Practitioner page loads correctly.
+• 	Confirm the toggle switch works.
+• 	Confirm the Practitioner Dashboard appears when ON and hides when OFF.
+• 	Confirm practitioner tools do not appear in user‑facing flows.
+• 	Confirm practitioner tone remains separate from companion tone.
+• 	Confirm practitioner components are still present in the codebase.
+5. Structural & Component Integrity
+• 	Confirm no missing components.
+• 	Confirm no orphaned components.
+• 	Confirm no broken imports.
+• 	Confirm no missing or duplicated wrappers.
+• 	Confirm no invisible overlays blocking interaction.
+• 	Confirm no components lost their props or state.
+• 	Confirm all conditionals behave as intended.
+6. Regression Check Across All Version Layers (v1–v100)
+• 	Confirm identity tools (v66–70) still exist.
+• 	Confirm transition tools (v67) still exist.
+• 	Confirm renewal tools (v68) still exist.
+• 	Confirm integration tools (v69) still exist.
+• 	Confirm companion continuity (v70) still exists.
+• 	Confirm meaning/values (v71–72) still exist.
+• 	Confirm grounding/stillness (v73–80) still exist.
+• 	Confirm wholeness/elegance (v81–85) still exist.
+• 	Confirm refinement layers (v86–90) still exist.
+• 	Confirm long‑arc layers (v91–95) still exist.
+• 	Confirm mastery layers (v96–100) still exist.
+7. Final Coherence Check
+• 	Confirm the app feels like one unified companion.
+• 	Confirm navigation feels predictable and stable.
+• 	Confirm practitioner mode feels separate but accessible.
+• 	Confirm the app feels mature, calm, and whole.
+Report any inconsistencies, missing elements, or structural drift — but do not attempt to fix them automatically. This is a diagnostic pass only
