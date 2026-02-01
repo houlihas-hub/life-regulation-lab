@@ -16,6 +16,29 @@ import {
 } from "@/lib/adaptive-suggestions";
 
 // ============================================
+// TEST ENVIRONMENT SUBSCRIPTION OVERRIDE
+// ============================================
+// WARNING: This is a TEST-ONLY override.
+// Remove or disable before production deployment.
+// This forces subscription to 'practitioner' tier in test/preview environments.
+
+function isTestEnvironment(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hostname = window.location.hostname;
+  return (
+    hostname.includes('.replit.dev') ||
+    hostname.includes('.replit.app') ||
+    hostname.includes('localhost') ||
+    hostname.includes('127.0.0.1') ||
+    hostname.includes('webcontainer') ||
+    import.meta.env.DEV === true
+  );
+}
+
+// Set to true to enable test override, false for production
+const ENABLE_TEST_SUBSCRIPTION_OVERRIDE = true;
+
+// ============================================
 // TYPE DEFINITIONS FOR NEW FEATURES
 // ============================================
 
@@ -2909,7 +2932,11 @@ export function useSubscription() {
     DEFAULT_SUBSCRIPTION
   );
 
-  const currentTier = subscription.tier;
+  // TEST OVERRIDE: Force 'practitioner' tier in test environments
+  // Set ENABLE_TEST_SUBSCRIPTION_OVERRIDE to false for production
+  const currentTier: SubscriptionTier = (ENABLE_TEST_SUBSCRIPTION_OVERRIDE && isTestEnvironment()) 
+    ? 'practitioner' 
+    : subscription.tier;
   
   const isTrialing = subscription.isTrialing && 
     subscription.trialEndsAt && 
