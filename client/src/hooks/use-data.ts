@@ -5193,3 +5193,757 @@ export function useEcosystem() {
     getDefaultThemes,
   };
 }
+
+// ============================================================================
+// VERSION 46: CONTEXT-AWARE FLOW REFINEMENT
+// ============================================================================
+
+export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
+export type FlowState = 'normal' | 'slow' | 'gentle' | 'returning';
+
+export interface ContextAwareSettings {
+  energyAwarePacing: boolean;
+  timeOfDayToneShifts: boolean;
+  returningAfterOverwhelmMessages: boolean;
+  pausedHereBanners: boolean;
+  continueWhereLeftOff: boolean;
+  slowModeEnabled: boolean;
+  gentlerVersionToggle: boolean;
+}
+
+export interface SessionState {
+  lastVisitedPage: string;
+  lastVisitTime: Date | string;
+  lastEnergyLevel: number;
+  wasInShutdown: boolean;
+  pausedItemId?: string;
+  pausedItemType?: 'guide' | 'routine' | 'experiment';
+  sessionCount: number;
+}
+
+export function useContextAwareFlow() {
+  const [settings, setSettings] = useLocalStorage<ContextAwareSettings>('life-lab-context-aware', {
+    energyAwarePacing: false,
+    timeOfDayToneShifts: false,
+    returningAfterOverwhelmMessages: false,
+    pausedHereBanners: false,
+    continueWhereLeftOff: false,
+    slowModeEnabled: false,
+    gentlerVersionToggle: false,
+  });
+
+  const [sessionState, setSessionState] = useLocalStorage<SessionState>('life-lab-session-state', {
+    lastVisitedPage: '/',
+    lastVisitTime: new Date().toISOString(),
+    lastEnergyLevel: 3,
+    wasInShutdown: false,
+    sessionCount: 0,
+  });
+
+  const [slowModeActive, setSlowModeActive] = useLocalStorage<boolean>('life-lab-slow-mode', false);
+  const [gentlerMode, setGentlerMode] = useLocalStorage<boolean>('life-lab-gentler-mode', false);
+
+  const getTimeOfDay = (): TimeOfDay => {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 12) return 'morning';
+    if (hour >= 12 && hour < 17) return 'afternoon';
+    if (hour >= 17 && hour < 21) return 'evening';
+    return 'night';
+  };
+
+  const getToneForTime = (): string => {
+    if (!settings.timeOfDayToneShifts) return 'supportive';
+    const time = getTimeOfDay();
+    switch (time) {
+      case 'morning': return 'gentle-start';
+      case 'afternoon': return 'focused';
+      case 'evening': return 'winding-down';
+      case 'night': return 'soft';
+    }
+  };
+
+  const getFlowState = (): FlowState => {
+    if (slowModeActive) return 'slow';
+    if (gentlerMode) return 'gentle';
+    if (sessionState.wasInShutdown && settings.returningAfterOverwhelmMessages) return 'returning';
+    return 'normal';
+  };
+
+  const getSoftStartMessage = (): string | null => {
+    if (!settings.returningAfterOverwhelmMessages) return null;
+    if (!sessionState.wasInShutdown) return null;
+    const messages = [
+      "Welcome back. Take your time.",
+      "It's okay to start slowly.",
+      "You're here. That's enough.",
+      "No pressure. Just be.",
+      "Glad you're back. We'll go gently.",
+    ];
+    return messages[Math.floor(Math.random() * messages.length)];
+  };
+
+  const getContinuePrompt = (): { page: string; itemId?: string; itemType?: string } | null => {
+    if (!settings.continueWhereLeftOff) return null;
+    if (!sessionState.pausedItemId) return null;
+    return {
+      page: sessionState.lastVisitedPage,
+      itemId: sessionState.pausedItemId,
+      itemType: sessionState.pausedItemType,
+    };
+  };
+
+  const updateSessionState = (updates: Partial<SessionState>) => {
+    setSessionState({ ...sessionState, ...updates, lastVisitTime: new Date().toISOString() });
+  };
+
+  const markPausedHere = (itemId: string, itemType: 'guide' | 'routine' | 'experiment') => {
+    updateSessionState({ pausedItemId: itemId, pausedItemType: itemType });
+  };
+
+  const clearPausedState = () => {
+    updateSessionState({ pausedItemId: undefined, pausedItemType: undefined, wasInShutdown: false });
+  };
+
+  const toggleSlowMode = () => setSlowModeActive(!slowModeActive);
+  const toggleGentlerMode = () => setGentlerMode(!gentlerMode);
+
+  const updateSettings = (updates: Partial<ContextAwareSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  return {
+    settings,
+    sessionState,
+    slowModeActive,
+    gentlerMode,
+    timeOfDay: getTimeOfDay(),
+    toneForTime: getToneForTime(),
+    flowState: getFlowState(),
+    softStartMessage: getSoftStartMessage(),
+    continuePrompt: getContinuePrompt(),
+    updateSettings,
+    updateSessionState,
+    markPausedHere,
+    clearPausedState,
+    toggleSlowMode,
+    toggleGentlerMode,
+  };
+}
+
+// ============================================================================
+// VERSION 47: MULTI-MODAL EXPRESSION LAYER
+// ============================================================================
+
+export type ExpressionMode = 'text' | 'slider' | 'color' | 'symbol' | 'tap' | 'minimal';
+
+export interface MoodSliderEntry {
+  id: string;
+  date: Date | string;
+  energy: number;      // 0-100
+  calm: number;        // 0-100
+  clarity: number;     // 0-100
+  safety: number;      // 0-100
+  notes?: string;
+}
+
+export interface ColorCheckIn {
+  id: string;
+  date: Date | string;
+  color: string;       // hex or named color
+  intensity: number;   // 1-5
+  meaning?: string;
+}
+
+export interface SymbolCheckIn {
+  id: string;
+  date: Date | string;
+  symbol: string;      // emoji or icon name
+  meaning?: string;
+}
+
+export interface StateMarker {
+  id: string;
+  date: Date | string;
+  state: 'okay' | 'struggling' | 'shutdown' | 'energized' | 'anxious' | 'calm' | 'mixed';
+  quickNote?: string;
+}
+
+export interface VoiceNote {
+  id: string;
+  date: Date | string;
+  transcript: string;
+  duration: number;    // seconds
+  linkedCycleId?: string;
+}
+
+export interface ExpressionPreferences {
+  preferredMode: ExpressionMode;
+  enableMoodSliders: boolean;
+  enableColorCheckIns: boolean;
+  enableSymbolCheckIns: boolean;
+  enableStateMarkers: boolean;
+  enableVoiceNotes: boolean;
+  enableMinimalInput: boolean;
+  minimalInputActive: boolean;
+}
+
+export function useMultiModalExpression() {
+  const [preferences, setPreferences] = useLocalStorage<ExpressionPreferences>('life-lab-expression-prefs', {
+    preferredMode: 'text',
+    enableMoodSliders: false,
+    enableColorCheckIns: false,
+    enableSymbolCheckIns: false,
+    enableStateMarkers: false,
+    enableVoiceNotes: false,
+    enableMinimalInput: false,
+    minimalInputActive: false,
+  });
+
+  const [moodSliders, setMoodSliders] = useLocalStorage<MoodSliderEntry[]>('life-lab-mood-sliders', []);
+  const [colorCheckIns, setColorCheckIns] = useLocalStorage<ColorCheckIn[]>('life-lab-color-checkins', []);
+  const [symbolCheckIns, setSymbolCheckIns] = useLocalStorage<SymbolCheckIn[]>('life-lab-symbol-checkins', []);
+  const [stateMarkers, setStateMarkers] = useLocalStorage<StateMarker[]>('life-lab-state-markers', []);
+  const [voiceNotes, setVoiceNotes] = useLocalStorage<VoiceNote[]>('life-lab-voice-notes', []);
+
+  const addMoodSlider = (entry: Omit<MoodSliderEntry, 'id' | 'date'>) => {
+    const newEntry: MoodSliderEntry = { ...entry, id: nanoid(), date: new Date().toISOString() };
+    setMoodSliders([...moodSliders, newEntry]);
+    return newEntry.id;
+  };
+
+  const addColorCheckIn = (color: string, intensity: number, meaning?: string) => {
+    const entry: ColorCheckIn = { id: nanoid(), date: new Date().toISOString(), color, intensity, meaning };
+    setColorCheckIns([...colorCheckIns, entry]);
+    return entry.id;
+  };
+
+  const addSymbolCheckIn = (symbol: string, meaning?: string) => {
+    const entry: SymbolCheckIn = { id: nanoid(), date: new Date().toISOString(), symbol, meaning };
+    setSymbolCheckIns([...symbolCheckIns, entry]);
+    return entry.id;
+  };
+
+  const addStateMarker = (state: StateMarker['state'], quickNote?: string) => {
+    const marker: StateMarker = { id: nanoid(), date: new Date().toISOString(), state, quickNote };
+    setStateMarkers([...stateMarkers, marker]);
+    return marker.id;
+  };
+
+  const addVoiceNote = (transcript: string, duration: number, linkedCycleId?: string) => {
+    const note: VoiceNote = { id: nanoid(), date: new Date().toISOString(), transcript, duration, linkedCycleId };
+    setVoiceNotes([...voiceNotes, note]);
+    return note.id;
+  };
+
+  const toggleMinimalInput = () => {
+    setPreferences({ ...preferences, minimalInputActive: !preferences.minimalInputActive });
+  };
+
+  const updatePreferences = (updates: Partial<ExpressionPreferences>) => {
+    setPreferences({ ...preferences, ...updates });
+  };
+
+  const getTodaysMoodAverage = (): number | null => {
+    const today = new Date().toDateString();
+    const todaySliders = moodSliders.filter(s => new Date(s.date).toDateString() === today);
+    if (todaySliders.length === 0) return null;
+    const avg = todaySliders.reduce((sum, s) => sum + (s.energy + s.calm + s.clarity + s.safety) / 4, 0) / todaySliders.length;
+    return Math.round(avg);
+  };
+
+  const getRecentStateMarkers = (days: number = 7): StateMarker[] => {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    return stateMarkers.filter(m => new Date(m.date) >= cutoff);
+  };
+
+  return {
+    preferences,
+    moodSliders,
+    colorCheckIns,
+    symbolCheckIns,
+    stateMarkers,
+    voiceNotes,
+    todaysMoodAverage: getTodaysMoodAverage(),
+    recentStateMarkers: getRecentStateMarkers(),
+    addMoodSlider,
+    addColorCheckIn,
+    addSymbolCheckIn,
+    addStateMarker,
+    addVoiceNote,
+    toggleMinimalInput,
+    updatePreferences,
+  };
+}
+
+// ============================================================================
+// VERSION 48: DEEP REFLECTION & MEANING-MAKING LAYER
+// ============================================================================
+
+export interface WeeklyLearning {
+  id: string;
+  weekStart: Date | string;
+  whatILearned: string[];
+  patternsNoticed: string[];
+  thingsThatHelped: string[];
+  thingsThatDrained: string[];
+  wantToRemember: string[];
+  smallWins: string[];
+  createdAt: Date | string;
+}
+
+export interface Bookmark {
+  id: string;
+  itemId: string;
+  itemType: 'guide' | 'insight' | 'experiment' | 'routine' | 'cycle' | 'reflection';
+  title: string;
+  reason?: string;
+  createdAt: Date | string;
+}
+
+export interface SmallWin {
+  id: string;
+  date: Date | string;
+  description: string;
+  category?: 'self-care' | 'work' | 'social' | 'regulation' | 'other';
+}
+
+export interface ReflectionPrompt {
+  id: string;
+  text: string;
+  category: 'weekly' | 'pattern' | 'growth' | 'gratitude';
+  isBuiltIn: boolean;
+}
+
+export function useDeepReflection() {
+  const [weeklyLearnings, setWeeklyLearnings] = useLocalStorage<WeeklyLearning[]>('life-lab-weekly-learnings', []);
+  const [bookmarks, setBookmarks] = useLocalStorage<Bookmark[]>('life-lab-bookmarks', []);
+  const [smallWins, setSmallWins] = useLocalStorage<SmallWin[]>('life-lab-small-wins', []);
+  const [comeBackLater, setComeBackLater] = useLocalStorage<string[]>('life-lab-come-back-later', []);
+
+  const addWeeklyLearning = (learning: Omit<WeeklyLearning, 'id' | 'createdAt'>) => {
+    const entry: WeeklyLearning = { ...learning, id: nanoid(), createdAt: new Date().toISOString() };
+    setWeeklyLearnings([...weeklyLearnings, entry]);
+    return entry.id;
+  };
+
+  const updateWeeklyLearning = (id: string, updates: Partial<WeeklyLearning>) => {
+    setWeeklyLearnings(weeklyLearnings.map(w => w.id === id ? { ...w, ...updates } : w));
+  };
+
+  const addBookmark = (itemId: string, itemType: Bookmark['itemType'], title: string, reason?: string) => {
+    if (bookmarks.some(b => b.itemId === itemId && b.itemType === itemType)) return null;
+    const bookmark: Bookmark = { id: nanoid(), itemId, itemType, title, reason, createdAt: new Date().toISOString() };
+    setBookmarks([...bookmarks, bookmark]);
+    return bookmark.id;
+  };
+
+  const removeBookmark = (itemId: string, itemType: Bookmark['itemType']) => {
+    setBookmarks(bookmarks.filter(b => !(b.itemId === itemId && b.itemType === itemType)));
+  };
+
+  const isBookmarked = (itemId: string, itemType: Bookmark['itemType']): boolean => {
+    return bookmarks.some(b => b.itemId === itemId && b.itemType === itemType);
+  };
+
+  const addSmallWin = (description: string, category?: SmallWin['category']) => {
+    const win: SmallWin = { id: nanoid(), date: new Date().toISOString(), description, category };
+    setSmallWins([...smallWins, win]);
+    return win.id;
+  };
+
+  const deleteSmallWin = (id: string) => {
+    setSmallWins(smallWins.filter(w => w.id !== id));
+  };
+
+  const markComeBackLater = (itemId: string) => {
+    if (!comeBackLater.includes(itemId)) {
+      setComeBackLater([...comeBackLater, itemId]);
+    }
+  };
+
+  const removeComeBackLater = (itemId: string) => {
+    setComeBackLater(comeBackLater.filter(id => id !== itemId));
+  };
+
+  const getThisWeeksLearning = (): WeeklyLearning | null => {
+    const now = new Date();
+    const weekStart = new Date(now);
+    weekStart.setDate(now.getDate() - now.getDay());
+    weekStart.setHours(0, 0, 0, 0);
+    return weeklyLearnings.find(w => {
+      const wStart = new Date(w.weekStart);
+      return wStart.getTime() >= weekStart.getTime();
+    }) || null;
+  };
+
+  const getRecentSmallWins = (days: number = 7): SmallWin[] => {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    return smallWins.filter(w => new Date(w.date) >= cutoff);
+  };
+
+  const getDefaultPrompts = (): ReflectionPrompt[] => [
+    { id: '1', text: 'What helped me feel regulated this week?', category: 'weekly', isBuiltIn: true },
+    { id: '2', text: 'What patterns am I noticing in my energy?', category: 'pattern', isBuiltIn: true },
+    { id: '3', text: 'What small win am I proud of?', category: 'gratitude', isBuiltIn: true },
+    { id: '4', text: 'What drained me that I want to be mindful of?', category: 'weekly', isBuiltIn: true },
+    { id: '5', text: 'What do I want to remember for next time?', category: 'growth', isBuiltIn: true },
+  ];
+
+  return {
+    weeklyLearnings,
+    bookmarks,
+    smallWins,
+    comeBackLater,
+    thisWeeksLearning: getThisWeeksLearning(),
+    recentSmallWins: getRecentSmallWins(),
+    defaultPrompts: getDefaultPrompts(),
+    addWeeklyLearning,
+    updateWeeklyLearning,
+    addBookmark,
+    removeBookmark,
+    isBookmarked,
+    addSmallWin,
+    deleteSmallWin,
+    markComeBackLater,
+    removeComeBackLater,
+  };
+}
+
+// ============================================================================
+// VERSION 49: INTERNAL ECOSYSTEM LINKING
+// ============================================================================
+
+export interface CrossLink {
+  id: string;
+  sourceId: string;
+  sourceType: 'guide' | 'routine' | 'experiment' | 'cycle' | 'insight' | 'manual-section';
+  targetId: string;
+  targetType: 'guide' | 'routine' | 'experiment' | 'cycle' | 'insight' | 'manual-section';
+  relationship: 'related' | 'suggested' | 'prerequisite' | 'follow-up';
+  createdAt: Date | string;
+}
+
+export interface QuickAccessItem {
+  id: string;
+  itemId: string;
+  itemType: 'guide' | 'routine' | 'experiment' | 'page';
+  title: string;
+  icon?: string;
+  accessCount: number;
+  lastAccessed: Date | string;
+}
+
+export interface ContextualHint {
+  id: string;
+  triggerContext: 'low-energy' | 'high-stress' | 'morning' | 'evening' | 'returning' | 'shutdown-risk';
+  suggestedItemId: string;
+  suggestedItemType: 'guide' | 'routine' | 'support-card';
+  message: string;
+  dismissed: boolean;
+}
+
+export function useEcosystemLinking() {
+  const [crossLinks, setCrossLinks] = useLocalStorage<CrossLink[]>('life-lab-cross-links', []);
+  const [quickAccess, setQuickAccess] = useLocalStorage<QuickAccessItem[]>('life-lab-quick-access', []);
+  const [contextualHints, setContextualHints] = useLocalStorage<ContextualHint[]>('life-lab-contextual-hints', []);
+  const [enableRelatedSuggestions, setEnableRelatedSuggestions] = useLocalStorage<boolean>('life-lab-related-suggestions', true);
+  const [enableContextualHints, setEnableContextualHints] = useLocalStorage<boolean>('life-lab-enable-hints', true);
+
+  const addCrossLink = (
+    sourceId: string, sourceType: CrossLink['sourceType'],
+    targetId: string, targetType: CrossLink['targetType'],
+    relationship: CrossLink['relationship']
+  ) => {
+    const existing = crossLinks.find(l => 
+      l.sourceId === sourceId && l.targetId === targetId && l.sourceType === sourceType && l.targetType === targetType
+    );
+    if (existing) return null;
+    const link: CrossLink = { id: nanoid(), sourceId, sourceType, targetId, targetType, relationship, createdAt: new Date().toISOString() };
+    setCrossLinks([...crossLinks, link]);
+    return link.id;
+  };
+
+  const removeCrossLink = (id: string) => {
+    setCrossLinks(crossLinks.filter(l => l.id !== id));
+  };
+
+  const getRelatedItems = (itemId: string, itemType: CrossLink['sourceType']): CrossLink[] => {
+    return crossLinks.filter(l => 
+      (l.sourceId === itemId && l.sourceType === itemType) ||
+      (l.targetId === itemId && l.targetType === itemType)
+    );
+  };
+
+  const trackQuickAccess = (itemId: string, itemType: QuickAccessItem['itemType'], title: string, icon?: string) => {
+    const existing = quickAccess.find(q => q.itemId === itemId && q.itemType === itemType);
+    if (existing) {
+      setQuickAccess(quickAccess.map(q => 
+        q.id === existing.id 
+          ? { ...q, accessCount: q.accessCount + 1, lastAccessed: new Date().toISOString() }
+          : q
+      ));
+    } else {
+      const item: QuickAccessItem = { id: nanoid(), itemId, itemType, title, icon, accessCount: 1, lastAccessed: new Date().toISOString() };
+      setQuickAccess([...quickAccess, item]);
+    }
+  };
+
+  const removeFromQuickAccess = (itemId: string) => {
+    setQuickAccess(quickAccess.filter(q => q.itemId !== itemId));
+  };
+
+  const getFrequentlyUsed = (limit: number = 5): QuickAccessItem[] => {
+    return [...quickAccess].sort((a, b) => b.accessCount - a.accessCount).slice(0, limit);
+  };
+
+  const getRecentlyUsed = (limit: number = 5): QuickAccessItem[] => {
+    return [...quickAccess].sort((a, b) => 
+      new Date(b.lastAccessed).getTime() - new Date(a.lastAccessed).getTime()
+    ).slice(0, limit);
+  };
+
+  const addContextualHint = (
+    triggerContext: ContextualHint['triggerContext'],
+    suggestedItemId: string,
+    suggestedItemType: ContextualHint['suggestedItemType'],
+    message: string
+  ) => {
+    const hint: ContextualHint = { id: nanoid(), triggerContext, suggestedItemId, suggestedItemType, message, dismissed: false };
+    setContextualHints([...contextualHints, hint]);
+    return hint.id;
+  };
+
+  const dismissHint = (id: string) => {
+    setContextualHints(contextualHints.map(h => h.id === id ? { ...h, dismissed: true } : h));
+  };
+
+  const getActiveHints = (context: ContextualHint['triggerContext']): ContextualHint[] => {
+    if (!enableContextualHints) return [];
+    return contextualHints.filter(h => h.triggerContext === context && !h.dismissed);
+  };
+
+  const toggleRelatedSuggestions = () => setEnableRelatedSuggestions(!enableRelatedSuggestions);
+  const toggleContextualHints = () => setEnableContextualHints(!enableContextualHints);
+
+  return {
+    crossLinks,
+    quickAccess,
+    contextualHints,
+    enableRelatedSuggestions,
+    enableContextualHints,
+    frequentlyUsed: getFrequentlyUsed(),
+    recentlyUsed: getRecentlyUsed(),
+    addCrossLink,
+    removeCrossLink,
+    getRelatedItems,
+    trackQuickAccess,
+    removeFromQuickAccess,
+    getFrequentlyUsed,
+    getRecentlyUsed,
+    addContextualHint,
+    dismissHint,
+    getActiveHints,
+    toggleRelatedSuggestions,
+    toggleContextualHints,
+  };
+}
+
+// ============================================================================
+// VERSION 50: MATURITY, STABILITY & LONG-TERM EVOLUTION
+// ============================================================================
+
+export interface MigrationLog {
+  id: string;
+  fromVersion: string;
+  toVersion: string;
+  migratedAt: Date | string;
+  success: boolean;
+  changes: string[];
+  errors?: string[];
+}
+
+export interface DataIntegrityCheck {
+  id: string;
+  checkedAt: Date | string;
+  storageKeys: string[];
+  issues: { key: string; issue: string; resolved: boolean }[];
+  totalSize: number;
+}
+
+export interface ErrorLog {
+  id: string;
+  timestamp: Date | string;
+  component: string;
+  error: string;
+  stack?: string;
+  userContext?: string;
+  recovered: boolean;
+}
+
+export interface HealthStatus {
+  lastCheck: Date | string;
+  storageAvailable: boolean;
+  storageUsedMB: number;
+  storageLimitMB: number;
+  criticalDataIntact: boolean;
+  migrationsPending: boolean;
+  errorsInLastDay: number;
+}
+
+export function useAppStability() {
+  const [migrationLogs, setMigrationLogs] = useLocalStorage<MigrationLog[]>('life-lab-migration-logs', []);
+  const [integrityChecks, setIntegrityChecks] = useLocalStorage<DataIntegrityCheck[]>('life-lab-integrity-checks', []);
+  const [errorLogs, setErrorLogs] = useLocalStorage<ErrorLog[]>('life-lab-error-logs', []);
+  const [lastHealthCheck, setLastHealthCheck] = useLocalStorage<HealthStatus | null>('life-lab-health-status', null);
+
+  const logMigration = (fromVersion: string, toVersion: string, success: boolean, changes: string[], errors?: string[]) => {
+    const log: MigrationLog = { id: nanoid(), fromVersion, toVersion, migratedAt: new Date().toISOString(), success, changes, errors };
+    setMigrationLogs([...migrationLogs, log]);
+  };
+
+  const runIntegrityCheck = (): DataIntegrityCheck => {
+    const criticalKeys = [
+      'life-lab-manual', 'life-lab-cycles', 'life-lab-experiments',
+      'life-lab-protocols', 'life-lab-routines', 'life-lab-preferences'
+    ];
+    
+    const issues: DataIntegrityCheck['issues'] = [];
+    let totalSize = 0;
+
+    criticalKeys.forEach(key => {
+      try {
+        const data = localStorage.getItem(key);
+        if (data) {
+          totalSize += data.length;
+          JSON.parse(data);
+        }
+      } catch {
+        issues.push({ key, issue: 'Invalid JSON or corrupted data', resolved: false });
+      }
+    });
+
+    const check: DataIntegrityCheck = {
+      id: nanoid(),
+      checkedAt: new Date().toISOString(),
+      storageKeys: criticalKeys,
+      issues,
+      totalSize: Math.round(totalSize / 1024),
+    };
+
+    setIntegrityChecks([...integrityChecks.slice(-9), check]);
+    return check;
+  };
+
+  const logError = (component: string, error: string, stack?: string, userContext?: string) => {
+    const log: ErrorLog = { id: nanoid(), timestamp: new Date().toISOString(), component, error, stack, userContext, recovered: false };
+    setErrorLogs([...errorLogs.slice(-49), log]);
+    return log.id;
+  };
+
+  const markErrorRecovered = (id: string) => {
+    setErrorLogs(errorLogs.map(e => e.id === id ? { ...e, recovered: true } : e));
+  };
+
+  const getRecentErrors = (hours: number = 24): ErrorLog[] => {
+    const cutoff = new Date();
+    cutoff.setHours(cutoff.getHours() - hours);
+    return errorLogs.filter(e => new Date(e.timestamp) >= cutoff);
+  };
+
+  const runHealthCheck = (): HealthStatus => {
+    let storageUsed = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('life-lab')) {
+        const value = localStorage.getItem(key);
+        if (value) storageUsed += value.length;
+      }
+    }
+
+    const criticalDataIntact = ['life-lab-manual', 'life-lab-cycles', 'life-lab-preferences'].every(key => {
+      try {
+        const data = localStorage.getItem(key);
+        if (data) JSON.parse(data);
+        return true;
+      } catch { return false; }
+    });
+
+    const status: HealthStatus = {
+      lastCheck: new Date().toISOString(),
+      storageAvailable: typeof localStorage !== 'undefined',
+      storageUsedMB: Math.round(storageUsed / 1024 / 1024 * 100) / 100,
+      storageLimitMB: 5,
+      criticalDataIntact,
+      migrationsPending: false,
+      errorsInLastDay: getRecentErrors(24).length,
+    };
+
+    setLastHealthCheck(status);
+    return status;
+  };
+
+  const exportBackup = (): string => {
+    const backup: Record<string, unknown> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('life-lab')) {
+        try {
+          const value = localStorage.getItem(key);
+          if (value) backup[key] = JSON.parse(value);
+        } catch {
+          const value = localStorage.getItem(key);
+          if (value) backup[key] = value;
+        }
+      }
+    }
+    return JSON.stringify({ version: '50.0.0', exportedAt: new Date().toISOString(), data: backup }, null, 2);
+  };
+
+  const importBackup = (backupJson: string): { success: boolean; errors: string[] } => {
+    const errors: string[] = [];
+    try {
+      const backup = JSON.parse(backupJson);
+      if (!backup.data) {
+        return { success: false, errors: ['Invalid backup format'] };
+      }
+      
+      Object.entries(backup.data).forEach(([key, value]) => {
+        try {
+          localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+        } catch (e) {
+          errors.push(`Failed to restore ${key}`);
+        }
+      });
+
+      return { success: errors.length === 0, errors };
+    } catch {
+      return { success: false, errors: ['Failed to parse backup file'] };
+    }
+  };
+
+  const clearOldLogs = (olderThanDays: number = 30) => {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - olderThanDays);
+    setErrorLogs(errorLogs.filter(e => new Date(e.timestamp) >= cutoff));
+    setIntegrityChecks(integrityChecks.filter(c => new Date(c.checkedAt) >= cutoff));
+  };
+
+  return {
+    migrationLogs,
+    integrityChecks,
+    errorLogs,
+    healthStatus: lastHealthCheck,
+    recentErrors: getRecentErrors(),
+    logMigration,
+    runIntegrityCheck,
+    logError,
+    markErrorRecovered,
+    getRecentErrors,
+    runHealthCheck,
+    exportBackup,
+    importBackup,
+    clearOldLogs,
+  };
+}

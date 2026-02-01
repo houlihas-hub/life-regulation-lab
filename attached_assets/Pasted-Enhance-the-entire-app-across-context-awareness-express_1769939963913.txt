@@ -1,0 +1,126 @@
+Enhance the entire app across context‑awareness, expression options, reflective depth, internal ecosystem linking, and long‑term stability. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+---
+
+v46 — Context‑Aware Flow Refinement
+
+Add gentle, optional context‑aware behaviours that remain fully local and private:
+
+• optional “energy‑aware” pacing adjustments
+• optional “time‑of‑day” tone shifts (morning, afternoon, evening)
+• optional “returning after overwhelm” soft‑start messages
+• optional “you paused here last time” banners
+• optional “continue where you left off” prompts
+• optional “slow mode” for low‑capacity moments
+• optional “I need a gentler version” toggle
+
+
+All context awareness must be device‑side only.
+No tracking, no cloud, no accounts.
+
+---
+
+v47 — Multi‑Modal Expression Layer
+
+Add optional, simple expression modes to support different communication styles:
+
+• mood sliders
+• colour‑based check‑ins
+• symbol‑based check‑ins
+• one‑tap “state markers”
+• optional voice‑to‑text notes (local only)
+• optional “I can’t type right now” simplified input
+• optional “minimal input mode” for shutdown/freeze states
+
+
+These must be optional and non‑intrusive.
+Do not change existing input methods.
+
+---
+
+v48 — Deep Reflection & Meaning‑Making Layer
+
+Add gentle, optional reflective tools that help users understand themselves over time:
+
+• optional “What I learned this week” prompts
+• optional “Patterns I’m noticing” summaries
+• optional “Things that helped” lists
+• optional “Things that drained me” lists
+• optional “What I want to remember” space
+• optional “Small wins” tracker
+• optional “I want to come back to this later” markers
+
+
+All reflection must be user‑led, non‑clinical, and pressure‑free.
+
+---
+
+v49 — Internal Ecosystem Linking (Local‑Only)
+
+Strengthen the internal cohesion of the app without adding new modules:
+
+• cross‑screen linking (e.g., guides linking to patterns)
+• optional “related guides” suggestions
+• optional “related regulation steps”
+• optional “this might help right now” hints
+• optional “jump to support card” shortcuts
+• optional “save this for later” bookmarks
+• optional “quick access” panel for frequently used items
+
+
+Everything must remain inside the app.
+No external integrations.
+
+---
+
+v50 — Maturity, Stability & Long‑Term Evolution
+
+Prepare the app for long‑term growth and multi‑year updates:
+
+• strengthen version migration safety
+• improve data resilience
+• refine fallback UI for rare errors
+• improve crash‑safe startup
+• reduce internal technical debt
+• improve modularity for future features
+• refine internal naming consistency
+• ensure long‑term maintainability
+• ensure the app remains stable for years of updates
+
+
+Do not change any existing data structures unless required for stability.
+
+---
+
+Global Requirements
+
+Across v46–50:
+
+• maintain ND‑friendly tone
+• maintain emotional safety
+• maintain simplicity
+• maintain calm pacing
+• maintain non‑clinical language
+• maintain local‑only privacy
+• maintain predictable navigation
+• maintain user choice at every step
+
+
+---
+
+Stability Requirements
+
+Do not modify:
+
+• navigation
+• sidebar structure
+• routes
+• data models
+• background wrapper
+• motion system
+• supportive message engine logic
+• any existing components
+• any existing features
+
+
+Only enrich, expand, and refine

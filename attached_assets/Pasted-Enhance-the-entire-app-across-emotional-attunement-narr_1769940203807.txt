@@ -1,0 +1,124 @@
+Enhance the entire app across emotional attunement, narrative meaning‑making, ND‑friendly rhythms, internal ecosystem coherence, and companion identity. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+---
+
+v51 — Emotional Context & Attunement Layer
+
+Add gentle, optional emotional‑context awareness that remains fully local and private:
+
+• tone‑aware supportive messages
+• softer responses when user input suggests overwhelm
+• more energising responses when input suggests low energy
+• optional “emotional temperature” sensing (based on user input style only)
+• optional “slow start” mode after difficult entries
+• optional “I’m here with you” grounding lines
+• optional “take a moment before continuing” prompts
+
+
+All emotional attunement must be optional, non‑clinical, and device‑side only.
+
+---
+
+v52 — Narrative & Meaning‑Building Layer
+
+Add gentle, optional narrative tools that help users build continuity and meaning:
+
+• optional “my story this month” summaries
+• optional “themes I’m noticing” reflections
+• optional “what mattered to me this week” prompts
+• optional “threads I want to follow” markers
+• optional “things I want to grow into” space
+• optional “moments that stayed with me” section
+
+
+All narrative tools must be pressure‑free and user‑led.
+
+---
+
+v53 — Rituals, Routines & Rhythms Layer
+
+Add optional ND‑friendly rhythms that support stability without rigidity:
+
+• optional morning grounding
+• optional evening decompression
+• optional “transition moments” (after work, after social events, before bed)
+• optional “reset rituals” for overwhelm
+• optional “micro‑rituals” (30‑second grounding steps)
+• optional “I need a tiny step” mode
+• optional “I can’t do a full guide right now” simplified flow
+
+
+All rhythms must be optional, flexible, and non‑prescriptive.
+
+---
+
+v54 — Cross‑App Coherence & Flow Intelligence
+
+Strengthen the internal cohesion of the app without adding new modules:
+
+• smarter cross‑links between screens
+• optional “you might want this next” suggestions
+• optional “continue this thread” prompts
+• optional “related reflections”
+• optional “related guides”
+• optional “related patterns”
+• optional “jump to support card” shortcuts
+• optional “save this for later” bookmarks
+
+
+Everything must remain local and private.
+No external integrations.
+
+---
+
+v55 — Companion Identity & Emotional Consistency
+
+Give the app a gentle, consistent emotional identity — not a personality, not a character, but a steady presence:
+
+• consistent tone across all modules
+• consistent emotional pacing
+• consistent supportive language
+• consistent micro‑interactions
+• consistent visual cues
+• consistent “I’m here with you” energy
+• consistent ND‑friendly framing
+• consistent grounding across flows
+
+
+This identity must remain subtle, non‑clinical, and user‑centred.
+
+---
+
+Global Requirements
+
+Across v51–55:
+
+• maintain ND‑friendly tone
+• maintain emotional safety
+• maintain simplicity
+• maintain calm pacing
+• maintain non‑clinical language
+• maintain local‑only privacy
+• maintain predictable navigation
+• maintain user choice at every step
+• maintain gentle, non‑directive guidance
+
+
+---
+
+Stability Requirements
+
+Do not modify:
+
+• navigation
+• sidebar structure
+• routes
+• data models
+• background wrapper
+• motion system
+• supportive message engine logic
+• any existing components
+• any existing features
+
+
+Only enrich, expand, and refine.
