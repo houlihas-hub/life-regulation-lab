@@ -1,6 +1,6 @@
-const CACHE_NAME = 'life-lab-v10';
-const STATIC_CACHE = 'life-lab-static-v10';
-const DYNAMIC_CACHE = 'life-lab-dynamic-v10';
+const CACHE_NAME = 'life-lab-v11';
+const STATIC_CACHE = 'life-lab-static-v11';
+const DYNAMIC_CACHE = 'life-lab-dynamic-v11';
 
 const STATIC_ASSETS = [
   '/',
@@ -218,6 +218,14 @@ self.addEventListener('message', (event) => {
         if (name.startsWith('life-lab-')) {
           caches.delete(name);
         }
+      });
+    });
+  }
+
+  if (event.data && event.data.type === 'UNREGISTER') {
+    self.registration.unregister().then(() => {
+      caches.keys().then((names) => {
+        names.forEach((name) => caches.delete(name));
       });
     });
   }
