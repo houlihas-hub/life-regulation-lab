@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -25,6 +25,13 @@ export default function Settings() {
   const { enableFlowSuggestions, toggleFlowSuggestions } = useFlowIntelligence();
   const { enableRelatedSuggestions, enableContextualHints, toggleRelatedSuggestions, toggleContextualHints } = useEcosystemLinking();
   const { healthStatus, runHealthCheck } = useAppStability();
+  
+  // v56-v60 hooks
+  const { settings: sensorySettings, updateSettings: updateSensorySettings } = useSensoryIntelligence();
+  const { enableGrowthTracking, setEnableGrowthTracking } = useLongArcGrowth();
+  const { settings: guidanceSettings, updateSettings: updateGuidanceSettings } = useAdaptiveGuidance();
+  const { enableWisdomInsights, setEnableWisdomInsights } = useInternalWisdom();
+  const { health: resilienceHealth, autoRepairEnabled, setAutoRepairEnabled, performHealthCheck, createBackup } = useAppResilience();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -655,6 +662,344 @@ export default function Settings() {
                 onCheckedChange={() => { toggleContextualHints(); showMessage('settings_save'); }}
                 data-testid="switch-hints"
               />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v56: Sensory Intelligence */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Eye className="w-5 h-5 text-primary" />
+              Sensory Support
+            </CardTitle>
+            <CardDescription>Gentle adjustments for different sensory needs.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <VolumeX className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Low Sensory Mode</Label>
+                  <p className="text-xs text-muted-foreground">Simplifies visuals and reduces stimulation</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.lowSensoryMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ lowSensoryMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-low-sensory"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Palette className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Soft Colour Mode</Label>
+                  <p className="text-xs text-muted-foreground">Reduces colour intensity for overstimulation</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.softColourMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ softColourMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-soft-colour"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Volume2 className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Quiet UI</Label>
+                  <p className="text-xs text-muted-foreground">Minimal interface for shutdown/freeze states</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.quietUI}
+                onCheckedChange={(checked) => { updateSensorySettings({ quietUI: checked }); showMessage('settings_save'); }}
+                data-testid="switch-quiet-ui"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Glasses className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>High Clarity Mode</Label>
+                  <p className="text-xs text-muted-foreground">Enhanced contrast for foggy or low-focus days</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.highClarityMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ highClarityMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-high-clarity"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Fewer Words</Label>
+                  <p className="text-xs text-muted-foreground">"I need fewer words right now"</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.fewerWordsMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ fewerWordsMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-fewer-words"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>More Guidance</Label>
+                  <p className="text-xs text-muted-foreground">"I need more guidance right now"</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.moreGuidanceMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ moreGuidanceMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-more-guidance"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Focus className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Minimal Interface</Label>
+                  <p className="text-xs text-muted-foreground">Extreme simplification for overwhelm</p>
+                </div>
+              </div>
+              <Switch
+                checked={sensorySettings.minimalInterfaceMode}
+                onCheckedChange={(checked) => { updateSensorySettings({ minimalInterfaceMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-minimal-interface"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v57: Long-Arc Growth */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-primary" />
+              Growth & Progression
+            </CardTitle>
+            <CardDescription>Optional long-term growth scaffolding without pressure.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Growth Tracking</Label>
+                  <p className="text-xs text-muted-foreground">Track themes you're growing into, what's becoming easier</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableGrowthTracking}
+                onCheckedChange={(checked) => { setEnableGrowthTracking(checked); showMessage('settings_save'); }}
+                data-testid="switch-growth-tracking"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v58: Adaptive Guidance */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Compass className="w-5 h-5 text-primary" />
+              Adaptive Guidance
+            </CardTitle>
+            <CardDescription>Guidance that matches your current capacity.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Timer className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>30 Seconds Mode</Label>
+                  <p className="text-xs text-muted-foreground">"I only have 30 seconds"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.thirtySecondsMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ thirtySecondsMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-thirty-seconds"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <ListChecks className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>One Step Mode</Label>
+                  <p className="text-xs text-muted-foreground">"I can do one step"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.oneStepMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ oneStepMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-one-step"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Zap className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Simplest Version</Label>
+                  <p className="text-xs text-muted-foreground">"Give me the simplest version"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.simplestVersionMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ simplestVersionMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-simplest"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Full Version</Label>
+                  <p className="text-xs text-muted-foreground">"Give me the full version"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.fullVersionMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ fullVersionMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-full-version"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <HeartHandshake className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Softer Approach</Label>
+                  <p className="text-xs text-muted-foreground">"I need a softer approach"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.softerApproachMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ softerApproachMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-softer-approach"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <ListChecks className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>More Structure</Label>
+                  <p className="text-xs text-muted-foreground">"I need more structure today"</p>
+                </div>
+              </div>
+              <Switch
+                checked={guidanceSettings.moreStructureMode}
+                onCheckedChange={(checked) => { updateGuidanceSettings({ moreStructureMode: checked }); showMessage('settings_save'); }}
+                data-testid="switch-more-structure"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v59: Internal Wisdom */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Brain className="w-5 h-5 text-primary" />
+              Internal Wisdom
+            </CardTitle>
+            <CardDescription>Insights from your patterns and history.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Lightbulb className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Wisdom Insights</Label>
+                  <p className="text-xs text-muted-foreground">Insights from past entries, returning themes, things that help</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableWisdomInsights}
+                onCheckedChange={(checked) => { setEnableWisdomInsights(checked); showMessage('settings_save'); }}
+                data-testid="switch-wisdom-insights"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v60: App Resilience */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Wrench className="w-5 h-5 text-primary" />
+              App Health & Resilience
+            </CardTitle>
+            <CardDescription>System maintenance and data safety.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Activity className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>System Status</Label>
+                  <p className="text-xs text-muted-foreground">
+                    {resilienceHealth.dataIntegrity === 'healthy' ? 'Everything is working well' : 
+                     resilienceHealth.dataIntegrity === 'warning' ? 'Some items need attention' : 
+                     'Please run a health check'}
+                  </p>
+                </div>
+              </div>
+              <div className={`system-health-indicator ${resilienceHealth.dataIntegrity}`}>
+                <span className="system-health-dot" />
+                {resilienceHealth.dataIntegrity}
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Wrench className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Auto-Repair</Label>
+                  <p className="text-xs text-muted-foreground">Automatically fix minor issues</p>
+                </div>
+              </div>
+              <Switch
+                checked={autoRepairEnabled}
+                onCheckedChange={(checked) => { setAutoRepairEnabled(checked); showMessage('settings_save'); }}
+                data-testid="switch-auto-repair"
+              />
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              <Button 
+                variant="outline" 
+                onClick={() => { performHealthCheck(); showMessage('settings_save'); }}
+                className="gap-2"
+                data-testid="button-health-check"
+              >
+                <Activity className="w-4 h-4" />
+                Run Health Check
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  const backup = createBackup();
+                  const blob = new Blob([backup], { type: 'application/json' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `life-lab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                  showMessage('settings_save');
+                }}
+                className="gap-2"
+                data-testid="button-create-backup"
+              >
+                <Save className="w-4 h-4" />
+                Create Backup
+              </Button>
             </div>
           </CardContent>
         </Card>

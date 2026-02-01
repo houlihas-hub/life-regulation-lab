@@ -2309,3 +2309,434 @@ input[type="range"]::-webkit-slider-runnable-track {
   50% { transform: translateX(100%); }
   100% { transform: translateX(-100%); }
 }
+
+/* ============================================================================
+   v56: SENSORY INTELLIGENCE & ENVIRONMENT-AWARE SUPPORT
+   ============================================================================ */
+
+/* Low sensory mode - reduces visual complexity */
+.sensory-low {
+  --animation-duration: 0.5s;
+  --transition-timing: ease-out;
+}
+
+.sensory-low * {
+  animation-duration: 0.1s !important;
+  transition-duration: 0.1s !important;
+}
+
+.sensory-low .decorative,
+.sensory-low .gradient-accent,
+.sensory-low .pattern-background {
+  opacity: 0.3;
+}
+
+/* Soft colour mode - reduces saturation for overstimulation */
+.sensory-soft-colours {
+  filter: saturate(0.6) brightness(1.02);
+}
+
+.sensory-soft-colours .text-primary,
+.sensory-soft-colours .bg-primary {
+  filter: saturate(0.7);
+}
+
+/* Quiet UI - minimal interface for shutdown/freeze states */
+.sensory-quiet {
+  --spacing-scale: 1.3;
+}
+
+.sensory-quiet .sidebar,
+.sensory-quiet .secondary-content,
+.sensory-quiet .nav-extras {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.sensory-quiet .primary-content {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+/* High clarity mode - enhanced contrast for foggy days */
+.sensory-high-clarity {
+  --foreground: 215 30% 12%;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.sensory-high-clarity .text-muted-foreground {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* Minimal interface mode - extreme simplification */
+.sensory-minimal .card-decorative,
+.sensory-minimal .badge-info,
+.sensory-minimal .hint-text,
+.sensory-minimal .secondary-action {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sensory-minimal .card {
+  box-shadow: none;
+  border-width: 1px;
+}
+
+/* Content length indicators */
+.content-minimal .extended-content,
+.content-minimal .detailed-description {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content-detailed .brief-content {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   v57: LONG-ARC GROWTH & GENTLE PROGRESSION
+   ============================================================================ */
+
+/* Growth theme card */
+.growth-theme-card {
+  border-left: 3px solid hsl(var(--primary) / 0.4);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.growth-theme-card:hover {
+  border-left-color: hsl(var(--primary) / 0.7);
+}
+
+/* Progression marker styles */
+.progression-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  background: hsl(var(--muted));
+}
+
+.progression-marker.becoming-easier {
+  background: hsl(145 50% 92%);
+  color: hsl(145 50% 30%);
+}
+
+.progression-marker.still-hard {
+  background: hsl(30 50% 92%);
+  color: hsl(30 50% 35%);
+}
+
+.progression-marker.slowly-learning {
+  background: hsl(200 50% 92%);
+  color: hsl(200 50% 30%);
+}
+
+.progression-marker.remember-later {
+  background: hsl(270 40% 92%);
+  color: hsl(270 40% 35%);
+}
+
+/* Long-arc reflection styling */
+.long-arc-reflection {
+  position: relative;
+  padding: 1rem 1.25rem;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.long-arc-reflection::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(to bottom, hsl(var(--primary) / 0.3), transparent);
+  border-radius: 3px;
+}
+
+/* ============================================================================
+   v58: ADAPTIVE GUIDANCE & CHOICE ARCHITECTURE
+   ============================================================================ */
+
+/* Three paths selector */
+.three-paths-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.path-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.path-option:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--muted) / 0.3);
+}
+
+.path-option.selected {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+
+.path-option .path-label {
+  font-weight: 500;
+}
+
+.path-option .path-duration {
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Quick mode indicators */
+.quick-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  border-radius: 9999px;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.quick-mode-badge.thirty-seconds { background: hsl(40 70% 92%); color: hsl(40 70% 30%); }
+.quick-mode-badge.one-step { background: hsl(200 60% 92%); color: hsl(200 60% 30%); }
+.quick-mode-badge.softer { background: hsl(280 40% 92%); color: hsl(280 40% 35%); }
+.quick-mode-badge.structured { background: hsl(170 50% 92%); color: hsl(170 50% 30%); }
+
+/* ============================================================================
+   v59: INTERNAL WISDOM & KNOWLEDGE INTEGRATION
+   ============================================================================ */
+
+/* Wisdom insight card */
+.wisdom-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: hsl(var(--muted) / 0.4);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+.wisdom-insight-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+}
+
+.wisdom-insight-content {
+  flex: 1;
+}
+
+.wisdom-insight-frequency {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.25rem;
+}
+
+/* Personal library item */
+.library-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.library-item-title {
+  font-weight: 500;
+}
+
+.library-item-usage {
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.library-item.grounding { border-left: 3px solid hsl(145 50% 50%); }
+.library-item.stabilising { border-left: 3px solid hsl(200 50% 50%); }
+.library-item.strength { border-left: 3px solid hsl(35 70% 55%); }
+
+/* Returning themes indicator */
+.returning-theme {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.returning-theme::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.3);
+  animation: theme-pulse 2s ease-in-out infinite;
+}
+
+@keyframes theme-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* ============================================================================
+   v60: SELF-MAINTENANCE, RESILIENCE & FUTURE EVOLUTION
+   ============================================================================ */
+
+/* System health indicator */
+.system-health-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+
+.system-health-indicator.healthy {
+  background: hsl(145 50% 92%);
+  color: hsl(145 50% 30%);
+}
+
+.system-health-indicator.warning {
+  background: hsl(40 70% 92%);
+  color: hsl(40 70% 30%);
+}
+
+.system-health-indicator.critical {
+  background: hsl(0 60% 92%);
+  color: hsl(0 60% 35%);
+}
+
+.system-health-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.system-health-indicator.healthy .system-health-dot { background: hsl(145 60% 45%); }
+.system-health-indicator.warning .system-health-dot { background: hsl(40 80% 50%); animation: health-blink 1.5s ease-in-out infinite; }
+.system-health-indicator.critical .system-health-dot { background: hsl(0 70% 50%); animation: health-blink 0.8s ease-in-out infinite; }
+
+@keyframes health-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Resilience log entry */
+.resilience-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+  font-size: 0.8rem;
+}
+
+.resilience-log-entry:last-child {
+  border-bottom: none;
+}
+
+.resilience-log-type {
+  flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.resilience-log-type.error { background: hsl(0 60% 92%); color: hsl(0 60% 40%); }
+.resilience-log-type.recovery { background: hsl(145 50% 92%); color: hsl(145 50% 35%); }
+.resilience-log-type.migration { background: hsl(200 50% 92%); color: hsl(200 50% 35%); }
+.resilience-log-type.audit { background: hsl(270 40% 92%); color: hsl(270 40% 40%); }
+.resilience-log-type.fallback { background: hsl(40 60% 92%); color: hsl(40 60% 35%); }
+
+.resilience-log-message {
+  flex: 1;
+  color: hsl(var(--foreground));
+}
+
+.resilience-log-timestamp {
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Backup/restore button styling */
+.backup-restore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px dashed hsl(var(--border));
+  border-radius: var(--radius);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.backup-restore-btn:hover {
+  border-style: solid;
+  border-color: hsl(var(--primary) / 0.5);
+  color: hsl(var(--foreground));
+}
+
+/* Safe mode indicator */
+.safe-mode-active {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.08);
+  z-index: 50;
+}
+
+/* Auto-repair progress */
+.auto-repair-progress {
+  width: 100%;
+  height: 4px;
+  background: hsl(var(--muted));
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.auto-repair-progress-bar {
+  height: 100%;
+  background: hsl(var(--primary));
+  transition: width 0.3s ease;
+}

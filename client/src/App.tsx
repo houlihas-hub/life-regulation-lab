@@ -16,6 +16,7 @@ import { registerAllWidgets } from "@/lib/register-widgets";
 import { runMigrations } from "@/lib/data-migration";
 import lrlLogo from "@/assets/lrl-logo.jpeg";
 import { MicroMessageProvider, useShowMessageOnReturn } from "@/components/ui/micro-message";
+import { useSensoryIntelligence } from "@/hooks/use-data";
 
 // Run data migrations on app load (before any data access)
 runMigrations();
@@ -174,14 +175,17 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
 function AppContentInner() {
   useShowMessageOnReturn();
+  const { getSensoryClasses } = useSensoryIntelligence();
   
   const sidebarStyle = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3.5rem",
   };
 
+  const sensoryClasses = getSensoryClasses();
+
   return (
-    <div className="min-h-screen w-full bg-background">
+    <div className={`min-h-screen w-full bg-background ${sensoryClasses}`.trim()}>
       <SidebarProvider style={sidebarStyle as React.CSSProperties}>
         <div className="flex h-screen w-full" style={{ position: "static" }}>
           <SidebarInset className="flex flex-col min-w-0 w-full" style={{ position: "static", overflow: "visible" }}>

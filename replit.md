@@ -170,6 +170,48 @@ A comprehensive enhancement pass covering emotional attunement, narrative meanin
 - Consistent tone across all modules
 - Visual cues and micro-interactions
 
+### v56-v60 Enhancement Pass (Feb 2026)
+A comprehensive enhancement pass covering sensory awareness, long-arc growth, adaptive guidance, internal wisdom, and resilience:
+
+**v56: Sensory Intelligence & Environment-Aware Support** (`useSensoryIntelligence` hook)
+- Optional low sensory mode (simplifies visuals, reduces stimulation)
+- Optional soft colour mode (reduces colour intensity for overstimulation)
+- Optional quiet UI (minimal interface for shutdown/freeze states)
+- Optional high clarity mode (enhanced contrast for foggy days)
+- Optional "fewer words" / "more guidance" toggles
+- Optional minimal interface mode for overwhelm
+
+**v57: Long-Arc Growth & Gentle Progression** (`useLongArcGrowth` hook)
+- Themes I'm growing into
+- Long-arc reflections
+- Gentle progression markers
+- Things slowly learning about myself
+- What's becoming easier / what still feels hard
+- "Remember this later" markers
+
+**v58: Adaptive Guidance & Choice Architecture** (`useAdaptiveGuidance` hook)
+- Three paths suggestions (short / medium / deep)
+- 30 seconds mode / one step mode
+- Simplest version / full version toggles
+- Softer approach / more structure options
+
+**v59: Internal Wisdom & Knowledge Integration** (`useInternalWisdom` hook)
+- Insights from past entries
+- Themes that keep returning
+- Things that help most often
+- Cross-module pattern recognition
+- Personal grounding library
+- Most stabilising steps / recurring strengths
+
+**v60: Self-Maintenance, Resilience & Future Evolution** (`useAppResilience` hook)
+- Improved self-repair behaviours
+- Stronger fallback systems
+- Safer error boundaries
+- More resilient data handling
+- Smoother update migrations
+- Data integrity checks and health monitoring
+- Backup/restore functionality
+
 ## External Dependencies
 - **React**: Frontend JavaScript library.
 - **TypeScript**: Typed superset of JavaScript.

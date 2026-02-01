@@ -1,0 +1,123 @@
+Enhance the entire app across identity understanding, transitions, renewal, internal integration, and long‑arc companion presence. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+---
+
+v66 — Identity, Roles & Self‑Understanding Layer
+
+Add gentle, optional identity‑awareness tools that remain fully local and private:
+
+• optional “parts of me that show up” reflections
+• optional “roles I move through” prompts
+• optional “versions of me across contexts”
+• optional “how I shift through the day”
+• optional “what feels true for me right now”
+• optional “my inner landscape” (user‑defined, non‑clinical)
+• optional “how different states feel in my body”
+
+
+All identity tools must be optional, non‑directive, and ND‑friendly.
+
+---
+
+v67 — Transitions, Thresholds & Life Shifts Layer
+
+Support the user through transitions — small or significant:
+
+• optional “before I transition…” grounding
+• optional “after I transition…” decompression
+• optional “I’m between things” mode
+• optional “I’m shifting roles right now” support
+• optional “I’m entering a new phase” reflections
+• optional “I’m leaving something behind” prompts
+• optional “I need a moment before I switch contexts”
+
+
+All transition tools must be gentle, flexible, and user‑led.
+
+---
+
+v68 — Renewal, Recovery & Re‑Emergence Layer
+
+Support the user in moments of renewal — after burnout, shutdown, overwhelm, or long pauses:
+
+• optional “coming back gently” mode
+• optional “I’m re‑emerging” prompts
+• optional “I’m rebuilding capacity” reflections
+• optional “I’m finding my footing again” steps
+• optional “I’m reconnecting with myself” guidance
+• optional “I’m ready for a small restart” rituals
+• optional “I’m returning after a long break” soft‑start
+
+
+All renewal tools must be pressure‑free and shame‑free.
+
+---
+
+v69 — Deep Integration & Cross‑Life Coherence Layer
+
+Help the user integrate insights across time, roles, and states — still private, still offline:
+
+• optional “how my patterns connect”
+• optional “how my strengths repeat across contexts”
+• optional “what stays true across seasons”
+• optional “what shifts depending on capacity”
+• optional “my through‑line” (user‑defined)
+• optional “my anchors” (what holds steady)
+• optional “my recurring themes across modules”
+
+
+All integration tools must be optional and user‑defined.
+
+---
+
+v70 — Deep Companion Continuity Layer
+
+Give the app a quiet, steady, emotionally coherent presence across long arcs of life:
+
+• consistent emotional continuity across weeks and months
+• deeper warmth in long‑arc reflections
+• more grounded presence in transitions
+• more attuned pacing across states
+• a sense of “I’m with you across your seasons, shifts, and returns”
+• consistent ND‑friendly framing
+• consistent grounding across flows
+• a stable, gentle companion identity
+
+
+This presence must remain subtle, non‑clinical, and user‑centred.
+
+---
+
+Global Requirements
+
+Across v66–70:
+
+• maintain ND‑friendly tone
+• maintain emotional safety
+• maintain simplicity
+• maintain calm pacing
+• maintain non‑clinical language
+• maintain local‑only privacy
+• maintain predictable navigation
+• maintain user choice at every step
+• maintain gentle, non‑directive guidance
+
+
+---
+
+Stability Requirements
+
+Do not modify:
+
+• navigation
+• sidebar structure
+• routes
+• data models
+• background wrapper
+• motion system
+• supportive message engine logic
+• any existing components
+• any existing features
+
+
+Only enrich, expand, and refine

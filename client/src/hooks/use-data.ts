@@ -6498,3 +6498,531 @@ export function useCompanionIdentity() {
     getCompanionMessages,
   };
 }
+
+// ============================================================================
+// v56: Sensory Intelligence & Environment-Aware Support
+// ============================================================================
+
+interface SensorySettings {
+  lowSensoryMode: boolean;
+  softColourMode: boolean;
+  quietUI: boolean;
+  highClarityMode: boolean;
+  fewerWordsMode: boolean;
+  moreGuidanceMode: boolean;
+  minimalInterfaceMode: boolean;
+}
+
+export function useSensoryIntelligence() {
+  const [settings, setSettings] = useLocalStorage<SensorySettings>('life-lab-sensory-settings', {
+    lowSensoryMode: false,
+    softColourMode: false,
+    quietUI: false,
+    highClarityMode: false,
+    fewerWordsMode: false,
+    moreGuidanceMode: false,
+    minimalInterfaceMode: false,
+  });
+
+  const updateSettings = (updates: Partial<SensorySettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  const getSensoryClasses = (): string => {
+    const classes: string[] = [];
+    if (settings.lowSensoryMode) classes.push('sensory-low');
+    if (settings.softColourMode) classes.push('sensory-soft-colours');
+    if (settings.quietUI) classes.push('sensory-quiet');
+    if (settings.highClarityMode) classes.push('sensory-high-clarity');
+    if (settings.minimalInterfaceMode) classes.push('sensory-minimal');
+    return classes.join(' ');
+  };
+
+  const getContentLength = (): 'minimal' | 'standard' | 'detailed' => {
+    if (settings.fewerWordsMode) return 'minimal';
+    if (settings.moreGuidanceMode) return 'detailed';
+    return 'standard';
+  };
+
+  return {
+    settings,
+    updateSettings,
+    getSensoryClasses,
+    getContentLength,
+    isLowSensory: settings.lowSensoryMode,
+    isSoftColour: settings.softColourMode,
+    isQuietUI: settings.quietUI,
+    isHighClarity: settings.highClarityMode,
+    isFewerWords: settings.fewerWordsMode,
+    isMoreGuidance: settings.moreGuidanceMode,
+    isMinimalInterface: settings.minimalInterfaceMode,
+  };
+}
+
+// ============================================================================
+// v57: Long-Arc Growth & Gentle Progression
+// ============================================================================
+
+interface GrowthTheme {
+  id: string;
+  title: string;
+  description: string;
+  createdAt: string;
+  lastReflectedAt: string | null;
+}
+
+interface LongArcReflection {
+  id: string;
+  content: string;
+  theme: string | null;
+  createdAt: string;
+}
+
+interface ProgressionMarker {
+  id: string;
+  title: string;
+  description: string;
+  type: 'becoming-easier' | 'still-hard' | 'slowly-learning' | 'remember-later';
+  createdAt: string;
+}
+
+export function useLongArcGrowth() {
+  const [themes, setThemes] = useLocalStorage<GrowthTheme[]>('life-lab-growth-themes', []);
+  const [reflections, setReflections] = useLocalStorage<LongArcReflection[]>('life-lab-long-arc-reflections', []);
+  const [markers, setMarkers] = useLocalStorage<ProgressionMarker[]>('life-lab-progression-markers', []);
+  const [enableGrowthTracking, setEnableGrowthTracking] = useLocalStorage<boolean>('life-lab-enable-growth-tracking', false);
+
+  const addTheme = (title: string, description: string) => {
+    const newTheme: GrowthTheme = {
+      id: nanoid(),
+      title,
+      description,
+      createdAt: new Date().toISOString(),
+      lastReflectedAt: null,
+    };
+    setThemes([...themes, newTheme]);
+    return newTheme.id;
+  };
+
+  const updateTheme = (id: string, updates: Partial<Omit<GrowthTheme, 'id' | 'createdAt'>>) => {
+    setThemes(themes.map(t => t.id === id ? { ...t, ...updates } : t));
+  };
+
+  const removeTheme = (id: string) => {
+    setThemes(themes.filter(t => t.id !== id));
+  };
+
+  const addReflection = (content: string, theme: string | null = null) => {
+    const newReflection: LongArcReflection = {
+      id: nanoid(),
+      content,
+      theme,
+      createdAt: new Date().toISOString(),
+    };
+    setReflections([...reflections, newReflection]);
+    if (theme) {
+      updateTheme(theme, { lastReflectedAt: new Date().toISOString() });
+    }
+    return newReflection.id;
+  };
+
+  const removeReflection = (id: string) => {
+    setReflections(reflections.filter(r => r.id !== id));
+  };
+
+  const addMarker = (title: string, description: string, type: ProgressionMarker['type']) => {
+    const newMarker: ProgressionMarker = {
+      id: nanoid(),
+      title,
+      description,
+      type,
+      createdAt: new Date().toISOString(),
+    };
+    setMarkers([...markers, newMarker]);
+    return newMarker.id;
+  };
+
+  const removeMarker = (id: string) => {
+    setMarkers(markers.filter(m => m.id !== id));
+  };
+
+  const getMarkersByType = (type: ProgressionMarker['type']) => {
+    return markers.filter(m => m.type === type);
+  };
+
+  return {
+    themes,
+    reflections,
+    markers,
+    enableGrowthTracking,
+    setEnableGrowthTracking,
+    addTheme,
+    updateTheme,
+    removeTheme,
+    addReflection,
+    removeReflection,
+    addMarker,
+    removeMarker,
+    getMarkersByType,
+    becomingEasier: getMarkersByType('becoming-easier'),
+    stillHard: getMarkersByType('still-hard'),
+    slowlyLearning: getMarkersByType('slowly-learning'),
+    rememberLater: getMarkersByType('remember-later'),
+  };
+}
+
+// ============================================================================
+// v58: Adaptive Guidance & Choice Architecture
+// ============================================================================
+
+interface GuidanceSettings {
+  defaultPath: 'short' | 'medium' | 'deep';
+  thirtySecondsMode: boolean;
+  oneStepMode: boolean;
+  simplestVersionMode: boolean;
+  fullVersionMode: boolean;
+  softerApproachMode: boolean;
+  moreStructureMode: boolean;
+}
+
+export function useAdaptiveGuidance() {
+  const [settings, setSettings] = useLocalStorage<GuidanceSettings>('life-lab-guidance-settings', {
+    defaultPath: 'medium',
+    thirtySecondsMode: false,
+    oneStepMode: false,
+    simplestVersionMode: false,
+    fullVersionMode: false,
+    softerApproachMode: false,
+    moreStructureMode: false,
+  });
+
+  const updateSettings = (updates: Partial<GuidanceSettings>) => {
+    setSettings({ ...settings, ...updates });
+  };
+
+  const getCurrentPath = (): 'short' | 'medium' | 'deep' => {
+    if (settings.thirtySecondsMode || settings.oneStepMode || settings.simplestVersionMode) {
+      return 'short';
+    }
+    if (settings.fullVersionMode) {
+      return 'deep';
+    }
+    return settings.defaultPath;
+  };
+
+  const getGuidanceStyle = (): 'softer' | 'structured' | 'balanced' => {
+    if (settings.softerApproachMode) return 'softer';
+    if (settings.moreStructureMode) return 'structured';
+    return 'balanced';
+  };
+
+  const getThreePaths = (content: { short: string; medium: string; deep: string }) => {
+    const currentPath = getCurrentPath();
+    return {
+      recommended: content[currentPath],
+      options: [
+        { label: 'Quick version', content: content.short, duration: '30 seconds' },
+        { label: 'Standard version', content: content.medium, duration: '2-3 minutes' },
+        { label: 'Deep version', content: content.deep, duration: '5-10 minutes' },
+      ],
+    };
+  };
+
+  return {
+    settings,
+    updateSettings,
+    getCurrentPath,
+    getGuidanceStyle,
+    getThreePaths,
+    isThirtySecondsMode: settings.thirtySecondsMode,
+    isOneStepMode: settings.oneStepMode,
+    isSimplestVersion: settings.simplestVersionMode,
+    isFullVersion: settings.fullVersionMode,
+    isSofterApproach: settings.softerApproachMode,
+    isMoreStructure: settings.moreStructureMode,
+  };
+}
+
+// ============================================================================
+// v59: Internal Wisdom & Knowledge Integration
+// ============================================================================
+
+interface WisdomInsight {
+  id: string;
+  type: 'past-entry' | 'returning-theme' | 'helps-often' | 'cross-module' | 'grounding' | 'stabilising' | 'strength';
+  content: string;
+  sourceModule: string | null;
+  frequency: number;
+  lastSeen: string;
+  createdAt: string;
+}
+
+interface PersonalLibraryItem {
+  id: string;
+  title: string;
+  content: string;
+  category: 'grounding' | 'stabilising' | 'strength';
+  usageCount: number;
+  lastUsed: string | null;
+  createdAt: string;
+}
+
+export function useInternalWisdom() {
+  const [insights, setInsights] = useLocalStorage<WisdomInsight[]>('life-lab-wisdom-insights', []);
+  const [personalLibrary, setPersonalLibrary] = useLocalStorage<PersonalLibraryItem[]>('life-lab-personal-library', []);
+  const [enableWisdomInsights, setEnableWisdomInsights] = useLocalStorage<boolean>('life-lab-enable-wisdom', false);
+
+  const addInsight = (type: WisdomInsight['type'], content: string, sourceModule: string | null = null) => {
+    const existing = insights.find(i => i.content === content && i.type === type);
+    if (existing) {
+      setInsights(insights.map(i => 
+        i.id === existing.id 
+          ? { ...i, frequency: i.frequency + 1, lastSeen: new Date().toISOString() }
+          : i
+      ));
+      return existing.id;
+    }
+    const newInsight: WisdomInsight = {
+      id: nanoid(),
+      type,
+      content,
+      sourceModule,
+      frequency: 1,
+      lastSeen: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
+    };
+    setInsights([...insights, newInsight]);
+    return newInsight.id;
+  };
+
+  const removeInsight = (id: string) => {
+    setInsights(insights.filter(i => i.id !== id));
+  };
+
+  const addToPersonalLibrary = (title: string, content: string, category: PersonalLibraryItem['category']) => {
+    const newItem: PersonalLibraryItem = {
+      id: nanoid(),
+      title,
+      content,
+      category,
+      usageCount: 0,
+      lastUsed: null,
+      createdAt: new Date().toISOString(),
+    };
+    setPersonalLibrary([...personalLibrary, newItem]);
+    return newItem.id;
+  };
+
+  const useLibraryItem = (id: string) => {
+    setPersonalLibrary(personalLibrary.map(item =>
+      item.id === id
+        ? { ...item, usageCount: item.usageCount + 1, lastUsed: new Date().toISOString() }
+        : item
+    ));
+  };
+
+  const removeFromLibrary = (id: string) => {
+    setPersonalLibrary(personalLibrary.filter(item => item.id !== id));
+  };
+
+  const getInsightsByType = (type: WisdomInsight['type']) => {
+    return insights.filter(i => i.type === type).sort((a, b) => b.frequency - a.frequency);
+  };
+
+  const getLibraryByCategory = (category: PersonalLibraryItem['category']) => {
+    return personalLibrary.filter(item => item.category === category);
+  };
+
+  const getTopInsights = (limit: number = 5) => {
+    return [...insights].sort((a, b) => b.frequency - a.frequency).slice(0, limit);
+  };
+
+  const getMostUsedLibraryItems = (limit: number = 5) => {
+    return [...personalLibrary].sort((a, b) => b.usageCount - a.usageCount).slice(0, limit);
+  };
+
+  return {
+    insights,
+    personalLibrary,
+    enableWisdomInsights,
+    setEnableWisdomInsights,
+    addInsight,
+    removeInsight,
+    addToPersonalLibrary,
+    useLibraryItem,
+    removeFromLibrary,
+    getInsightsByType,
+    getLibraryByCategory,
+    getTopInsights,
+    getMostUsedLibraryItems,
+    pastEntryInsights: getInsightsByType('past-entry'),
+    returningThemes: getInsightsByType('returning-theme'),
+    helpsOften: getInsightsByType('helps-often'),
+    crossModulePatterns: getInsightsByType('cross-module'),
+    groundingLibrary: getLibraryByCategory('grounding'),
+    stabilisingSteps: getLibraryByCategory('stabilising'),
+    recurringStrengths: getLibraryByCategory('strength'),
+  };
+}
+
+// ============================================================================
+// v60: Self-Maintenance, Resilience & Future Evolution
+// ============================================================================
+
+interface ResilienceLog {
+  id: string;
+  type: 'error' | 'recovery' | 'migration' | 'audit' | 'fallback';
+  message: string;
+  details: string | null;
+  resolved: boolean;
+  timestamp: string;
+}
+
+interface SystemHealth {
+  lastCheck: string;
+  storageUsage: number;
+  dataIntegrity: 'healthy' | 'warning' | 'critical';
+  errorCount: number;
+  recoveryCount: number;
+  lastBackup: string | null;
+}
+
+export function useAppResilience() {
+  const [logs, setLogs] = useLocalStorage<ResilienceLog[]>('life-lab-resilience-logs', []);
+  const [health, setHealth] = useLocalStorage<SystemHealth>('life-lab-system-health', {
+    lastCheck: new Date().toISOString(),
+    storageUsage: 0,
+    dataIntegrity: 'healthy',
+    errorCount: 0,
+    recoveryCount: 0,
+    lastBackup: null,
+  });
+  const [autoRepairEnabled, setAutoRepairEnabled] = useLocalStorage<boolean>('life-lab-auto-repair', false);
+
+  const logEvent = (type: ResilienceLog['type'], message: string, details: string | null = null) => {
+    const newLog: ResilienceLog = {
+      id: nanoid(),
+      type,
+      message,
+      details,
+      resolved: type !== 'error',
+      timestamp: new Date().toISOString(),
+    };
+    setLogs([newLog, ...logs].slice(0, 100));
+    
+    if (type === 'error') {
+      setHealth({ ...health, errorCount: health.errorCount + 1 });
+    } else if (type === 'recovery') {
+      setHealth({ ...health, recoveryCount: health.recoveryCount + 1 });
+    }
+    
+    return newLog.id;
+  };
+
+  const resolveError = (id: string) => {
+    setLogs(logs.map(log => log.id === id ? { ...log, resolved: true } : log));
+  };
+
+  const performHealthCheck = () => {
+    try {
+      let usage = 0;
+      for (const key in localStorage) {
+        if (key.startsWith('life-lab-')) {
+          usage += (localStorage.getItem(key)?.length || 0) * 2;
+        }
+      }
+      const usageMB = usage / (1024 * 1024);
+      const unresolvedErrors = logs.filter(l => l.type === 'error' && !l.resolved).length;
+      
+      let integrity: SystemHealth['dataIntegrity'] = 'healthy';
+      if (unresolvedErrors > 5) integrity = 'critical';
+      else if (unresolvedErrors > 0) integrity = 'warning';
+      
+      const newHealth: SystemHealth = {
+        lastCheck: new Date().toISOString(),
+        storageUsage: usageMB,
+        dataIntegrity: integrity,
+        errorCount: health.errorCount,
+        recoveryCount: health.recoveryCount,
+        lastBackup: health.lastBackup,
+      };
+      setHealth(newHealth);
+      logEvent('audit', 'Health check completed', `Storage: ${usageMB.toFixed(2)}MB, Integrity: ${integrity}`);
+      return newHealth;
+    } catch (error) {
+      logEvent('error', 'Health check failed', error instanceof Error ? error.message : 'Unknown error');
+      return health;
+    }
+  };
+
+  const attemptRecovery = (errorId: string) => {
+    try {
+      resolveError(errorId);
+      logEvent('recovery', 'Recovery attempt successful', `Error ${errorId} resolved`);
+      return true;
+    } catch (error) {
+      logEvent('error', 'Recovery attempt failed', error instanceof Error ? error.message : 'Unknown error');
+      return false;
+    }
+  };
+
+  const createBackup = (): string => {
+    const backup: Record<string, unknown> = {};
+    for (const key in localStorage) {
+      if (key.startsWith('life-lab-')) {
+        try {
+          backup[key] = JSON.parse(localStorage.getItem(key) || '');
+        } catch {
+          backup[key] = localStorage.getItem(key);
+        }
+      }
+    }
+    const backupString = JSON.stringify(backup, null, 2);
+    setHealth({ ...health, lastBackup: new Date().toISOString() });
+    logEvent('migration', 'Backup created', `${Object.keys(backup).length} items backed up`);
+    return backupString;
+  };
+
+  const restoreFromBackup = (backupString: string): boolean => {
+    try {
+      const backup = JSON.parse(backupString);
+      for (const [key, value] of Object.entries(backup)) {
+        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+      }
+      logEvent('recovery', 'Restore completed', `${Object.keys(backup).length} items restored`);
+      return true;
+    } catch (error) {
+      logEvent('error', 'Restore failed', error instanceof Error ? error.message : 'Unknown error');
+      return false;
+    }
+  };
+
+  const clearOldLogs = (daysToKeep: number = 30) => {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - daysToKeep);
+    setLogs(logs.filter(log => new Date(log.timestamp) > cutoff));
+    logEvent('audit', 'Old logs cleared', `Kept logs from last ${daysToKeep} days`);
+  };
+
+  const getUnresolvedErrors = () => logs.filter(l => l.type === 'error' && !l.resolved);
+  const getRecentLogs = (limit: number = 20) => logs.slice(0, limit);
+
+  return {
+    logs,
+    health,
+    autoRepairEnabled,
+    setAutoRepairEnabled,
+    logEvent,
+    resolveError,
+    performHealthCheck,
+    attemptRecovery,
+    createBackup,
+    restoreFromBackup,
+    clearOldLogs,
+    getUnresolvedErrors,
+    getRecentLogs,
+    isHealthy: health.dataIntegrity === 'healthy',
+    hasWarnings: health.dataIntegrity === 'warning',
+    isCritical: health.dataIntegrity === 'critical',
+  };
+}
