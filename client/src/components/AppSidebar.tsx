@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { 
   LayoutDashboard, 
@@ -38,6 +39,7 @@ import {
   Map,
   Download,
   RotateCcw,
+  ChevronDown,
 } from "lucide-react";
 import {
   Sidebar,
@@ -51,22 +53,42 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { usePractitionerMode } from "@/hooks/use-data";
+import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { label: "Dashboard", icon: LayoutGrid, href: "/" },
   { label: "Classic View", icon: LayoutDashboard, href: "/classic" },
   { label: "Rhythm Dashboard", icon: Sunrise, href: "/rhythm" },
   { label: "Context Dashboard", icon: MapPin, href: "/context" },
-  { label: "Operating Manual", icon: BookOpen, href: "/manual" },
-  { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
-  { label: "Timeline", icon: GitBranch, href: "/timeline" },
-  { label: "Experiments", icon: FlaskConical, href: "/experiments" },
-  { label: "Protocols", icon: Library, href: "/protocols" },
 ];
 
-const SECONDARY_ITEMS = [
+const REGULATION_ITEMS = [
+  { label: "Regulation Loop", icon: RotateCcw, href: "/regulation-loop" },
+  { label: "Protocols", icon: Library, href: "/protocols" },
+  { label: "Emergency Card", icon: AlertTriangle, href: "/emergency" },
+];
+
+const DAILY_LIFE_ITEMS = [
+  { label: "Cycle Log", icon: Activity, href: "/cycle/new" },
+  { label: "Timeline", icon: GitBranch, href: "/timeline" },
+  { label: "Cycle Tracking", icon: Moon, href: "/cycle-tracking" },
+  { label: "Medication Tracker", icon: Pill, href: "/medications" },
   { label: "History", icon: History, href: "/history" },
+  { label: "Shutdown Calendar", icon: CalendarDays, href: "/calendar" },
+  { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
+];
+
+const UNDERSTANDING_ITEMS = [
+  { label: "Operating Manual", icon: BookOpen, href: "/manual" },
+  { label: "Experiments", icon: FlaskConical, href: "/experiments" },
+  { label: "Gallery", icon: Grid3X3, href: "/gallery" },
+  { label: "Pack Library", icon: Package, href: "/pack-library" },
   { label: "Weekly Review", icon: Calendar, href: "/weekly-review" },
   { label: "Monthly Reflection", icon: FileText, href: "/monthly-reflection" },
   { label: "Insight Inbox", icon: Inbox, href: "/insights" },
@@ -74,31 +96,15 @@ const SECONDARY_ITEMS = [
   { label: "OM Auto-Update", icon: Sparkles, href: "/om-update" },
   { label: "Pattern Analysis", icon: LineChart, href: "/analysis" },
   { label: "Advanced Pattern Lab", icon: Microscope, href: "/pattern-lab" },
-];
-
-const TERTIARY_ITEMS = [
-  { label: "Shutdown Calendar", icon: CalendarDays, href: "/calendar" },
-  { label: "Capacity Map", icon: Battery, href: "/capacity-map" },
   { label: "Seasonal Insights", icon: Sun, href: "/seasonal" },
   { label: "Long-Range Timeline", icon: TrendingUp, href: "/long-range-timeline" },
 ];
 
-const HEALTH_ITEMS = [
-  { label: "Regulation Loop", icon: RotateCcw, href: "/regulation-loop" },
-  { label: "Emergency Support", icon: AlertTriangle, href: "/emergency" },
-  { label: "Cycle Tracking", icon: Moon, href: "/cycle-tracking" },
-  { label: "Medication Tracker", icon: Pill, href: "/medications" },
-];
-
-const BUILDER_ITEMS = [
-  { label: "Gallery", icon: Grid3X3, href: "/gallery" },
-  { label: "Pack Library", icon: Package, href: "/pack-library" },
+const SUPPORT_ITEMS = [
+  { label: "Practitioner", icon: UserCircle, href: "/practitioner" },
   { label: "Pack Manager", icon: Layers, href: "/packs" },
   { label: "Routine Builder", icon: Clock, href: "/routines" },
   { label: "Template Builder", icon: Layers, href: "/templates" },
-];
-
-const ADVANCED_ITEMS = [
   { label: "Automations", icon: Zap, href: "/automations" },
   { label: "Shared Packs", icon: Share2, href: "/shared-packs" },
   { label: "Projects", icon: FolderKanban, href: "/projects" },
@@ -106,25 +112,88 @@ const ADVANCED_ITEMS = [
   { label: "Settings & Export", icon: Download, href: "/settings-export" },
 ];
 
-const PRACTITIONER_LINK = { label: "Practitioner", icon: UserCircle, href: "/practitioner" };
-
 const PRACTITIONER_TOOLS = [
   { label: "Client Profiles", icon: Users, href: "/profiles" },
 ];
+
+interface CollapsibleSidebarGroupProps {
+  title: string;
+  items: Array<{ label: string; icon: typeof LayoutGrid; href: string }>;
+  defaultOpen?: boolean;
+  location: string;
+  onNavClick: () => void;
+}
+
+function CollapsibleSidebarGroup({ 
+  title, 
+  items, 
+  defaultOpen = false, 
+  location, 
+  onNavClick,
+}: CollapsibleSidebarGroupProps) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <SidebarGroup className="py-1">
+        <CollapsibleTrigger 
+          className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={`${title} section, ${isOpen ? 'expanded' : 'collapsed'}`}
+          data-testid={`group-${title.toLowerCase().replace(/\s+/g, '-')}`}
+        >
+          <span>{title}</span>
+          <ChevronDown 
+            className={cn(
+              "h-4 w-4 transition-transform duration-200",
+              isOpen && "rotate-180"
+            )} 
+          />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="animate-in fade-in duration-200">
+          <SidebarGroupContent className="pt-1">
+            <SidebarMenu>
+              {items.map((item) => {
+                const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '') || 'dashboard'}`}
+                    >
+                      <Link href={item.href} onClick={onNavClick}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </CollapsibleContent>
+      </SidebarGroup>
+    </Collapsible>
+  );
+}
 
 export function AppSidebar() {
   const [location] = useLocation();
   const { isPractitionerMode } = usePractitionerMode();
   const { setOpenMobile } = useSidebar();
 
-  // Close drawer when navigating (unified layout - always close)
   const handleNavClick = () => {
     setOpenMobile(false);
   };
 
+  const supportItemsWithPractitioner = isPractitionerMode 
+    ? [...SUPPORT_ITEMS, ...PRACTITIONER_TOOLS]
+    : SUPPORT_ITEMS;
+
   return (
     <Sidebar collapsible="icon">
-      <SidebarContent>
+      <SidebarContent className="gap-0">
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -151,174 +220,37 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Review & Analysis</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {SECONDARY_ITEMS.map((item) => {
-                const isActive = location === item.href;
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <CollapsibleSidebarGroup
+          title="Regulation"
+          items={REGULATION_ITEMS}
+          defaultOpen={true}
+          location={location}
+          onNavClick={handleNavClick}
+        />
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Visualizations</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {TERTIARY_ITEMS.map((item) => {
-                const isActive = location === item.href;
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <CollapsibleSidebarGroup
+          title="Daily Life"
+          items={DAILY_LIFE_ITEMS}
+          defaultOpen={false}
+          location={location}
+          onNavClick={handleNavClick}
+        />
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Health & Support</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {HEALTH_ITEMS.map((item) => {
-                const isActive = location === item.href;
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <CollapsibleSidebarGroup
+          title="Understanding"
+          items={UNDERSTANDING_ITEMS}
+          defaultOpen={false}
+          location={location}
+          onNavClick={handleNavClick}
+        />
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Builder Tools</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {BUILDER_ITEMS.map((item) => {
-                const isActive = location === item.href;
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Advanced</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {ADVANCED_ITEMS.map((item) => {
-                const isActive = location === item.href;
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel className="text-primary">Practitioner</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  asChild 
-                  isActive={location === PRACTITIONER_LINK.href}
-                  tooltip={PRACTITIONER_LINK.label}
-                  data-testid="nav-practitioner"
-                >
-                  <Link href={PRACTITIONER_LINK.href} onClick={handleNavClick}>
-                    <PRACTITIONER_LINK.icon className="w-4 h-4" />
-                    <span>{PRACTITIONER_LINK.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              {isPractitionerMode && PRACTITIONER_TOOLS.map((item) => {
-                const isActive = location === item.href || location.startsWith('/session/');
-                return (
-                  <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton 
-                      asChild 
-                      isActive={isActive}
-                      tooltip={item.label}
-                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                    >
-                      <Link href={item.href} onClick={handleNavClick}>
-                        <item.icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <CollapsibleSidebarGroup
+          title="Support"
+          items={supportItemsWithPractitioner}
+          defaultOpen={false}
+          location={location}
+          onNavClick={handleNavClick}
+        />
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border">
