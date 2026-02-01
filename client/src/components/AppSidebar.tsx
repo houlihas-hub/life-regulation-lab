@@ -106,8 +106,9 @@ const ADVANCED_ITEMS = [
   { label: "Settings & Export", icon: Download, href: "/settings-export" },
 ];
 
-const PRACTITIONER_ITEMS = [
-  { label: "Practitioner", icon: UserCircle, href: "/practitioner" },
+const PRACTITIONER_LINK = { label: "Practitioner", icon: UserCircle, href: "/practitioner" };
+
+const PRACTITIONER_TOOLS = [
   { label: "Client Profiles", icon: Users, href: "/profiles" },
 ];
 
@@ -280,33 +281,44 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {isPractitionerMode && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-primary">Practitioner Tools</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {PRACTITIONER_ITEMS.map((item) => {
-                  const isActive = location === item.href || location.startsWith('/session/');
-                  return (
-                    <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton 
-                        asChild 
-                        isActive={isActive}
-                        tooltip={item.label}
-                        data-testid={`nav-${item.href.replace(/\//g, '')}`}
-                      >
-                        <Link href={item.href} onClick={handleNavClick}>
-                          <item.icon className="w-4 h-4" />
-                          <span>{item.label}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-primary">Practitioner</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={location === PRACTITIONER_LINK.href}
+                  tooltip={PRACTITIONER_LINK.label}
+                  data-testid="nav-practitioner"
+                >
+                  <Link href={PRACTITIONER_LINK.href} onClick={handleNavClick}>
+                    <PRACTITIONER_LINK.icon className="w-4 h-4" />
+                    <span>{PRACTITIONER_LINK.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              {isPractitionerMode && PRACTITIONER_TOOLS.map((item) => {
+                const isActive = location === item.href || location.startsWith('/session/');
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton 
+                      asChild 
+                      isActive={isActive}
+                      tooltip={item.label}
+                      data-testid={`nav-${item.href.replace(/\//g, '')}`}
+                    >
+                      <Link href={item.href} onClick={handleNavClick}>
+                        <item.icon className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border">
