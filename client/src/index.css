@@ -436,3 +436,260 @@ input[type="range"]:active {
     page-break-before: always;
   }
 }
+
+/* ============================================
+   V31: UNIFIED MOTION SYSTEM
+   Calm, predictable, ND-friendly, trauma-informed
+   ============================================ */
+
+/* Motion language: single easing curve for all animations */
+:root {
+  --ease-calm: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 300ms;
+  
+  /* Regulation pulse glow color */
+  --glow-success: 142 70% 45%;
+}
+
+/* Button press feedback: scale 0.97 → 1.0 */
+.btn-press-feedback {
+  transition: transform var(--duration-instant) var(--ease-calm);
+}
+
+.btn-press-feedback:active {
+  transform: scale(0.97);
+}
+
+/* Sidebar link hover/press: soft background fade */
+.sidebar-link-hover {
+  transition: background-color var(--duration-fast) var(--ease-calm),
+              color var(--duration-fast) var(--ease-calm);
+}
+
+.sidebar-link-hover:hover {
+  background-color: hsl(var(--accent) / 0.5);
+}
+
+.sidebar-link-hover:active {
+  background-color: hsl(var(--accent) / 0.8);
+}
+
+/* Card hover/press: soft shadow and background */
+.card-soft-hover {
+  transition: box-shadow var(--duration-fast) var(--ease-calm),
+              background-color var(--duration-fast) var(--ease-calm);
+}
+
+.card-soft-hover:hover {
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.04);
+}
+
+.card-soft-hover:active {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+/* Component open/close: fade + slide */
+@keyframes component-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes component-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.animate-component-enter {
+  animation: component-enter var(--duration-normal) var(--ease-calm);
+}
+
+.animate-component-exit {
+  animation: component-exit var(--duration-fast) var(--ease-calm);
+}
+
+/* Drawer/sidebar slide animation */
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 200ms var(--ease-calm);
+}
+
+.animate-drawer-out {
+  animation: drawer-slide-out 150ms var(--ease-calm);
+}
+
+/* Regulation Pulse: success feedback glow */
+@keyframes regulation-pulse {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--glow-success) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 8px hsl(var(--glow-success) / 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--glow-success) / 0);
+  }
+}
+
+.regulation-pulse {
+  animation: regulation-pulse var(--duration-slow) var(--ease-calm);
+}
+
+/* Gentle success glow fade-out */
+@keyframes success-glow {
+  0% {
+    background-color: hsl(var(--glow-success) / 0.15);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-success-glow {
+  animation: success-glow 500ms var(--ease-calm);
+}
+
+/* Toggle switch: soft shadow bloom */
+.toggle-bloom {
+  transition: box-shadow var(--duration-fast) var(--ease-calm),
+              background-color var(--duration-fast) var(--ease-calm);
+}
+
+.toggle-bloom[data-state="checked"] {
+  box-shadow: 0 0 8px 2px hsl(var(--primary) / 0.3);
+}
+
+/* Sidebar toggle ripple effect */
+@keyframes toggle-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.sidebar-toggle-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: hsl(var(--primary) / 0.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-toggle-ripple:active::after {
+  animation: toggle-ripple 300ms var(--ease-calm);
+}
+
+/* Section fade-through transitions */
+@keyframes section-fade-through {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-section-fade {
+  animation: section-fade-through var(--duration-normal) var(--ease-calm);
+}
+
+/* Selected state: persist then settle */
+.selected-state {
+  transition: background-color 150ms var(--ease-calm),
+              border-color 150ms var(--ease-calm);
+}
+
+/* "You are here" indicator glow */
+.here-indicator {
+  position: relative;
+}
+
+.here-indicator::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: hsl(var(--primary));
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-calm);
+}
+
+.here-indicator[data-active="true"]::before {
+  opacity: 1;
+}
+
+/* Consistent surface styling */
+.surface-card {
+  background-color: hsl(var(--card, var(--background)));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  box-shadow: 0 1px 3px hsl(var(--foreground) / 0.02);
+}
+
+.surface-muted {
+  background-color: hsl(var(--muted));
+  border-radius: 6px;
+}
+
+/* Consistent rounded corners */
+.rounded-calm {
+  border-radius: 8px;
+}
+
+.rounded-calm-sm {
+  border-radius: 6px;
+}
+
+/* Soft shadows */
+.shadow-calm {
+  box-shadow: 0 2px 4px hsl(var(--foreground) / 0.03);
+}
+
+.shadow-calm-lg {
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.05);
+}

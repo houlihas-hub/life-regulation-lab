@@ -62,7 +62,7 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
               backgroundColor: "hsl(var(--sidebar-background, var(--background)))",
             }}
             className={cn(
-              "bg-sidebar text-sidebar-foreground shadow-lg border-r border-border",
+              "bg-sidebar text-sidebar-foreground shadow-lg border-r border-border animate-drawer-in",
               className
             )}
             aria-modal={true}

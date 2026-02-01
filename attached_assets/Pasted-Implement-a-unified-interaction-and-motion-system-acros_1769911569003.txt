@@ -1,0 +1,34 @@
+Implement a unified interaction and motion system across the entire app that follows these principles: calm, predictable, ND‑friendly, trauma‑informed, and agency‑reinforcing. Apply consistent micro‑interactions, easing curves, and animation timings across all components.
+1. Motion Language
+• 	Use a single easing curve everywhere: 
+• 	Sidebar open/close: 180–220ms slide + 120–160ms fade
+• 	Overlay fade: 120–160ms
+• 	Button press feedback: 80–120ms scale to 0.97
+• 	Card hover/press: 120–150ms soft shadow or background fade
+2. Micro‑Interactions
+• 	Add subtle press feedback to all buttons (scale 0.97 → 1.0)
+• 	Add soft background fade on sidebar link hover/press
+• 	Add gentle success confirmation (brief green glow fade-out)
+• 	Add smooth toggle switch animation with soft shadow bloom
+3. Visual Design Consistency
+• 	Ensure all pages use a consistent background:
+• 	Light: 
+• 	Dark: 
+• 	Use consistent surface colours and subtle borders
+• 	Use rounded corners (6–10px) and soft shadows (2–4px blur)
+4. Component Behaviour Contract
+• 	All components opening: fade in + 4–8px slide
+• 	All components closing: fade out + slide back
+• 	Overlay disappears instantly at 0 opacity
+• 	Selected states persist for 120–200ms before settling
+5. Trauma‑Informed Interaction Patterns
+• 	Add undo wherever possible
+• 	No destructive actions without confirmation
+• 	No sudden screen changes or auto-scrolling
+• 	Provide clear “You are here” indicators
+• 	Keep action placement consistent across pages
+6. Delight Layer (v31 signature)
+• 	Add a gentle “Regulation Pulse” animation when a user completes a meaningful action: a soft radial glow behind the card that fades out in ~300ms
+• 	Add subtle fade-through transitions when switching sections
+• 	Add a soft ripple inside the sidebar toggle icon when pressed
+Apply all of these changes without altering existing navigation, logic, or layout structure. Do not reintroduce overlays or drawers that were previously removed. Ensure all animations and interactions compile cleanly and use valid JSX and Tailwind classes.
