@@ -59,9 +59,10 @@ const MobileDrawer = React.forwardRef<HTMLDivElement, MobileDrawerProps>(
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
               WebkitTransform: "translateX(0)",
+              backgroundColor: "hsl(var(--sidebar-background, var(--background)))",
             }}
             className={cn(
-              "bg-sidebar text-sidebar-foreground shadow-lg",
+              "bg-sidebar text-sidebar-foreground shadow-lg border-r border-border",
               className
             )}
             aria-modal={true}
