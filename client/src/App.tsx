@@ -166,41 +166,44 @@ function AppContent() {
   };
 
   return (
-    <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-      {/* Main layout container - no stacking context issues */}
-      <div className="flex h-screen w-full" style={{ position: "static" }}>
-        <SidebarInset className="flex flex-col min-w-0 w-full" style={{ position: "static", overflow: "visible" }}>
-          <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
-            <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
-            <div className="flex items-center flex-1 min-w-0 z-0">
-              <img 
-                src={lrlLogo} 
-                alt="Life Regulation Lab" 
-                className="h-8 max-h-8 w-auto max-w-[180px] object-contain"
-              />
-            </div>
-            <Link href="/emergency">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-orange-500"
-                data-testid="button-emergency"
-                title="Emergency Support"
-              >
-                <AlertTriangle className="h-5 w-5" />
-              </Button>
-            </Link>
-          </header>
-          <main className="flex-1 overflow-y-auto smooth-scroll safe-area-bottom">
-            <PageErrorBoundary>
-              <Router />
-            </PageErrorBoundary>
-          </main>
-        </SidebarInset>
-      </div>
-      {/* Drawer rendered LAST - at root level, outside all layout containers */}
-      <AppSidebar />
-    </SidebarProvider>
+    // Global page background wrapper - solid background behind all content
+    <div className="min-h-screen w-full bg-background">
+      <SidebarProvider style={sidebarStyle as React.CSSProperties}>
+        {/* Main layout container - no stacking context issues */}
+        <div className="flex h-screen w-full" style={{ position: "static" }}>
+          <SidebarInset className="flex flex-col min-w-0 w-full" style={{ position: "static", overflow: "visible" }}>
+            <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
+              <SidebarTrigger className="touch-target shrink-0" data-testid="button-sidebar-toggle" />
+              <div className="flex items-center flex-1 min-w-0 z-0">
+                <img 
+                  src={lrlLogo} 
+                  alt="Life Regulation Lab" 
+                  className="h-8 max-h-8 w-auto max-w-[180px] object-contain"
+                />
+              </div>
+              <Link href="/emergency">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="text-orange-500"
+                  data-testid="button-emergency"
+                  title="Emergency Support"
+                >
+                  <AlertTriangle className="h-5 w-5" />
+                </Button>
+              </Link>
+            </header>
+            <main className="flex-1 overflow-y-auto smooth-scroll safe-area-bottom bg-background">
+              <PageErrorBoundary>
+                <Router />
+              </PageErrorBoundary>
+            </main>
+          </SidebarInset>
+        </div>
+        {/* Drawer rendered LAST - at root level, outside all layout containers */}
+        <AppSidebar />
+      </SidebarProvider>
+    </div>
   );
 }
 
