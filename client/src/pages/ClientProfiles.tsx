@@ -56,9 +56,9 @@ export default function ClientProfiles() {
       <div className="p-4 md:p-8 max-w-3xl mx-auto space-y-6 animate-in fade-in duration-500">
         <div className="text-center py-12">
           <User className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-          <h2 className="text-xl font-semibold mb-2">Practitioner Mode Required</h2>
+          <h2 className="text-xl font-semibold mb-2">Support Mode Required</h2>
           <p className="text-muted-foreground mb-4">
-            Enable Practitioner Mode in Settings to access client profiles.
+            Enable Support Mode in Settings to access client profiles.
           </p>
           <Link href="/settings">
             <Button data-testid="button-go-settings">Go to Settings</Button>

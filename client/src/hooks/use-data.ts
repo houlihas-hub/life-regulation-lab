@@ -2876,7 +2876,7 @@ export const UNLOCK_MESSAGES: Record<FeatureId, {
     benefit: 'Keep backups and share with supporters',
   },
   practitioner_mode: {
-    title: 'Practitioner Mode',
+    title: 'Support Mode',
     description: 'Tools for supporting others',
     benefit: 'Manage multiple profiles professionally',
   },
