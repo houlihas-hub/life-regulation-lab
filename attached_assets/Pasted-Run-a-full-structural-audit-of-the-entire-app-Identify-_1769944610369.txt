@@ -1,0 +1,43 @@
+Run a full structural audit of the entire app. Identify and fix only genuine errors, broken links, incorrect routes, missing components, or navigation inconsistencies. Do not modify, rewrite, simplify, or restructure any emotional architecture, companion identity, ND‑aligned flows, or v100 modules. Preserve all tone, pacing, and content exactly as they are.
+1. Navigation & Sidebar
+- Check for missing, duplicated, or misplaced sidebar items.
+- Ensure all links point to the correct routes.
+- Fix only incorrect or broken links.
+- Do not rename or reorder any items except where required to correct errors.
+- Ensure People I Support is the only practitioner entry and points to /practitioner.
+2. Routing
+- Verify all routes resolve correctly.
+- Fix only broken or mismatched routes.
+- Do not remove or merge any routes that are functioning correctly.
+- Ensure practitioner routes remain isolated from user‑facing flows.
+3. Practitioner Mode
+- Confirm toggle logic works.
+- Fix only broken conditional rendering.
+- Ensure dashboard appears only when Practitioner Mode is ON.
+- Ensure no practitioner components appear in user flows.
+4. Components & Imports
+- Identify missing components, broken imports, or unused references that cause errors.
+- Fix only components that are actually broken.
+- Do not delete components that are unused but intentionally part of the architecture.
+5. Page‑to‑Page Flow
+- Check for dead ends, loops, or missing transitions.
+- Fix only broken navigation paths.
+- Do not alter emotional pacing or flow structure.
+6. Emotional Architecture
+Do not modify anything in this section.
+Only verify that:
+- all modules load
+- no components are missing
+- no tone drift occurred
+- no v100 layers were overwritten
+If issues are found, report them but do not auto‑fix.
+7. Long‑Arc Continuity
+- Confirm all long‑arc modules (identity, meaning, transitions, stillness, renewal, integration, etc.) still exist.
+- Fix only broken links or missing imports.
+- Do not rewrite or restructure these modules.
+8. Final Pass
+- Ensure no unintended deletions occurred.
+- Ensure no companion flows were altered.
+- Ensure no practitioner tools leaked into user space.
+- Ensure no user‑facing flows were rewritten.
+Report any issues that cannot be safely fixed without altering emotional architecture or v100 structures. Do not attempt to auto‑correct those.

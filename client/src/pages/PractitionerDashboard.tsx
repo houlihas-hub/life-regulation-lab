@@ -92,7 +92,7 @@ function ConsentGate({ onConsent }: { onConsent: () => void }) {
             data-testid="button-enable-practitioner"
           >
             <CheckCircle className="w-4 h-4" />
-            Enable Practitioner View
+            Enable People I Support
           </Button>
         </CardContent>
       </Card>
@@ -470,10 +470,10 @@ export default function PractitionerDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground" data-testid="text-practitioner-title">
-            Practitioner Dashboard
+            People I Support
           </h1>
           <p className="text-muted-foreground mt-1">
-            Read-only summary view for collaborative coaching support
+            Tools for collaborative coaching and support
           </p>
         </div>
         <Button variant="outline" size="sm" className="gap-2 self-start" data-testid="button-export-summary">
