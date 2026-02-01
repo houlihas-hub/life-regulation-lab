@@ -7,21 +7,30 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, Edit2, Trash2, GripVertical, Save } from "lucide-react";
 import { ManualSection } from "@shared/schema";
+import { useMicroMessage } from "@/components/ui/micro-message";
 
 export default function Manual() {
+  const { showMessage } = useMicroMessage();
   const { sections, addSection, updateSection, deleteSection } = useManual();
   const [isAdding, setIsAdding] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newContent, setNewContent] = useState("");
 
-  const handleAdd = () => {
+  const handleUpdateSection = (id: string, updates: Partial<ManualSection>) => {
+    updateSection(id, updates);
+    showMessage("manual_save");
+  };
+
+  const handleAddSection = () => {
     if (newTitle && newContent) {
       addSection(newTitle, newContent);
       setIsAdding(false);
       setNewTitle("");
       setNewContent("");
+      showMessage("manual_save");
     }
   };
+
 
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in duration-500">
@@ -57,7 +66,7 @@ export default function Manual() {
                   className="h-40"
                 />
               </div>
-              <Button onClick={handleAdd} className="w-full">Create Section</Button>
+              <Button onClick={handleAddSection} className="w-full">Create Section</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -68,7 +77,7 @@ export default function Manual() {
           <SectionCard 
             key={section.id} 
             section={section} 
-            onUpdate={(updates) => updateSection(section.id, updates)}
+            onUpdate={(updates) => handleUpdateSection(section.id, updates)}
             onDelete={() => deleteSection(section.id)}
           />
         ))}

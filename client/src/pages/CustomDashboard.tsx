@@ -33,6 +33,7 @@ import {
 import { useDashboardConfig } from "@/hooks/use-dashboard-config";
 import { widgetRegistry, getWidgetGridClass, WidgetConfig } from "@/lib/widget-registry";
 import { getWidgetsByCategory } from "@/lib/register-widgets";
+import { useShowMessageOnMount } from "@/components/ui/micro-message";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Sun: <Sun className="w-4 h-4" />,
@@ -67,6 +68,8 @@ function WidgetRenderer({ config, onRemove, onResize }: {
 }
 
 export default function CustomDashboard() {
+  useShowMessageOnMount("dashboard_load");
+  
   const { 
     getVisibleWidgets, 
     getAllWidgets,

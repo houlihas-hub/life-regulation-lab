@@ -8,10 +8,12 @@ import { TierBadge } from "@/components/PaywallGate";
 import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
+import { useMicroMessage } from "@/components/ui/micro-message";
 
 const APP_VERSION = "30.0.0";
 
 export default function Settings() {
+  const { showMessage } = useMicroMessage();
   const { theme, setTheme, resetAllData } = useSettings();
   const { isPractitionerMode, setIsPractitionerMode } = usePractitionerMode();
   const { currentTier, getTierInfo, canAccess } = useSubscription();
@@ -127,7 +129,7 @@ export default function Settings() {
             <div className="grid grid-cols-3 gap-2 md:gap-3">
               <Button 
                 variant={theme === 'calm' ? 'default' : 'outline'} 
-                onClick={() => setTheme('calm')}
+                onClick={() => { setTheme('calm'); showMessage('settings_save'); }}
                 className="flex flex-col gap-2 h-auto py-4"
                 data-testid="button-theme-calm"
               >
@@ -136,7 +138,7 @@ export default function Settings() {
               </Button>
               <Button 
                 variant={theme === 'dark' ? 'default' : 'outline'} 
-                onClick={() => setTheme('dark')}
+                onClick={() => { setTheme('dark'); showMessage('settings_save'); }}
                 className="flex flex-col gap-2 h-auto py-4"
                 data-testid="button-theme-dark"
               >
@@ -145,7 +147,7 @@ export default function Settings() {
               </Button>
               <Button 
                 variant={theme === 'high-contrast' ? 'default' : 'outline'} 
-                onClick={() => setTheme('high-contrast')}
+                onClick={() => { setTheme('high-contrast'); showMessage('settings_save'); }}
                 className="flex flex-col gap-2 h-auto py-4"
                 data-testid="button-theme-contrast"
               >

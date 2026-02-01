@@ -14,6 +14,7 @@ import { Lock, AlertTriangle } from "lucide-react";
 import { Link } from "wouter";
 import { registerAllWidgets } from "@/lib/register-widgets";
 import lrlLogo from "@/assets/lrl-logo.jpeg";
+import { MicroMessageProvider, useShowMessageOnReturn } from "@/components/ui/micro-message";
 
 registerAllWidgets();
 
@@ -159,17 +160,17 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-function AppContent() {
+function AppContentInner() {
+  useShowMessageOnReturn();
+  
   const sidebarStyle = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3.5rem",
   };
 
   return (
-    // Global page background wrapper - solid background behind all content
     <div className="min-h-screen w-full bg-background">
       <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-        {/* Main layout container - no stacking context issues */}
         <div className="flex h-screen w-full" style={{ position: "static" }}>
           <SidebarInset className="flex flex-col min-w-0 w-full" style={{ position: "static", overflow: "visible" }}>
             <header className="flex items-center gap-3 h-14 px-4 border-b border-border bg-background shrink-0 sticky top-0 z-10">
@@ -200,10 +201,17 @@ function AppContent() {
             </main>
           </SidebarInset>
         </div>
-        {/* Drawer rendered LAST - at root level, outside all layout containers */}
         <AppSidebar />
       </SidebarProvider>
     </div>
+  );
+}
+
+function AppContent() {
+  return (
+    <MicroMessageProvider>
+      <AppContentInner />
+    </MicroMessageProvider>
   );
 }
 
