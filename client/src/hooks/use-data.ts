@@ -7591,3 +7591,494 @@ function getSeason(): string {
   if (month >= 8 && month <= 10) return 'autumn';
   return 'winter';
 }
+
+// ============================================================================
+// v71: Meaning, Values & Inner Orientation Layer
+// ============================================================================
+
+interface MeaningReflection {
+  id: string;
+  type: 'matters' | 'values' | 'meaningful' | 'orient' | 'protect' | 'honour' | 'truth';
+  content: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+interface MeaningSettings {
+  enableMeaningTools: boolean;
+  showValuesReminders: boolean;
+  showMeaningPrompts: boolean;
+}
+
+const defaultMeaningSettings: MeaningSettings = {
+  enableMeaningTools: false,
+  showValuesReminders: false,
+  showMeaningPrompts: false,
+};
+
+export function useMeaningOrientation() {
+  const [settings, setSettings] = useLocalStorage<MeaningSettings>(
+    'meaning-settings',
+    defaultMeaningSettings
+  );
+  const [reflections, setReflections] = useLocalStorage<MeaningReflection[]>(
+    'meaning-reflections',
+    []
+  );
+
+  const addReflection = (type: MeaningReflection['type'], content: string) => {
+    const newReflection: MeaningReflection = {
+      id: Date.now().toString(),
+      type,
+      content,
+      createdAt: new Date().toISOString(),
+    };
+    setReflections([...reflections, newReflection]);
+    return newReflection;
+  };
+
+  const updateReflection = (id: string, content: string) => {
+    setReflections(reflections.map(r =>
+      r.id === id ? { ...r, content, updatedAt: new Date().toISOString() } : r
+    ));
+  };
+
+  const removeReflection = (id: string) => {
+    setReflections(reflections.filter(r => r.id !== id));
+  };
+
+  const getReflectionsByType = (type: MeaningReflection['type']) => {
+    return reflections.filter(r => r.type === type);
+  };
+
+  const getMeaningPrompt = (): string => {
+    const prompts = [
+      "What matters to you lately?",
+      "Which values feel most alive right now?",
+      "What feels meaningful today, even if small?",
+      "What do you want to orient toward?",
+      "What do you want to protect in your life?",
+      "What do you want to honour in yourself?",
+      "What feels true beneath everything else?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<MeaningSettings>) => setSettings({ ...settings, ...updates }),
+    reflections,
+    addReflection,
+    updateReflection,
+    removeReflection,
+    getReflectionsByType,
+    getMeaningPrompt,
+    enableMeaningTools: settings.enableMeaningTools,
+    setEnableMeaningTools: (enabled: boolean) => setSettings({ ...settings, enableMeaningTools: enabled }),
+  };
+}
+
+// ============================================================================
+// v72: Expansion, Possibility & Creative Horizons Layer
+// ============================================================================
+
+interface PossibilityEntry {
+  id: string;
+  type: 'possible' | 'explore' | 'spark' | 'lights_up' | 'curious' | 'capacity' | 'experiment';
+  content: string;
+  createdAt: string;
+  status?: 'dreaming' | 'exploring' | 'paused' | 'tried';
+}
+
+interface PossibilitySettings {
+  enablePossibilityTools: boolean;
+  showCreativeSparks: boolean;
+  showExplorationPrompts: boolean;
+}
+
+const defaultPossibilitySettings: PossibilitySettings = {
+  enablePossibilityTools: false,
+  showCreativeSparks: false,
+  showExplorationPrompts: false,
+};
+
+export function usePossibilityHorizons() {
+  const [settings, setSettings] = useLocalStorage<PossibilitySettings>(
+    'possibility-settings',
+    defaultPossibilitySettings
+  );
+  const [entries, setEntries] = useLocalStorage<PossibilityEntry[]>(
+    'possibility-entries',
+    []
+  );
+
+  const addEntry = (type: PossibilityEntry['type'], content: string) => {
+    const newEntry: PossibilityEntry = {
+      id: Date.now().toString(),
+      type,
+      content,
+      createdAt: new Date().toISOString(),
+      status: 'dreaming',
+    };
+    setEntries([...entries, newEntry]);
+    return newEntry;
+  };
+
+  const updateEntry = (id: string, updates: Partial<PossibilityEntry>) => {
+    setEntries(entries.map(e => e.id === id ? { ...e, ...updates } : e));
+  };
+
+  const removeEntry = (id: string) => {
+    setEntries(entries.filter(e => e.id !== id));
+  };
+
+  const getEntriesByType = (type: PossibilityEntry['type']) => {
+    return entries.filter(e => e.type === type);
+  };
+
+  const getPossibilityPrompt = (): string => {
+    const prompts = [
+      "What feels possible for you, even distantly?",
+      "Is there something you'd like to explore someday?",
+      "Any creative sparks lately, however small?",
+      "What lights you up, even a little?",
+      "What directions are you curious about?",
+      "If you had more capacity, what might you try?",
+      "Any tiny experiments you could try, no pressure?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<PossibilitySettings>) => setSettings({ ...settings, ...updates }),
+    entries,
+    addEntry,
+    updateEntry,
+    removeEntry,
+    getEntriesByType,
+    getPossibilityPrompt,
+    enablePossibilityTools: settings.enablePossibilityTools,
+    setEnablePossibilityTools: (enabled: boolean) => setSettings({ ...settings, enablePossibilityTools: enabled }),
+  };
+}
+
+// ============================================================================
+// v73: Deep Grounding, Safety & Inner Stability Layer
+// ============================================================================
+
+interface GroundingSequence {
+  id: string;
+  name: string;
+  steps: string[];
+  sensoryFocus?: 'visual' | 'auditory' | 'tactile' | 'movement' | 'breath';
+  duration?: number;
+  createdAt: string;
+}
+
+interface SafetyAnchor {
+  id: string;
+  name: string;
+  description: string;
+  type: 'internal' | 'external' | 'relational' | 'sensory';
+  createdAt: string;
+}
+
+interface DeepGroundingSettings {
+  enableDeepGrounding: boolean;
+  enableSlowDownMode: boolean;
+  enableBodyReturn: boolean;
+  preferredGroundingStyle: 'breath' | 'sensory' | 'movement' | 'stillness';
+}
+
+const defaultDeepGroundingSettings: DeepGroundingSettings = {
+  enableDeepGrounding: false,
+  enableSlowDownMode: false,
+  enableBodyReturn: false,
+  preferredGroundingStyle: 'breath',
+};
+
+export function useDeepGrounding() {
+  const [settings, setSettings] = useLocalStorage<DeepGroundingSettings>(
+    'deep-grounding-settings',
+    defaultDeepGroundingSettings
+  );
+  const [sequences, setSequences] = useLocalStorage<GroundingSequence[]>(
+    'grounding-sequences',
+    []
+  );
+  const [anchors, setAnchors] = useLocalStorage<SafetyAnchor[]>(
+    'safety-anchors',
+    []
+  );
+
+  const addSequence = (name: string, steps: string[], sensoryFocus?: GroundingSequence['sensoryFocus']) => {
+    const newSequence: GroundingSequence = {
+      id: Date.now().toString(),
+      name,
+      steps,
+      sensoryFocus,
+      createdAt: new Date().toISOString(),
+    };
+    setSequences([...sequences, newSequence]);
+    return newSequence;
+  };
+
+  const addAnchor = (name: string, description: string, type: SafetyAnchor['type']) => {
+    const newAnchor: SafetyAnchor = {
+      id: Date.now().toString(),
+      name,
+      description,
+      type,
+      createdAt: new Date().toISOString(),
+    };
+    setAnchors([...anchors, newAnchor]);
+    return newAnchor;
+  };
+
+  const removeSequence = (id: string) => {
+    setSequences(sequences.filter(s => s.id !== id));
+  };
+
+  const removeAnchor = (id: string) => {
+    setAnchors(anchors.filter(a => a.id !== id));
+  };
+
+  const getGroundingPrompt = (): string => {
+    const prompts = [
+      "Would you like to slow down gently?",
+      "Need to come back into your body?",
+      "Everything feeling like too much?",
+      "Would a grounding moment help right now?",
+      "Want to find your internal anchors?",
+      "Ready for some gentle stability?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  const getMicroStep = (): string => {
+    const steps = [
+      "Notice one thing you can see right now.",
+      "Feel your feet on the ground.",
+      "Take one slow breath.",
+      "Notice the temperature of the air.",
+      "Feel the weight of your body.",
+      "Listen to one sound nearby.",
+    ];
+    return steps[Math.floor(Math.random() * steps.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<DeepGroundingSettings>) => setSettings({ ...settings, ...updates }),
+    sequences,
+    anchors,
+    addSequence,
+    addAnchor,
+    removeSequence,
+    removeAnchor,
+    getGroundingPrompt,
+    getMicroStep,
+    enableDeepGrounding: settings.enableDeepGrounding,
+    setEnableDeepGrounding: (enabled: boolean) => setSettings({ ...settings, enableDeepGrounding: enabled }),
+    enableSlowDownMode: settings.enableSlowDownMode,
+    setEnableSlowDownMode: (enabled: boolean) => setSettings({ ...settings, enableSlowDownMode: enabled }),
+  };
+}
+
+// ============================================================================
+// v74: Life-Arc Continuity & Long-Term Integration Layer
+// ============================================================================
+
+interface LifeArcReflection {
+  id: string;
+  type: 'shifted' | 'stayed_true' | 'grown_into' | 'rhythms_changed' | 'strengths' | 'story' | 'carry_forward';
+  content: string;
+  timeframe?: string;
+  createdAt: string;
+}
+
+interface LifeArcSettings {
+  enableLifeArcTools: boolean;
+  showLongTermPrompts: boolean;
+  trackEvolvingStory: boolean;
+}
+
+const defaultLifeArcSettings: LifeArcSettings = {
+  enableLifeArcTools: false,
+  showLongTermPrompts: false,
+  trackEvolvingStory: false,
+};
+
+export function useLifeArcContinuity() {
+  const [settings, setSettings] = useLocalStorage<LifeArcSettings>(
+    'life-arc-settings',
+    defaultLifeArcSettings
+  );
+  const [reflections, setReflections] = useLocalStorage<LifeArcReflection[]>(
+    'life-arc-reflections',
+    []
+  );
+
+  const addReflection = (type: LifeArcReflection['type'], content: string, timeframe?: string) => {
+    const newReflection: LifeArcReflection = {
+      id: Date.now().toString(),
+      type,
+      content,
+      timeframe,
+      createdAt: new Date().toISOString(),
+    };
+    setReflections([...reflections, newReflection]);
+    return newReflection;
+  };
+
+  const updateReflection = (id: string, content: string) => {
+    setReflections(reflections.map(r =>
+      r.id === id ? { ...r, content } : r
+    ));
+  };
+
+  const removeReflection = (id: string) => {
+    setReflections(reflections.filter(r => r.id !== id));
+  };
+
+  const getReflectionsByType = (type: LifeArcReflection['type']) => {
+    return reflections.filter(r => r.type === type);
+  };
+
+  const getLifeArcPrompt = (): string => {
+    const prompts = [
+      "How have you shifted over time?",
+      "What has stayed true across the years?",
+      "What have you slowly grown into?",
+      "How have your rhythms changed?",
+      "What are your long-arc strengths?",
+      "How is your story evolving?",
+      "What do you want to carry forward?",
+    ];
+    return prompts[Math.floor(Math.random() * prompts.length)];
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<LifeArcSettings>) => setSettings({ ...settings, ...updates }),
+    reflections,
+    addReflection,
+    updateReflection,
+    removeReflection,
+    getReflectionsByType,
+    getLifeArcPrompt,
+    enableLifeArcTools: settings.enableLifeArcTools,
+    setEnableLifeArcTools: (enabled: boolean) => setSettings({ ...settings, enableLifeArcTools: enabled }),
+  };
+}
+
+// ============================================================================
+// v75: Deep Companion Wisdom Layer
+// ============================================================================
+
+interface WisdomMoment {
+  id: string;
+  context: string;
+  wisdom: string;
+  resonance?: number;
+  createdAt: string;
+}
+
+interface CompanionWisdomSettings {
+  enableDeepWisdom: boolean;
+  wisdomIntensity: 'subtle' | 'gentle' | 'present';
+  showWisdomInTransitions: boolean;
+  showWisdomInReflections: boolean;
+}
+
+const defaultCompanionWisdomSettings: CompanionWisdomSettings = {
+  enableDeepWisdom: false,
+  wisdomIntensity: 'subtle',
+  showWisdomInTransitions: false,
+  showWisdomInReflections: false,
+};
+
+export function useCompanionWisdom() {
+  const [settings, setSettings] = useLocalStorage<CompanionWisdomSettings>(
+    'companion-wisdom-settings',
+    defaultCompanionWisdomSettings
+  );
+  const [moments, setMoments] = useLocalStorage<WisdomMoment[]>(
+    'wisdom-moments',
+    []
+  );
+
+  const addWisdomMoment = (context: string, wisdom: string) => {
+    const newMoment: WisdomMoment = {
+      id: Date.now().toString(),
+      context,
+      wisdom,
+      createdAt: new Date().toISOString(),
+    };
+    setMoments([...moments, newMoment]);
+    return newMoment;
+  };
+
+  const markResonance = (id: string, resonance: number) => {
+    setMoments(moments.map(m => m.id === id ? { ...m, resonance } : m));
+  };
+
+  const getWisdomMessage = (context?: string): string => {
+    const generalWisdom = [
+      "You're doing something meaningful here.",
+      "Your pace is exactly right for now.",
+      "What you're building with yourself matters.",
+      "This takes time, and that's okay.",
+      "You know more than you think you do.",
+      "Trust what feels true for you.",
+      "Small steps are still steps.",
+      "You're allowed to rest and return.",
+    ];
+
+    const transitionWisdom = [
+      "Transitions take the time they take.",
+      "You don't have to rush through this.",
+      "Between places is still a place.",
+      "What you're leaving still matters.",
+      "What you're moving toward will wait.",
+    ];
+
+    const reflectionWisdom = [
+      "Looking back is part of moving forward.",
+      "Your patterns tell a story.",
+      "What you notice matters.",
+      "You're learning yourself.",
+      "Each reflection adds to the whole.",
+    ];
+
+    if (context === 'transition' && settings.showWisdomInTransitions) {
+      return transitionWisdom[Math.floor(Math.random() * transitionWisdom.length)];
+    }
+    if (context === 'reflection' && settings.showWisdomInReflections) {
+      return reflectionWisdom[Math.floor(Math.random() * reflectionWisdom.length)];
+    }
+    return generalWisdom[Math.floor(Math.random() * generalWisdom.length)];
+  };
+
+  const getPresenceLevel = (): string => {
+    switch (settings.wisdomIntensity) {
+      case 'subtle': return 'quietly present';
+      case 'gentle': return 'gently alongside';
+      case 'present': return 'warmly with you';
+      default: return 'here';
+    }
+  };
+
+  return {
+    settings,
+    updateSettings: (updates: Partial<CompanionWisdomSettings>) => setSettings({ ...settings, ...updates }),
+    moments,
+    addWisdomMoment,
+    markResonance,
+    getWisdomMessage,
+    getPresenceLevel,
+    enableDeepWisdom: settings.enableDeepWisdom,
+    setEnableDeepWisdom: (enabled: boolean) => setSettings({ ...settings, enableDeepWisdom: enabled }),
+  };
+}

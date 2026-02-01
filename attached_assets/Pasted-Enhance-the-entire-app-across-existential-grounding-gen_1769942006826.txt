@@ -1,0 +1,76 @@
+Enhance the entire app across existential grounding, gentle expansion, restoration, inner spaciousness, and deep companion stillness. Do not change any navigation, routes, data structures, or core logic. Do not remove or replace anything. Only enrich, expand, and refine what already exists.
+
+v76 — Existential Grounding & Deep Orientation Layer
+Add gentle, optional existential grounding tools:
+• 	optional “where I am in my life right now” reflections
+• 	optional “what feels real beneath everything else”
+• 	optional “what I’m standing on today”
+• 	optional “what I’m moving toward without trying”
+• 	optional “what feels like my centre”
+• 	optional “what I return to when I’m lost”
+All existential tools must be user‑defined and non‑directive.
+
+v77 — Expansion, Growth Edges & Gentle Stretching Layer
+Support gentle, pressure‑free growth:
+• 	optional “my growth edges” reflections
+• 	optional “places I’m slowly expanding into”
+• 	optional “things that feel just‑beyond‑possible”
+• 	optional “tiny stretches I might try”
+• 	optional “what I’m curious about becoming”
+• 	optional “what feels like a gentle next horizon”
+All expansion tools must remain soft and optional.
+
+v78 — Restoration, Rest & Inner Replenishment Layer
+Support deep rest and replenishment:
+• 	optional “I need to rest” mode
+• 	optional “I need to soften everything” mode
+• 	optional “restorative micro‑rituals”
+• 	optional “what replenishes me” mapping
+• 	optional “I need to be held gently” prompts
+• 	optional “I need to stop here” grounding
+All restoration tools must be sensory‑safe and shame‑free.
+
+v79 — Deep Inner Space, Silence & Spaciousness Layer
+Introduce optional tools for silence and spaciousness:
+• 	optional “quiet space” mode
+• 	optional “wordless grounding”
+• 	optional “soft presence without guidance”
+• 	optional “I need space to breathe” mode
+• 	optional “hold space for me” sequences
+• 	optional “I don’t want words right now” toggle
+All spaciousness tools must be non‑intrusive and user‑led.
+
+v80 — Deep Companion Stillness & Presence Layer
+Strengthen the app’s ability to hold the user in stillness:
+• 	deeper quiet‑presence microcopy
+• 	more grounded transitions into silence
+• 	more attuned pacing for low‑capacity states
+• 	a sense of “I’m here with you even in the quiet”
+• 	consistent emotional spaciousness
+• 	a gentle, steady, non‑intrusive presence
+This presence must remain subtle and ND‑aligned.
+
+Global Requirements
+Across v76–80:
+• 	maintain ND‑friendly tone
+• 	maintain emotional safety
+• 	maintain simplicity
+• 	maintain calm pacing
+• 	maintain non‑clinical language
+• 	maintain local‑only privacy
+• 	maintain predictable navigation
+• 	maintain user choice at every step
+• 	maintain gentle, non‑directive guidance
+
+Stability Requirements
+Do not modify:
+• 	navigation
+• 	sidebar structure
+• 	routes
+• 	data models
+• 	background wrapper
+• 	motion system
+• 	supportive message engine logic
+• 	any existing components
+• 	any existing features
+Only enrich, expand, and refine

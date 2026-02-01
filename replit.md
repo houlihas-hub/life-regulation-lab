@@ -51,3 +51,26 @@ Ongoing development focuses on performance, accessibility, personalization, loca
 - **Framer Motion**: Animation library.
 - **date-fns**: JavaScript date utility library.
 - **localStorage**: Browser API for all client-side data persistence.
+
+## Enhancement Layers (v56-v75)
+
+### v56-v60 Enhancement Pass
+- **v56: Sensory Intelligence** (`useSensoryIntelligence`): 7 sensory modes, multi-sensory profiles
+- **v57: Long-Arc Growth** (`useLongArcGrowth`): Growth milestones, journey timeline
+- **v58: Adaptive Guidance** (`useAdaptiveGuidance`): 6 guidance modes, energy-aware suggestions
+- **v59: Internal Wisdom** (`useInternalWisdom`): Wisdom insights, inner guidance patterns
+- **v60: App Resilience** (`useAppResilience`): Health monitoring, data backup/restore
+
+### v66-v70 Enhancement Pass
+- **v66: Identity Understanding** (`useIdentityUnderstanding`): Parts of me, roles, inner landscape
+- **v67: Transition Support** (`useTransitionSupport`): Before/after grounding, between mode
+- **v68: Renewal Support** (`useRenewalSupport`): Gentle return, re-emergence, capacity rebuilding
+- **v69: Deep Integration** (`useDeepIntegration`): Life anchors, through-lines, patterns
+- **v70: Deep Companion Continuity** (`useDeepCompanionContinuity`): Long-arc warmth, seasonal awareness
+
+### v71-v75 Enhancement Pass
+- **v71: Meaning & Values** (`useMeaningOrientation`): What matters, values, orientation, protect/honour
+- **v72: Possibility Horizons** (`usePossibilityHorizons`): Creative sparks, exploration, tiny experiments
+- **v73: Deep Grounding** (`useDeepGrounding`): Grounding sequences, safety anchors, slow-down mode
+- **v74: Life-Arc Continuity** (`useLifeArcContinuity`): Shifted over time, evolving story
+- **v75: Companion Wisdom** (`useCompanionWisdom`): Deeper wisdom, grounded presence, emotional resonance

@@ -1,11 +1,11 @@
-import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity } from "@/hooks/use-data";
+import { useSettings, usePractitionerMode, useSubscription, TIER_INFO, useAppPreferences, useContextAwareFlow, useMultiModalExpression, useDeepReflection, useEcosystemLinking, useAppStability, useEmotionalAttunement, useCompanionIdentity, useRitualsRhythms, useFlowIntelligence, useSensoryIntelligence, useLongArcGrowth, useAdaptiveGuidance, useInternalWisdom, useAppResilience, useIdentityUnderstanding, useTransitionSupport, useRenewalSupport, useDeepIntegration, useDeepCompanionContinuity, useMeaningOrientation, usePossibilityHorizons, useDeepGrounding, useLifeArcContinuity, useCompanionWisdom } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { TierBadge } from "@/components/PaywallGate";
-import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity } from "lucide-react";
+import { AlertTriangle, Download, Upload, Moon, Sun, Contrast, Palette, Lock, Shield, Info, Users, Heart, Crown, ArrowRight, FileText, ChevronRight, Sliders, Eye, Zap, Type, Focus, Sparkles, Flower, Flame, Clock, Palette as PaletteIcon, BookOpen, Link2, Activity, Bookmark, Star, Lightbulb, Volume2, VolumeX, Glasses, MessageCircle, TrendingUp, Compass, Brain, Wrench, HeartHandshake, Timer, ListChecks, Save, User, Repeat, RefreshCw, Anchor, Infinity, Target, Wand2, Wind, History, GraduationCap } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useMicroMessage } from "@/components/ui/micro-message";
@@ -39,6 +39,13 @@ export default function Settings() {
   const { settings: renewalSettings, updateSettings: updateRenewalSettings } = useRenewalSupport();
   const { enableIntegration, setEnableIntegration } = useDeepIntegration();
   const { enableDeepContinuity, setEnableDeepContinuity } = useDeepCompanionContinuity();
+  
+  // v71-v75 hooks
+  const { enableMeaningTools, setEnableMeaningTools } = useMeaningOrientation();
+  const { enablePossibilityTools, setEnablePossibilityTools } = usePossibilityHorizons();
+  const { enableDeepGrounding, setEnableDeepGrounding, enableSlowDownMode, setEnableSlowDownMode } = useDeepGrounding();
+  const { enableLifeArcTools, setEnableLifeArcTools } = useLifeArcContinuity();
+  const { enableDeepWisdom, setEnableDeepWisdom } = useCompanionWisdom();
   
   useEffect(() => {
     applyPreferencesToDocument();
@@ -1211,6 +1218,155 @@ export default function Settings() {
                 checked={enableDeepContinuity}
                 onCheckedChange={(checked) => { setEnableDeepContinuity(checked); showMessage('settings_save'); }}
                 data-testid="switch-deep-continuity"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v71: Meaning, Values & Inner Orientation */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="w-5 h-5 text-primary" />
+              Meaning & Values
+            </CardTitle>
+            <CardDescription>Gentle tools for exploring what matters to you.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Meaning Tools</Label>
+                  <p className="text-xs text-muted-foreground">What matters, values, orientation, what to protect/honour</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableMeaningTools}
+                onCheckedChange={(checked) => { setEnableMeaningTools(checked); showMessage('settings_save'); }}
+                data-testid="switch-meaning-tools"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v72: Expansion, Possibility & Creative Horizons */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Wand2 className="w-5 h-5 text-primary" />
+              Possibility & Creative Horizons
+            </CardTitle>
+            <CardDescription>Playful exploration without pressure.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Possibility Tools</Label>
+                  <p className="text-xs text-muted-foreground">Creative sparks, ideas to explore, tiny experiments</p>
+                </div>
+              </div>
+              <Switch
+                checked={enablePossibilityTools}
+                onCheckedChange={(checked) => { setEnablePossibilityTools(checked); showMessage('settings_save'); }}
+                data-testid="switch-possibility-tools"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v73: Deep Grounding, Safety & Inner Stability */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Wind className="w-5 h-5 text-primary" />
+              Deep Grounding & Safety
+            </CardTitle>
+            <CardDescription>Tools for feeling anchored and stable.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Anchor className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Deep Grounding</Label>
+                  <p className="text-xs text-muted-foreground">Grounding sequences, safety anchors, micro-steps</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDeepGrounding}
+                onCheckedChange={(checked) => { setEnableDeepGrounding(checked); showMessage('settings_save'); }}
+                data-testid="switch-deep-grounding"
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Slow Me Down Mode</Label>
+                  <p className="text-xs text-muted-foreground">"Slow me down gently" pacing support</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableSlowDownMode}
+                onCheckedChange={(checked) => { setEnableSlowDownMode(checked); showMessage('settings_save'); }}
+                data-testid="switch-slow-down-mode"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v74: Life-Arc Continuity & Long-Term Integration */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <History className="w-5 h-5 text-primary" />
+              Life-Arc Continuity
+            </CardTitle>
+            <CardDescription>Gentle reflection across months, years, and seasons.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <TrendingUp className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Life-Arc Tools</Label>
+                  <p className="text-xs text-muted-foreground">How you've shifted, what stayed true, evolving story</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableLifeArcTools}
+                onCheckedChange={(checked) => { setEnableLifeArcTools(checked); showMessage('settings_save'); }}
+                data-testid="switch-life-arc-tools"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* v75: Deep Companion Wisdom */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <GraduationCap className="w-5 h-5 text-primary" />
+              Companion Wisdom
+            </CardTitle>
+            <CardDescription>A quiet, wise, emotionally coherent presence.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Lightbulb className="w-4 h-4 text-muted-foreground" />
+                <div>
+                  <Label>Deep Wisdom</Label>
+                  <p className="text-xs text-muted-foreground">Subtle wisdom woven through your experience</p>
+                </div>
+              </div>
+              <Switch
+                checked={enableDeepWisdom}
+                onCheckedChange={(checked) => { setEnableDeepWisdom(checked); showMessage('settings_save'); }}
+                data-testid="switch-deep-wisdom"
               />
             </div>
           </CardContent>
