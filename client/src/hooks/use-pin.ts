@@ -5,6 +5,8 @@
  * Use this hook to access PIN state in React components.
  * 
  * Includes biometric authentication support via WebAuthn.
+ * Biometric state is centralized in the PIN manager so all hook
+ * instances stay in sync.
  */
 
 import { useState, useEffect, useCallback } from 'react';
@@ -23,7 +25,7 @@ export interface UsePinResult {
   isLoading: boolean;
   hasPendingMigration: boolean;
   
-  // Biometric state
+  // Biometric state (from centralized pinManager)
   biometricAvailable: boolean;
   biometricEnabled: boolean;
   
@@ -46,15 +48,13 @@ export function usePin(): UsePinResult {
     state: 'checking',
     error: null,
     attempts: 0,
+    biometricAvailable: false,
+    biometricEnabled: false,
   });
   const [isLoading, setIsLoading] = useState(false);
   const [hasPendingMigration, setHasPendingMigration] = useState(false);
-  
-  // Biometric state
-  const [biometricAvailable, setBiometricAvailable] = useState(false);
-  const [biometricEnabled, setBiometricEnabled] = useState(false);
 
-  // Subscribe to PIN manager state changes
+  // Subscribe to PIN manager state changes (includes biometric state)
   useEffect(() => {
     const unsubscribe = pinManager.subscribe((newState) => {
       setPinState(newState);
@@ -63,22 +63,15 @@ export function usePin(): UsePinResult {
     return unsubscribe;
   }, []);
 
-  // Check for pending migration and biometric availability on mount
+  // Check for pending migration on mount
   useEffect(() => {
     setHasPendingMigration(hasDataToMigrate());
-    
-    // Check biometric availability
-    pinManager.isBiometricAvailable().then(setBiometricAvailable);
-    pinManager.isBiometricEnabled().then(setBiometricEnabled);
   }, []);
 
   const initialize = useCallback(async () => {
     setIsLoading(true);
     try {
       await pinManager.initialize();
-      // Refresh biometric state after initialize
-      const enabled = await pinManager.isBiometricEnabled();
-      setBiometricEnabled(enabled);
     } finally {
       setIsLoading(false);
     }
@@ -138,8 +131,6 @@ export function usePin(): UsePinResult {
       if (typeof localStorage !== 'undefined') {
         localStorage.clear();
       }
-      // Reset biometric state
-      setBiometricEnabled(false);
     } finally {
       setIsLoading(false);
     }
@@ -157,9 +148,7 @@ export function usePin(): UsePinResult {
     setIsLoading(true);
     try {
       const success = await pinManager.enableBiometrics(currentPin);
-      if (success) {
-        setBiometricEnabled(true);
-      }
+      // State is updated centrally by pinManager and pushed to all subscribers
       return success;
     } finally {
       setIsLoading(false);
@@ -170,7 +159,7 @@ export function usePin(): UsePinResult {
     setIsLoading(true);
     try {
       await pinManager.disableBiometrics();
-      setBiometricEnabled(false);
+      // State is updated centrally by pinManager and pushed to all subscribers
     } finally {
       setIsLoading(false);
     }
@@ -191,12 +180,7 @@ export function usePin(): UsePinResult {
         setHasPendingMigration(false);
       }
       
-      // If biometric failed, the credential may have been removed
-      if (!success) {
-        const stillEnabled = await pinManager.isBiometricEnabled();
-        setBiometricEnabled(stillEnabled);
-      }
-      
+      // State is updated centrally by pinManager (including biometricEnabled)
       return success;
     } finally {
       setIsLoading(false);
@@ -211,9 +195,9 @@ export function usePin(): UsePinResult {
     isLoading,
     hasPendingMigration,
     
-    // Biometric state
-    biometricAvailable,
-    biometricEnabled,
+    // Biometric state (from centralized pinManager)
+    biometricAvailable: pinState.biometricAvailable,
+    biometricEnabled: pinState.biometricEnabled,
     
     // PIN actions
     initialize,

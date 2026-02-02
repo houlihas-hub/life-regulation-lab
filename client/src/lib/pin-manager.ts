@@ -27,6 +27,9 @@ export interface PinManagerState {
   state: PinState;
   error: string | null;
   attempts: number;
+  // Biometric state - centralized for all consumers
+  biometricAvailable: boolean;
+  biometricEnabled: boolean;
 }
 
 // Callback for state changes
@@ -37,6 +40,8 @@ let currentState: PinManagerState = {
   state: 'checking',
   error: null,
   attempts: 0,
+  biometricAvailable: false,
+  biometricEnabled: false,
 };
 
 const listeners: Set<StateChangeCallback> = new Set();
@@ -87,6 +92,8 @@ export function getState(): PinManagerState {
 export async function initialize(): Promise<PinState> {
   // If already unlocked, don't reinitialize
   if (currentState.state === 'unlocked' && secureStorage.isUnlocked()) {
+    // Still check biometric state in case it changed
+    await refreshBiometricState();
     return 'unlocked';
   }
 
@@ -94,6 +101,7 @@ export async function initialize(): Promise<PinState> {
   if (currentState.state !== 'checking' && currentState.state !== 'error') {
     // Check if we're still in a valid state
     if (secureStorage.isUnlocked()) {
+      await refreshBiometricState();
       setState({ state: 'unlocked', error: null });
       return 'unlocked';
     }
@@ -102,6 +110,9 @@ export async function initialize(): Promise<PinState> {
   setState({ state: 'checking', error: null });
 
   try {
+    // Check biometric availability and enabled state
+    await refreshBiometricState();
+
     const pinExists = await secureStorage.isPinSetUp();
 
     if (pinExists) {
@@ -120,6 +131,25 @@ export async function initialize(): Promise<PinState> {
     const error = err instanceof Error ? err.message : 'Unknown error';
     setState({ state: 'error', error });
     return 'error';
+  }
+}
+
+/**
+ * Refresh biometric availability and enabled state
+ * Called during initialize and after enable/disable
+ * Handles errors gracefully to avoid blocking initialize
+ */
+async function refreshBiometricState(): Promise<void> {
+  try {
+    const [available, enabled] = await Promise.all([
+      isWebAuthnAvailable(),
+      secureStorage.isBiometricEnabled(),
+    ]);
+    setState({ biometricAvailable: available, biometricEnabled: enabled });
+  } catch (err) {
+    console.warn('[PinManager] Failed to refresh biometric state:', err);
+    // Default to unavailable on error - don't block app initialization
+    setState({ biometricAvailable: false, biometricEnabled: false });
   }
 }
 
@@ -281,6 +311,9 @@ export async function enableBiometrics(currentPin: string): Promise<boolean> {
 
   // Step 4: Store the credential for later authentication
   await secureStorage.storeBiometricCredential(credential);
+  
+  // Step 5: Update centralized state so all consumers know biometrics is enabled
+  setState({ biometricEnabled: true });
   console.log('[PinManager] Biometrics enabled successfully');
   
   return true;
@@ -291,6 +324,8 @@ export async function enableBiometrics(currentPin: string): Promise<boolean> {
  */
 export async function disableBiometrics(): Promise<void> {
   await secureStorage.removeBiometricCredential();
+  // Update centralized state so all consumers know biometrics is disabled
+  setState({ biometricEnabled: false });
   console.log('[PinManager] Biometrics disabled');
 }
 
@@ -326,7 +361,8 @@ export async function unlockWithBiometrics(): Promise<boolean> {
     // PIN from biometrics didn't work - credential may be stale
     console.error('[PinManager] Biometric PIN failed to unlock - removing stale credential');
     await secureStorage.removeBiometricCredential();
-    setState({ error: 'Biometric data was outdated. Please use your PIN.' });
+    // Update state so all consumers know biometrics is no longer enabled
+    setState({ biometricEnabled: false, error: 'Biometric data was outdated. Please use your PIN.' });
     return false;
   }
 }

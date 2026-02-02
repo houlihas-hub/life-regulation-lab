@@ -57,7 +57,7 @@ export function PinEntry({
   const [biometricError, setBiometricError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Attempt biometric unlock on mount if available and enabled
+  // Attempt biometric unlock when biometrics become available and enabled
   useEffect(() => {
     if (biometricAvailable && biometricEnabled && onBiometricUnlock) {
       // Small delay to let the UI render first
@@ -66,7 +66,7 @@ export function PinEntry({
       }, 500);
       return () => clearTimeout(timer);
     }
-  }, []); // Only on mount
+  }, [biometricAvailable, biometricEnabled, onBiometricUnlock, handleBiometricUnlock]);
 
   // Focus input on mount (after biometric attempt)
   useEffect(() => {
