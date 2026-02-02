@@ -13,6 +13,12 @@
  */
 
 import { secureStorage } from './secure-storage';
+import { 
+  isWebAuthnAvailable, 
+  registerBiometricCredential, 
+  authenticateWithBiometrics,
+  type BiometricCredential 
+} from './webauthn';
 
 // PIN state types
 export type PinState = 'checking' | 'setup' | 'locked' | 'unlocked' | 'error';
@@ -225,6 +231,106 @@ export function validatePinFormat(pin: string): {
   return { valid: true, error: null };
 }
 
+// ============================================================================
+// BIOMETRIC AUTHENTICATION
+// ============================================================================
+
+/**
+ * Check if biometric authentication is available on this device
+ * Returns true if WebAuthn platform authenticator is available
+ */
+export async function isBiometricAvailable(): Promise<boolean> {
+  return isWebAuthnAvailable();
+}
+
+/**
+ * Check if biometric authentication is currently enabled
+ * Returns true if a biometric credential is stored
+ */
+export async function isBiometricEnabled(): Promise<boolean> {
+  return secureStorage.isBiometricEnabled();
+}
+
+/**
+ * Enable biometric authentication
+ * Must be called AFTER the user has unlocked with their PIN
+ * 
+ * @param currentPin - The user's current PIN (needed to encrypt for biometric unlock)
+ * @returns true if biometrics were successfully enabled
+ */
+export async function enableBiometrics(currentPin: string): Promise<boolean> {
+  // Step 1: Verify we're unlocked (user has already entered PIN)
+  if (!isUnlocked()) {
+    setState({ error: 'Must be unlocked to enable biometrics' });
+    return false;
+  }
+
+  // Step 2: Check if biometrics are available
+  const available = await isWebAuthnAvailable();
+  if (!available) {
+    setState({ error: 'Biometrics not available on this device' });
+    return false;
+  }
+
+  // Step 3: Register WebAuthn credential
+  const credential = await registerBiometricCredential(currentPin);
+  if (!credential) {
+    setState({ error: 'Failed to enable biometrics. Please try again.' });
+    return false;
+  }
+
+  // Step 4: Store the credential for later authentication
+  await secureStorage.storeBiometricCredential(credential);
+  console.log('[PinManager] Biometrics enabled successfully');
+  
+  return true;
+}
+
+/**
+ * Disable biometric authentication
+ */
+export async function disableBiometrics(): Promise<void> {
+  await secureStorage.removeBiometricCredential();
+  console.log('[PinManager] Biometrics disabled');
+}
+
+/**
+ * Attempt to unlock using biometric authentication
+ * Falls back to requiring PIN if biometrics fail
+ * 
+ * @returns true if unlocked successfully with biometrics
+ */
+export async function unlockWithBiometrics(): Promise<boolean> {
+  // Step 1: Get stored biometric credential
+  const credential = await secureStorage.getBiometricCredential();
+  if (!credential) {
+    console.log('[PinManager] No biometric credential stored');
+    return false;
+  }
+
+  // Step 2: Attempt biometric authentication
+  const result = await authenticateWithBiometrics(credential as BiometricCredential);
+  if (!result.success || !result.pin) {
+    console.log('[PinManager] Biometric authentication failed:', result.error);
+    // Don't set error state - let user fall back to PIN
+    return false;
+  }
+
+  // Step 3: Use the decrypted PIN to unlock storage
+  const unlocked = await secureStorage.unlock(result.pin);
+  if (unlocked) {
+    setState({ state: 'unlocked', error: null, attempts: 0 });
+    console.log('[PinManager] Unlocked with biometrics');
+    return true;
+  } else {
+    // PIN from biometrics didn't work - credential may be stale
+    console.error('[PinManager] Biometric PIN failed to unlock - removing stale credential');
+    await secureStorage.removeBiometricCredential();
+    setState({ error: 'Biometric data was outdated. Please use your PIN.' });
+    return false;
+  }
+}
+
 // Export the PIN manager interface
 export const pinManager = {
   subscribe,
@@ -236,6 +342,12 @@ export const pinManager = {
   resetAll,
   isUnlocked,
   validatePinFormat,
+  // Biometric authentication
+  isBiometricAvailable,
+  isBiometricEnabled,
+  enableBiometrics,
+  disableBiometrics,
+  unlockWithBiometrics,
 };
 
 export default pinManager;

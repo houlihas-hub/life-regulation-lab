@@ -9,6 +9,7 @@
  * - Clear feedback
  * - Non-threatening error messages
  * - Option to reset if truly forgotten
+ * - Optional biometric authentication for convenience
  */
 
 import { useState, useCallback, useEffect, useRef } from 'react';
@@ -28,30 +29,58 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { Lock, Eye, EyeOff, AlertCircle, Trash2 } from 'lucide-react';
+import { Lock, Eye, EyeOff, AlertCircle, Trash2, Fingerprint } from 'lucide-react';
 
 interface PinEntryProps {
   onUnlock: (pin: string) => Promise<boolean>;
   onReset: () => Promise<void>;
+  onBiometricUnlock?: () => Promise<boolean>;
   error: string | null;
   attempts: number;
   isLoading: boolean;
+  biometricAvailable?: boolean;
+  biometricEnabled?: boolean;
 }
 
-export function PinEntry({ onUnlock, onReset, error, attempts, isLoading }: PinEntryProps) {
+export function PinEntry({ 
+  onUnlock, 
+  onReset, 
+  onBiometricUnlock,
+  error, 
+  attempts, 
+  isLoading,
+  biometricAvailable = false,
+  biometricEnabled = false,
+}: PinEntryProps) {
   const [pin, setPin] = useState('');
   const [showPin, setShowPin] = useState(false);
+  const [biometricError, setBiometricError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input on mount
+  // Attempt biometric unlock on mount if available and enabled
   useEffect(() => {
-    inputRef.current?.focus();
+    if (biometricAvailable && biometricEnabled && onBiometricUnlock) {
+      // Small delay to let the UI render first
+      const timer = setTimeout(() => {
+        handleBiometricUnlock();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, []); // Only on mount
+
+  // Focus input on mount (after biometric attempt)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 600);
+    return () => clearTimeout(timer);
   }, []);
 
   const handlePinChange = useCallback((value: string) => {
     // Only allow digits, max 6
     const cleaned = value.replace(/\D/g, '').slice(0, 6);
     setPin(cleaned);
+    setBiometricError(null); // Clear biometric error when typing
   }, []);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
@@ -69,6 +98,21 @@ export function PinEntry({ onUnlock, onReset, error, attempts, isLoading }: PinE
     await onReset();
   }, [onReset]);
 
+  const handleBiometricUnlock = useCallback(async () => {
+    if (!onBiometricUnlock) return;
+    
+    setBiometricError(null);
+    const success = await onBiometricUnlock();
+    
+    if (!success) {
+      // Don't show error if user just cancelled - focus on PIN input
+      inputRef.current?.focus();
+    }
+  }, [onBiometricUnlock]);
+
+  // Show biometric button if available and enabled
+  const showBiometricButton = biometricAvailable && biometricEnabled && onBiometricUnlock;
+
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <Card className="w-full max-w-md">
@@ -78,11 +122,48 @@ export function PinEntry({ onUnlock, onReset, error, attempts, isLoading }: PinE
           </div>
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
           <CardDescription className="text-base">
-            Enter your PIN to access your data
+            {showBiometricButton 
+              ? 'Use biometrics or enter your PIN to continue'
+              : 'Enter your PIN to access your data'
+            }
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
+          {/* Biometric unlock button - shown prominently if available */}
+          {showBiometricButton && (
+            <div className="space-y-3">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full h-14 text-base gap-3"
+                onClick={handleBiometricUnlock}
+                disabled={isLoading}
+                data-testid="button-biometric-unlock"
+              >
+                <Fingerprint className="w-6 h-6" />
+                Use Face ID / Touch ID
+              </Button>
+              
+              {biometricError && (
+                <p className="text-sm text-muted-foreground text-center">
+                  {biometricError}
+                </p>
+              )}
+              
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground">
+                    or use your PIN
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="pin">Your PIN</Label>

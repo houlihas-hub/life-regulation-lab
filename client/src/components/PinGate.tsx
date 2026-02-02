@@ -35,6 +35,10 @@ export function PinGate({ children }: PinGateProps) {
     setupPin,
     unlock,
     resetAll,
+    // Biometric authentication
+    biometricAvailable,
+    biometricEnabled,
+    unlockWithBiometrics,
   } = usePin();
 
   // Initialize PIN manager on mount
@@ -66,15 +70,18 @@ export function PinGate({ children }: PinGateProps) {
     );
   }
 
-  // Locked state - show PIN entry
+  // Locked state - show PIN entry (with optional biometric unlock)
   if (state === 'locked') {
     return (
       <PinEntry
         onUnlock={unlock}
         onReset={resetAll}
+        onBiometricUnlock={unlockWithBiometrics}
         error={error}
         attempts={attempts}
         isLoading={isLoading}
+        biometricAvailable={biometricAvailable}
+        biometricEnabled={biometricEnabled}
       />
     );
   }

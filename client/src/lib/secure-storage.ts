@@ -53,6 +53,7 @@ const DB_VERSION = 1;
 const PIN_VERIFICATION_KEY = '__pin_verification__';
 const SALT_META_KEY = '__encryption_salt__';
 const MIGRATION_COMPLETE_KEY = '__migration_complete__';
+const BIOMETRIC_CREDENTIAL_KEY = '__biometric_credential__';
 
 // Singleton state
 const state: StorageState = {
@@ -301,6 +302,66 @@ export function getCurrentKey(): CryptoKey | null {
   return state.key;
 }
 
+// ============================================================================
+// BIOMETRIC CREDENTIAL STORAGE
+// ============================================================================
+
+/**
+ * Biometric credential structure (imported from webauthn.ts)
+ * Stored in metadata (unencrypted) since it's needed before unlock
+ */
+interface StoredBiometricCredential {
+  credentialId: string;
+  encryptedPin: string;
+  biometricSecret: string;
+  createdAt: number;
+}
+
+/**
+ * Store biometric credential for later authentication
+ * This is stored in metadata (not encrypted) because we need it BEFORE unlock
+ * 
+ * Security: The credential only allows authentication, not data access.
+ * The encryptedPin requires the biometricSecret to decrypt, and WebAuthn
+ * authentication is required before we use the secret.
+ * 
+ * @param credential - Biometric credential from WebAuthn registration
+ */
+export async function storeBiometricCredential(
+  credential: StoredBiometricCredential
+): Promise<void> {
+  const db = await openDatabase();
+  await db.put('meta', credential, BIOMETRIC_CREDENTIAL_KEY);
+  console.log('[SecureStorage] Biometric credential stored');
+}
+
+/**
+ * Retrieve stored biometric credential
+ * Returns null if no biometric credential is stored
+ */
+export async function getBiometricCredential(): Promise<StoredBiometricCredential | null> {
+  const db = await openDatabase();
+  const credential = await db.get('meta', BIOMETRIC_CREDENTIAL_KEY) as StoredBiometricCredential | undefined;
+  return credential || null;
+}
+
+/**
+ * Check if biometric authentication is enabled
+ */
+export async function isBiometricEnabled(): Promise<boolean> {
+  const credential = await getBiometricCredential();
+  return credential !== null;
+}
+
+/**
+ * Remove biometric credential (disable biometrics)
+ */
+export async function removeBiometricCredential(): Promise<void> {
+  const db = await openDatabase();
+  await db.delete('meta', BIOMETRIC_CREDENTIAL_KEY);
+  console.log('[SecureStorage] Biometric credential removed');
+}
+
 // Export the secure storage interface
 export const secureStorage = {
   isPinSetUp,
@@ -317,6 +378,11 @@ export const secureStorage = {
   markMigrationComplete,
   getCurrentSalt,
   getCurrentKey,
+  // Biometric authentication
+  storeBiometricCredential,
+  getBiometricCredential,
+  isBiometricEnabled,
+  removeBiometricCredential,
 };
 
 export default secureStorage;
