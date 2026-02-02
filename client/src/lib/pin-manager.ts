@@ -76,14 +76,34 @@ export function getState(): PinManagerState {
 /**
  * Initialize the PIN manager
  * Call this on app startup to determine initial state
+ * If already unlocked, preserves that state
  */
 export async function initialize(): Promise<PinState> {
+  // If already unlocked, don't reinitialize
+  if (currentState.state === 'unlocked' && secureStorage.isUnlocked()) {
+    return 'unlocked';
+  }
+
+  // If actively checking, return current state
+  if (currentState.state !== 'checking' && currentState.state !== 'error') {
+    // Check if we're still in a valid state
+    if (secureStorage.isUnlocked()) {
+      setState({ state: 'unlocked', error: null });
+      return 'unlocked';
+    }
+  }
+
   setState({ state: 'checking', error: null });
 
   try {
     const pinExists = await secureStorage.isPinSetUp();
 
     if (pinExists) {
+      // Check if already unlocked (storage key in memory)
+      if (secureStorage.isUnlocked()) {
+        setState({ state: 'unlocked', error: null });
+        return 'unlocked';
+      }
       setState({ state: 'locked' });
       return 'locked';
     } else {
