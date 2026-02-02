@@ -40,11 +40,18 @@ The application is prepared for distribution on Apple App Store and Google Play 
 ### Tone & Language
 All application text is aligned with warm, supportive, ND-friendly language, replacing clinical terms with more human-centered microcopy and promoting a gentle, encouraging tone.
 
-## External Dependencies
-- **React**: Frontend JavaScript library.
-- **TypeScript**: Typed superset of JavaScript.
+## Technical Stack (cleaned 2026-02-02)
+- **React 18.3.1**: Frontend JavaScript library.
+- **TypeScript 5.6.3**: Typed superset of JavaScript.
+- **Vite 7.3.0**: Frontend bundler and dev server.
+- **Express 5.0.1**: Static file server only (no API routes).
 - **Wouter**: Small routing library.
-- **TailwindCSS**: Utility-first CSS framework for styling.
+- **TailwindCSS 3.4.17**: Utility-first CSS framework for styling.
 - **Recharts**: Charting library for data visualization.
 - **Framer Motion**: Animation library.
 - **date-fns**: JavaScript date utility library.
+- **idb**: IndexedDB wrapper for encrypted local storage.
+- **Zod**: Schema validation (used for frontend type safety).
+
+### Backend Reality
+Express serves static files only. There are **no API routes** and **no database**. All data is stored locally in the browser using encrypted IndexedDB. The drizzle-orm, drizzle-zod, drizzle-kit, and PostgreSQL dependencies were removed as unused legacy artifacts (2026-02-02).

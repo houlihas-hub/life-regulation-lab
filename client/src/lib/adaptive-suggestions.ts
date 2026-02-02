@@ -2,6 +2,15 @@ import { Cycle, Experiment } from "@shared/schema";
 import { BodyFactorEntry, Protocol } from "@/hooks/use-data";
 import { PatternMemory, getPatternMemory, getTopTriggers, getBestActions, getStrongCorrelations } from "./pattern-memory";
 
+// Helper to convert string strength to numeric value for comparisons
+function strengthToNumber(strength: 'strong' | 'moderate' | 'weak'): number {
+  switch (strength) {
+    case 'strong': return 0.8;
+    case 'moderate': return 0.6;
+    case 'weak': return 0.3;
+  }
+}
+
 export interface Suggestion {
   id: string;
   type: 'action' | 'warning' | 'insight' | 'protocol' | 'experiment' | 'om_update';
@@ -393,7 +402,8 @@ export function generateOMUpdateSuggestions(
   // Check for correlations to add to Early Signs
   const correlations = getStrongCorrelations(memory);
   correlations.forEach(corr => {
-    if (corr.strength >= 0.5) {
+    const numericStrength = strengthToNumber(corr.strength);
+    if (numericStrength >= 0.5) {
       const factorLabel = corr.factor === 'sleep' ? 'poor sleep' 
         : corr.factor === 'hydration' ? 'low hydration'
         : corr.factor === 'sensoryLoad' ? 'high sensory load'
@@ -403,9 +413,9 @@ export function generateOMUpdateSuggestions(
       suggestions.push({
         id: `om-corr-${corr.factor}`,
         type: 'warning',
-        priority: corr.strength >= 0.7 ? 'high' : 'medium',
+        priority: numericStrength >= 0.7 ? 'high' : 'medium',
         title: `${factorLabel} linked to shutdowns`,
-        description: `Strong correlation (${Math.round(corr.strength * 100)}%) between ${factorLabel} and shutdown risk`,
+        description: `Strong correlation (${Math.round(numericStrength * 100)}%) between ${factorLabel} and shutdown risk`,
         targetSection: 'Early Signs',
         reason: `Your data shows a clear pattern. Recording this as an early warning sign may help you intervene earlier.`,
         dismissible: true,
