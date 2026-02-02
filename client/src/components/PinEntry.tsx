@@ -57,25 +57,6 @@ export function PinEntry({
   const [biometricError, setBiometricError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Attempt biometric unlock when biometrics become available and enabled
-  useEffect(() => {
-    if (biometricAvailable && biometricEnabled && onBiometricUnlock) {
-      // Small delay to let the UI render first
-      const timer = setTimeout(() => {
-        handleBiometricUnlock();
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [biometricAvailable, biometricEnabled, onBiometricUnlock, handleBiometricUnlock]);
-
-  // Focus input on mount (after biometric attempt)
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      inputRef.current?.focus();
-    }, 600);
-    return () => clearTimeout(timer);
-  }, []);
-
   const handlePinChange = useCallback((value: string) => {
     // Only allow digits, max 6
     const cleaned = value.replace(/\D/g, '').slice(0, 6);
@@ -109,6 +90,25 @@ export function PinEntry({
       inputRef.current?.focus();
     }
   }, [onBiometricUnlock]);
+
+  // Attempt biometric unlock when biometrics become available and enabled
+  useEffect(() => {
+    if (biometricAvailable && biometricEnabled && onBiometricUnlock) {
+      // Small delay to let the UI render first
+      const timer = setTimeout(() => {
+        handleBiometricUnlock();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [biometricAvailable, biometricEnabled, onBiometricUnlock, handleBiometricUnlock]);
+
+  // Focus input on mount (after biometric attempt)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 600);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Show biometric button if available and enabled
   const showBiometricButton = biometricAvailable && biometricEnabled && onBiometricUnlock;

@@ -1,0 +1,144 @@
+Full System Check — Storage, Encryption, Biometrics, Cleanup, Conflicts, Architecture)**
+
+Perform a complete audit of the entire project to confirm that the app is clean, consistent, conflict‑free, and aligned with a fully local‑only architecture.
+
+Do not rewrite unrelated code.
+Do not add new features.
+Do not modify UI or flows.
+Only inspect, verify, and report.
+
+---
+
+1. Dependency + Package Audit
+
+Check package.json and confirm:
+
+• PostgreSQL‑related packages are fully removed
+• Passport‑related packages are fully removed
+• No unused backend libraries remain
+• No server‑side authentication libraries remain
+• No leftover dependencies reference these packages
+• No warnings or missing modules appear after cleanup
+
+
+Report any lingering dependencies or conflicts.
+
+---
+
+2. Codebase Scan for Residual Backend Logic
+
+Search the entire project for:
+
+• PostgreSQL imports, requires, config files, or connection logic
+• Passport imports, strategies, middleware, or session logic
+• Express routes or server files that reference authentication or databases
+• Environment variables related to databases or authentication
+• Any dead code that still references removed systems
+
+
+Flag anything that should be removed.
+
+---
+
+3. Storage Layer Verification
+
+Confirm the following:
+
+• The app now uses IndexedDB (via idb or equivalent)
+• localStorage is no longer used except during one‑time migration
+• The one‑time migration runs only once and is safe
+• All data is encrypted before saving
+• All data is decrypted after loading
+• The encryption key is derived from the user’s PIN
+• The PIN itself is never stored
+• No plaintext sensitive data is ever written to storage
+
+
+Report any inconsistencies or missing pieces.
+
+---
+
+4. PIN‑Based Encryption Integrity Check
+
+Verify:
+
+• PIN setup and PIN entry flows exist and function
+• Key derivation uses a secure method (e.g., PBKDF2)
+• Wrong PIN prevents decryption
+• Correct PIN decrypts data reliably
+• No fallback or bypass exists
+• No sensitive data is exposed during errors
+
+
+Report any security gaps.
+
+---
+
+5. Biometric (WebAuthn) Integration Check
+
+If biometric login has been added, verify:
+
+• WebAuthn registration works
+• WebAuthn authentication works
+• No biometric data is stored
+• The device handles authentication
+• Successful biometric login unlocks the encryption key
+• Failed biometric login falls back to PIN
+• No conflicts with the PIN system
+
+
+If biometrics are not implemented, confirm nothing references them.
+
+---
+
+6. Architecture Verification
+
+Confirm the app is now:
+
+• fully local‑only
+• contains no backend
+• contains no server‑side database
+• contains no server‑side authentication
+• contains no network calls for user data
+• contains no cloud sync
+• contains no external storage
+
+
+Report any code that contradicts this.
+
+---
+
+7. Build + Runtime Stability Check
+
+Run the app and confirm:
+
+• It builds with no errors
+• It runs with no errors
+• No missing imports
+• No unresolved modules
+• No warnings related to removed dependencies
+• No storage‑related crashes
+• No encryption‑related crashes
+• No biometric‑related crashes
+
+
+Report any runtime issues.
+
+---
+
+8. Final Output
+
+Return a clear, structured report including:
+
+• All issues found
+• All files affected
+• Any leftover references that must be removed
+• Any conflicts or errors detected
+• Confirmation if the app is now clean, stable, and fully local‑only
+• A short list of recommended final fixes (if any)
+
+
+Do not modify unrelated parts of the project.
+Do not introduce new dependencies.
+Do not rewrite UI or flows.
+Only verify and report.
