@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
@@ -8,15 +8,14 @@ import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/s
 import { AppSidebar } from "@/components/AppSidebar";
 import { ErrorBoundary, PageErrorBoundary } from "@/components/ErrorBoundary";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
-import { Lock, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { Link } from "wouter";
 import { registerAllWidgets } from "@/lib/register-widgets";
 import { runMigrations } from "@/lib/data-migration";
 import lrlLogo from "@/assets/lrl-logo.jpeg";
 import { MicroMessageProvider, useShowMessageOnReturn } from "@/components/ui/micro-message";
 import { useSensoryIntelligence } from "@/hooks/use-data";
+import { PinGate } from "@/components/PinGate";
 
 // Run data migrations on app load (before any data access)
 runMigrations();
@@ -124,56 +123,6 @@ function Router() {
   );
 }
 
-function LockScreen({ onUnlock }: { onUnlock: () => void }) {
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const storedPassword = localStorage.getItem('life-lab-password');
-    if (password === storedPassword) {
-      sessionStorage.setItem('life-lab-unlocked', 'true');
-      onUnlock();
-    } else {
-      setError("Incorrect password");
-      setPassword("");
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="max-w-sm w-full">
-        <CardContent className="p-6 space-y-6">
-          <div className="text-center space-y-2">
-            <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
-              <Lock className="w-8 h-8 text-primary" />
-            </div>
-            <h1 className="text-xl font-display font-semibold">Life Regulation Lab</h1>
-            <p className="text-sm text-muted-foreground">Enter your password to continue</p>
-          </div>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError("");
-              }}
-              placeholder="Password"
-              className="h-12 text-center"
-              autoFocus
-              data-testid="input-unlock-password"
-            />
-            {error && <p className="text-sm text-destructive text-center">{error}</p>}
-            <Button type="submit" className="w-full h-12" data-testid="button-unlock">
-              Unlock
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
 
 function AppContentInner() {
   useShowMessageOnReturn();
@@ -234,24 +183,11 @@ function AppContent() {
 }
 
 function App() {
-  const [isLocked, setIsLocked] = useState(() => {
-    const passwordEnabled = localStorage.getItem('life-lab-password-enabled') === 'true';
-    const hasPassword = !!localStorage.getItem('life-lab-password');
-    const isUnlocked = sessionStorage.getItem('life-lab-unlocked') === 'true';
-    // Guard against lockout: only lock if password exists AND is enabled
-    if (passwordEnabled && !hasPassword) {
-      // Corrupted state - disable password lock to prevent lockout
-      localStorage.setItem('life-lab-password-enabled', 'false');
-      return false;
-    }
-    return passwordEnabled && hasPassword && !isUnlocked;
-  });
-
-  // Apply saved theme and preferences on mount
+  // Apply saved theme and preferences on mount (before PIN unlock for theming)
   useEffect(() => {
     const root = document.documentElement;
     
-    // Apply theme
+    // Apply theme (theme is stored unencrypted for pre-login theming)
     const savedTheme = localStorage.getItem('life-lab-theme') || 'calm';
     root.classList.remove('dark', 'high-contrast', 'soft', 'warm');
     if (savedTheme === 'dark') {
@@ -264,7 +200,7 @@ function App() {
       root.classList.add('warm');
     }
     
-    // Apply preferences (v43)
+    // Apply preferences (v43) - these remain in localStorage for pre-login styling
     try {
       const savedPrefs = localStorage.getItem('life-lab-preferences');
       if (savedPrefs) {
@@ -297,11 +233,9 @@ function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          {isLocked ? (
-            <LockScreen onUnlock={() => setIsLocked(false)} />
-          ) : (
+          <PinGate>
             <AppContent />
-          )}
+          </PinGate>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

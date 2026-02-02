@@ -1,0 +1,186 @@
+/**
+ * PIN Entry Component
+ * 
+ * Displayed when user needs to enter their PIN to unlock.
+ * Clean, focused interface with gentle error handling.
+ * 
+ * ND-Friendly Design:
+ * - Single focus: enter PIN
+ * - Clear feedback
+ * - Non-threatening error messages
+ * - Option to reset if truly forgotten
+ */
+
+import { useState, useCallback, useEffect, useRef } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Lock, Eye, EyeOff, AlertCircle, Trash2 } from 'lucide-react';
+
+interface PinEntryProps {
+  onUnlock: (pin: string) => Promise<boolean>;
+  onReset: () => Promise<void>;
+  error: string | null;
+  attempts: number;
+  isLoading: boolean;
+}
+
+export function PinEntry({ onUnlock, onReset, error, attempts, isLoading }: PinEntryProps) {
+  const [pin, setPin] = useState('');
+  const [showPin, setShowPin] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Focus input on mount
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const handlePinChange = useCallback((value: string) => {
+    // Only allow digits, max 6
+    const cleaned = value.replace(/\D/g, '').slice(0, 6);
+    setPin(cleaned);
+  }, []);
+
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pin.length < 4) return;
+
+    const success = await onUnlock(pin);
+    if (!success) {
+      setPin('');
+      inputRef.current?.focus();
+    }
+  }, [pin, onUnlock]);
+
+  const handleReset = useCallback(async () => {
+    await onReset();
+  }, [onReset]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center space-y-2">
+          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+            <Lock className="w-6 h-6 text-primary" />
+          </div>
+          <CardTitle className="text-2xl">Welcome Back</CardTitle>
+          <CardDescription className="text-base">
+            Enter your PIN to access your data
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="pin">Your PIN</Label>
+              <div className="relative">
+                <Input
+                  ref={inputRef}
+                  id="pin"
+                  type={showPin ? 'text' : 'password'}
+                  value={pin}
+                  onChange={(e) => handlePinChange(e.target.value)}
+                  placeholder="Enter your PIN"
+                  maxLength={6}
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="current-password"
+                  className="pr-10 text-lg tracking-widest"
+                  data-testid="input-unlock-pin"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-0 top-0 h-full px-3"
+                  onClick={() => setShowPin(!showPin)}
+                  data-testid="button-toggle-pin-visibility"
+                >
+                  {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </Button>
+              </div>
+            </div>
+
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={isLoading || pin.length < 4}
+              data-testid="button-unlock"
+            >
+              {isLoading ? 'Unlocking...' : 'Unlock'}
+            </Button>
+          </form>
+
+          <div className="pt-4 border-t">
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="w-full text-muted-foreground"
+                  data-testid="button-forgot-pin"
+                >
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Forgot PIN? Reset everything
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Reset All Data?</AlertDialogTitle>
+                  <AlertDialogDescription className="space-y-2">
+                    <p>
+                      If you've forgotten your PIN, your encrypted data cannot be recovered.
+                    </p>
+                    <p>
+                      Resetting will <strong>permanently delete all your data</strong> and let you start fresh with a new PIN.
+                    </p>
+                    <p className="text-destructive font-medium">
+                      This action cannot be undone.
+                    </p>
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel data-testid="button-cancel-reset">Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={handleReset}
+                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                    data-testid="button-confirm-reset"
+                  >
+                    Yes, Delete Everything
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+
+          {attempts > 2 && (
+            <p className="text-xs text-center text-muted-foreground">
+              Take your time. There's no limit on attempts.
+            </p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+export default PinEntry;

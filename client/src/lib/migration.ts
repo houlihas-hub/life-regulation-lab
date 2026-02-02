@@ -19,10 +19,15 @@
 import { secureStorage } from './secure-storage';
 
 // Keys that should not be migrated (internal/system keys)
+// These remain in localStorage for pre-login theming and system use
 const EXCLUDED_KEYS = [
   'debug',
-  'theme',  // Theme can stay in localStorage for pre-unlock theming
-  'ally-supports-cache',  // Browser extension data
+  'theme',
+  'life-lab-theme',              // Theme for pre-login styling
+  'life-lab-preferences',        // Preferences for pre-login styling  
+  'life-lab-password',           // Legacy password (deprecated)
+  'life-lab-password-enabled',   // Legacy password flag (deprecated)
+  'ally-supports-cache',         // Browser extension data
 ];
 
 // Keys that start with these prefixes should be excluded
