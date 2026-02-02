@@ -8874,7 +8874,7 @@ export function useMicroRefinement() {
 // v87: Deep Continuity & Narrative Cohesion Layer
 // ============================================================================
 
-interface NarrativeThread {
+interface NarrativeCohesionThread {
   id: string;
   title: string;
   description: string;
@@ -8885,7 +8885,7 @@ interface NarrativeThread {
 
 interface NarrativeCohesionSettings {
   enableNarrativeCohesion: boolean;
-  threads: NarrativeThread[];
+  threads: NarrativeCohesionThread[];
   showUnfoldingStory: boolean;
 }
 
@@ -8901,8 +8901,8 @@ export function useNarrativeCohesion() {
     defaultNarrativeCohesionSettings
   );
 
-  const addThread = (thread: Omit<NarrativeThread, 'id' | 'startDate'>) => {
-    const newThread: NarrativeThread = {
+  const addThread = (thread: Omit<NarrativeCohesionThread, 'id' | 'startDate'>) => {
+    const newThread: NarrativeCohesionThread = {
       ...thread,
       id: nanoid(),
       startDate: new Date().toISOString(),

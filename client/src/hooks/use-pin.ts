@@ -36,6 +36,7 @@ export interface UsePinResult {
   lock: () => void;
   resetAll: () => Promise<void>;
   clearError: () => void;
+  proceedToSetup: () => void;
   
   // Biometric actions
   enableBiometrics: (currentPin: string) => Promise<boolean>;
@@ -140,6 +141,10 @@ export function usePin(): UsePinResult {
     setPinState((prev) => ({ ...prev, error: null }));
   }, []);
 
+  const proceedToSetup = useCallback(() => {
+    pinManager.proceedToSetup();
+  }, []);
+
   // ============================================================================
   // BIOMETRIC ACTIONS
   // ============================================================================
@@ -206,6 +211,7 @@ export function usePin(): UsePinResult {
     lock,
     resetAll,
     clearError,
+    proceedToSetup,
     
     // Biometric actions
     enableBiometrics,

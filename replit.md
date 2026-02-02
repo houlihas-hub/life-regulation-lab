@@ -19,6 +19,7 @@ The application is built around a **TRACE → RESET → CLEAR** cycle logging sy
 ### Key Features
 - **PIN-Based Encryption**: All user data is encrypted using AES-GCM with a PBKDF2-derived key (100K iterations), stored in IndexedDB. A PIN is required for access, and the encryption key is held in memory for the session.
 - **Optional Biometric Authentication**: Users can optionally enable Face ID, Touch ID, or Windows Hello for quick unlock via WebAuthn. The PIN remains the primary security mechanism, and biometric data is never stored - only a WebAuthn credential ID. Falls back to PIN if biometrics fail. Key files: `webauthn.ts`, `BiometricSettings.tsx`.
+- **IndexedDB Wipe Recovery**: Detects when IndexedDB has been cleared unexpectedly (via localStorage marker) and shows a recovery screen with options to restore from backup or start fresh. Key files: `pin-manager.ts`, `PinGate.tsx`.
 - **Practitioner Mode**: A toggleable mode for coaches to manage client profiles with isolated, profile-scoped local storage.
 - **Pattern Analysis & Adaptive Suggestions**: In-browser system analyzes triggers and body factors to provide adaptive suggestions and an OM Auto-Update Helper.
 - **Data Visualization & Insights**: Tools like Shutdown Timeline, Shutdown Calendar, Capacity Map, and an Insight Generator.

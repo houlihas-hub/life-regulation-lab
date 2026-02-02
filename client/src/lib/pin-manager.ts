@@ -21,7 +21,7 @@ import {
 } from './webauthn';
 
 // PIN state types
-export type PinState = 'checking' | 'setup' | 'locked' | 'unlocked' | 'error';
+export type PinState = 'checking' | 'setup' | 'locked' | 'unlocked' | 'error' | 'recovery';
 
 export interface PinManagerState {
   state: PinState;
@@ -31,6 +31,9 @@ export interface PinManagerState {
   biometricAvailable: boolean;
   biometricEnabled: boolean;
 }
+
+// Key to detect if app was previously set up (stored in localStorage as fallback)
+const APP_INITIALIZED_KEY = 'life-lab-app-initialized';
 
 // Callback for state changes
 type StateChangeCallback = (state: PinManagerState) => void;
@@ -114,6 +117,7 @@ export async function initialize(): Promise<PinState> {
     await refreshBiometricState();
 
     const pinExists = await secureStorage.isPinSetUp();
+    const wasInitialized = localStorage.getItem(APP_INITIALIZED_KEY) === 'true';
 
     if (pinExists) {
       // Check if already unlocked (storage key in memory)
@@ -124,6 +128,12 @@ export async function initialize(): Promise<PinState> {
       setState({ state: 'locked' });
       return 'locked';
     } else {
+      // IndexedDB is empty - check if it was previously set up
+      if (wasInitialized) {
+        // IndexedDB was wiped unexpectedly - show recovery screen
+        setState({ state: 'recovery', error: null });
+        return 'recovery';
+      }
       setState({ state: 'setup' });
       return 'setup';
     }
@@ -178,6 +188,8 @@ export async function setupPin(
 
   try {
     await secureStorage.setupPin(pin);
+    // Mark app as initialized in localStorage (survives IndexedDB wipes)
+    localStorage.setItem(APP_INITIALIZED_KEY, 'true');
     setState({ state: 'unlocked', error: null, attempts: 0 });
     return true;
   } catch (err) {
@@ -185,6 +197,16 @@ export async function setupPin(
     setState({ error });
     return false;
   }
+}
+
+/**
+ * Proceed from recovery to fresh setup
+ * Called when user chooses to start fresh after IndexedDB wipe
+ */
+export function proceedToSetup(): void {
+  // Clear the initialized marker since we're starting fresh
+  localStorage.removeItem(APP_INITIALIZED_KEY);
+  setState({ state: 'setup', error: null, attempts: 0 });
 }
 
 /**
@@ -198,6 +220,8 @@ export async function unlock(pin: string): Promise<boolean> {
     const success = await secureStorage.unlock(pin);
 
     if (success) {
+      // Ensure marker is set (handles existing installs without the marker)
+      localStorage.setItem(APP_INITIALIZED_KEY, 'true');
       setState({ state: 'unlocked', error: null, attempts: 0 });
       return true;
     } else {
@@ -378,6 +402,7 @@ export const pinManager = {
   resetAll,
   isUnlocked,
   validatePinFormat,
+  proceedToSetup,
   // Biometric authentication
   isBiometricAvailable,
   isBiometricEnabled,

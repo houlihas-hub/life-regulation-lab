@@ -1,0 +1,65 @@
+Use this report as ground truth. Apply only the changes below—do not redesign or refactor the app.
+
+Goals:
+
+1. Fix non‑blocking type issues in use-data.ts.
+2. Add explicit recovery messaging for unexpected IndexedDB wipes.
+3. Optionally remove clearly unused drizzle/db artifacts.
+
+
+---
+
+1. Fix LSP type errors in `use-data.ts`
+
+• Open client/src/hooks/use-data.ts.
+• Locate the NarrativeThread type/interface declarations (around lines 6135 and 8877 as per the audit).
+• Resolve conflicting declarations so there is a single, accurate definition of NarrativeThread that includes all required properties (e.g., isActive, linkedEntryIds, etc.).
+• Ensure all usages of NarrativeThread compile cleanly with no type errors.
+• Do not change runtime logic—only type definitions and related annotations.
+
+
+2. Add explicit recovery UI for IndexedDB wipe
+
+• Detect the condition where IndexedDB appears empty but the app has previously been set up (e.g., PIN was set before, or a known marker is missing).
+• In that case, show a clear, gentle recovery screen that explains:• “It looks like your local data was cleared by the browser or OS.”
+• “If you have a backup file, you can restore it now.”
+• “If not, you can start fresh—your device will store everything locally again.”
+
+• Provide two actions:• Restore from backup → reuse the existing import flow.
+• Start fresh → proceed with the existing setup flow.
+
+• Do not alter the encryption model, PIN flow, or storage logic—only add this recovery branch and UI.
+
+
+3. Optional cleanup of unused drizzle/db artifacts
+
+• If confirmed unused at runtime, remove:• db:push script from package.json.
+• drizzle.config.ts if it is not required for type generation or build steps.
+
+• Ensure removal does not break type checking or builds.
+• If drizzle types are still useful, keep shared/schema.ts and any type‑only imports, but ensure there is no runtime DB usage.
+
+
+---
+
+4. Final verification
+
+After making these changes:
+
+• Run type checking and ensure there are no LSP/type errors.
+• Build and run the app to confirm:• No runtime errors.
+• Normal flows (PIN, biometrics, export/import, migrations) still work.
+• IndexedDB wipe scenario shows the new recovery UI and both paths (restore/start fresh) behave correctly.
+
+• Confirm package.json and config files contain no dead scripts or unused DB tooling.
+
+
+Return a short report summarizing:
+
+• Files changed.
+• Type issues resolved.
+• Recovery UI behaviour.
+• Any remaining optional cleanups you recommend.
+
+
+Do not modify unrelated parts of the project. Do not introduce new dependencies. Do not change core flows or UX beyond the recovery screen.

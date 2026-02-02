@@ -12,13 +12,13 @@
  * - error: Show error with recovery options
  */
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePin } from '@/hooks/use-pin';
 import { PinSetup } from './PinSetup';
 import { PinEntry } from './PinEntry';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Loader2, AlertTriangle, RefreshCw, Upload, RotateCcw, HardDrive } from 'lucide-react';
 
 interface PinGateProps {
   children: React.ReactNode;
@@ -35,11 +35,45 @@ export function PinGate({ children }: PinGateProps) {
     setupPin,
     unlock,
     resetAll,
+    proceedToSetup,
     // Biometric authentication
     biometricAvailable,
     biometricEnabled,
     unlockWithBiometrics,
   } = usePin();
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Handle backup file import
+  const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const jsonString = event.target?.result as string;
+          const parsed = JSON.parse(jsonString);
+          
+          // Import data to localStorage (will be migrated after PIN setup)
+          if (parsed.data && typeof parsed.data === 'object') {
+            for (const [key, value] of Object.entries(parsed.data)) {
+              if (typeof key === 'string' && key.startsWith('life-lab-')) {
+                localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+              }
+            }
+            // Clear marker so we go to setup (not back to recovery)
+            // The marker will be set again when PIN is created via setupPin
+            localStorage.removeItem('life-lab-app-initialized');
+            // Reinitialize to pick up the imported data and go to setup
+            initialize();
+          }
+        } catch (err) {
+          console.error('Failed to import backup:', err);
+        }
+      };
+      reader.readAsText(file);
+    }
+  };
 
   // Initialize PIN manager on mount
   useEffect(() => {
@@ -83,6 +117,61 @@ export function PinGate({ children }: PinGateProps) {
         biometricAvailable={biometricAvailable}
         biometricEnabled={biometricEnabled}
       />
+    );
+  }
+
+  // Recovery state - IndexedDB was wiped unexpectedly
+  if (state === 'recovery') {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-background">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center space-y-2">
+            <div className="mx-auto w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center">
+              <HardDrive className="w-6 h-6 text-amber-600" />
+            </div>
+            <CardTitle>Local Data Was Cleared</CardTitle>
+            <CardDescription className="text-base">
+              It looks like your browser or device cleared your local storage. This can happen when storage space is low or after certain system updates.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="bg-muted/50 rounded-lg p-4 text-sm text-muted-foreground">
+              <p>Your data was stored securely on this device. If you have a backup file, you can restore it now. Otherwise, you can start fresh.</p>
+            </div>
+            
+            <div className="flex flex-col gap-3">
+              <input
+                type="file"
+                ref={fileInputRef}
+                className="hidden"
+                accept=".json"
+                onChange={handleFileImport}
+              />
+              <Button 
+                onClick={() => fileInputRef.current?.click()} 
+                className="w-full"
+                data-testid="button-restore-backup"
+              >
+                <Upload className="w-4 h-4 mr-2" />
+                Restore from Backup
+              </Button>
+              <Button
+                variant="outline"
+                onClick={proceedToSetup}
+                className="w-full"
+                data-testid="button-start-fresh"
+              >
+                <RotateCcw className="w-4 h-4 mr-2" />
+                Start Fresh
+              </Button>
+            </div>
+            
+            <p className="text-xs text-center text-muted-foreground">
+              Starting fresh will create a new, empty profile. All new data will be stored locally and encrypted.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 
