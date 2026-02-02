@@ -1,0 +1,165 @@
+Perform a complete audit of the entire project to confirm that the app is stable, conflict‑free, privacy‑aligned, and future‑proof.
+Do not rewrite unrelated code.
+Do not add new features.
+Do not modify UI or flows.
+Only inspect, verify, and report.
+
+---
+
+1. Dependency + Backend Cleanup Verification
+
+Check that the project is fully local‑only:
+
+• Confirm PostgreSQL, Passport, and all backend/auth/database libraries are removed.
+• Confirm no server‑side code remains (Express routes, DB configs, auth middleware, env vars).
+• Confirm package.json contains no unused backend dependencies.
+• Confirm nothing in the codebase references removed libraries.
+• Confirm the app builds with no missing modules or unresolved imports.
+
+
+---
+
+2. Storage Layer Integrity (IndexedDB + Encryption + PIN)
+
+Verify:
+
+• The app uses IndexedDB (via idb or equivalent).
+• localStorage is only used for one‑time migration.
+• All data is encrypted before saving.
+• All data is decrypted after loading.
+• The encryption key is derived from the user’s PIN.
+• The PIN itself is never stored.
+• Wrong PIN prevents decryption.
+• Correct PIN decrypts reliably.
+• No plaintext sensitive data is ever written to storage.
+
+
+---
+
+3. Biometric (WebAuthn) Integration Check
+
+If biometric login exists, verify:
+
+• WebAuthn registration works.
+• WebAuthn authentication works.
+• No biometric data is stored.
+• Successful biometric login unlocks the encryption key.
+• Failed biometric login falls back to PIN.
+• No conflicts with the PIN system.
+
+
+If biometrics are not implemented, confirm no partial or broken references exist.
+
+---
+
+4. Backup + Restore Stability (Export/Import)
+
+Check:
+
+• Users can export a full encrypted backup file.
+• Users can import it back reliably.
+• Backups contain a version number.
+• Import validates version and decrypts correctly.
+• Import handles missing or outdated fields safely.
+• Exported files use neutral, privacy‑safe labels.
+
+
+---
+
+5. Schema Migration Readiness
+
+Verify:
+
+• A migration routine exists for future schema changes.
+• Version numbers are tracked.
+• Old data structures can be upgraded safely.
+• No silent data loss occurs during migrations.
+
+
+---
+
+6. IndexedDB Failure Handling
+
+Confirm:
+
+• The app behaves safely if IndexedDB is wiped by the OS/browser.
+• The user can restore from backup.
+• The app can start fresh without crashing.
+
+
+---
+
+7. App Reset Safety
+
+Verify:
+
+• The user can reset the app without losing exported backups.
+• Reset wipes IndexedDB, PIN, and encryption key.
+• Reset does not break the app or leave partial state.
+
+
+---
+
+8. Encryption Key Handling
+
+Check:
+
+• Key derivation is secure (PBKDF2 or equivalent).
+• Key storage is stable and documented.
+• Key destruction on reset is reliable.
+• No duplicate or stale keys remain.
+
+
+---
+
+9. Service Worker + Cache Stability
+
+Verify:
+
+• Service worker uses proper cache versioning.
+• skipWaiting() and clients.claim() are implemented safely.
+• No stale-cache bugs occur after updates.
+• The app always loads the latest version.
+
+
+---
+
+10. Privacy‑Safe Protocol Labels
+
+Confirm:
+
+• All internal modules, loops, and emotional tools use neutral labels in UI and exports.
+• No sensitive terminology appears in exported files.
+• No private protocols are exposed in filenames or metadata.
+
+
+---
+
+11. Subscription Safety
+
+Verify:
+
+• Loss of subscription does not block access to user data.
+• Core functions remain accessible.
+• Export/import remains accessible.
+• No data is locked behind subscription status.
+
+
+---
+
+12. Final Output
+
+Return a clear, structured report including:
+
+• All issues found
+• All files affected
+• Any conflicts or errors
+• Any leftover references that must be removed
+• Confirmation if the app is stable, clean, and future‑proof
+• A short list of recommended final fixes (if any)
+
+
+Do not modify unrelated parts of the project.
+Do not introduce new dependencies.
+Do not rewrite UI or flows.
+Only verify and report.
